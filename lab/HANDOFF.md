@@ -4,7 +4,8 @@ Jede Session liest diese Datei zuerst und schreibt sie am Ende fort. Neueste Ein
 
 ## Stand 23.12.2026 (erste VM-Session: Umgebung, Blöcke A bis D, Entscheidungsvorlage)
 
-Branch: `lab/vm-lab-2026-12-23` (von `lab/cloud-lab-2026-12-23` abgezweigt), Pull Request gegen `lab/cloud-lab-2026-12-23`.
+Branch: `lab/vm-lab-2026-12-23` (von `lab/cloud-lab-2026-12-23` abgezweigt), Pull Request #31 gegen `lab/cloud-lab-2026-12-23`.
+Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 
 **Erledigt**
 
