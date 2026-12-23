@@ -1,0 +1,18 @@
+# lab/setup
+
+Scripts that build the VM test lab from scratch. Run them in order; each is idempotent.
+
+| Script | What it does |
+|---|---|
+| `lab.env` | Paths and names shared by all scripts. Everything lives below `/srv/pglab`. |
+| `00-packages.sh` | apt packages: NFS server, Samba, cifs-utils, xfs/btrfs/ZFS tools, par2, exiftool, fuse-overlayfs, Incus, ffmpeg. Docker must already be there. |
+| `10-disks.sh` | Six sparse 20 GB images on loop devices: `nasdisk/{ext4,xfs,btrfs}` (the simulated NAS) and `local/{ext4,xfs,btrfs}` (local disks of the app host). |
+| `20-nas.sh` | NFS (v3 + v4.2) and SMB exports of the NAS disks, bound to loopback and firewalled, mounted back under `nas/`: `nfs4-*`, `nfs3-*` (rw, no_root_squash), `nfs4ro-*` (ro, root_squash), `smb-*`, `smbro-*`. |
+| `25-incus.sh` | Incus (LXC) with a local bridge, plus the forward rule Docker's firewall needs. |
+| `30-testdata.py`, `31-portraits.sh` | Synthetic test library with EXIF dates, sidecars, videos; public-domain portraits for face recognition. |
+| `90-status.sh` | Mounts, exports, listeners, firewall. |
+| `reset.sh` | Back to a known state: `scratch`, `apps`, `nas`, `all`. |
+
+Mounts come back after a reboot: loop disks through `/etc/fstab`, network mounts through `pglab-mounts.service` (ordered before Docker).
+
+No secrets are stored in the repo. The SMB password is generated on the VM into `/etc/pglab/smb.cred`.
