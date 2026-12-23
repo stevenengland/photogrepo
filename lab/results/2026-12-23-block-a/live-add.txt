@@ -1,0 +1,10 @@
+columns: new file visible in (lower-only dir, dir that also exists in the write layer, new dir)
+NFS v4.2 default | none | at once: yes yes yes | listing of pure/: [A.jpg] | of merged/: [APP.jpg B.jpg]
+NFS v4.2 default | none | after 45 s: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+NFS v4.2 default | drop2 | at once: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+NFS v4.2 default | drop2 | after 45 s: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+NFS v4.2 lookupcache=none | none | at once: yes yes yes | listing of pure/: [A.jpg] | of merged/: [APP.jpg B.jpg]
+NFS v4.2 lookupcache=none | none | after 45 s: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+NFS v3 default | none | at once: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+NFS v3 default | none | after 45 s: yes yes yes | listing of pure/: [A.jpg NEW.jpg] | of merged/: [APP.jpg B.jpg NEW.jpg]
+kernel log: no overlayfs message during the probe (dmesg --since '7 min ago' | grep -i overlayfs: empty)

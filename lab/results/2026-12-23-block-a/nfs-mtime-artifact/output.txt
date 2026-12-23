@@ -1,0 +1,6 @@
+run 1: client saw 34.178124628 while server had 34.189118822; client 50 ms later: 34.178124628
+run 2: client saw 34.353032273 while server had 34.364026468; client 50 ms later: 34.353032273
+run 3: client saw 34.522942558 while server had 34.537934642; client 50 ms later: 34.522942558
+run 4: client saw 34.707844926 while server had 34.719838593; client 50 ms later: 34.707844926
+run 5: client saw 34.885750989 while server had 34.900743073; client 50 ms later: 34.885750989
+finished
