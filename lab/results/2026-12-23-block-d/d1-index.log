@@ -1,0 +1,55 @@
+
+### state before
+  master originals digest: 02011a29d0b034e9 b2b4847a97a42723   files: 280
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+$ docker exec pg_photoprism sh -c 'id -u; grep " /photoprism/originals " /proc/mounts | cut -c1-110; photoprism show config 2>/dev/null | grep -E "^\| *(read-only|sidecar-path|sidecar-yaml|backup-albums|disable-webdav|auto-index|auto-import|disable-exiftool|disable-backups) " | tr -s " "'
+  0
+  overlay /photoprism/originals overlay rw,relatime,lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/originals,upperdi
+  [rc=0]
+$ docker inspect pg_photoprism --format 'privileged={{.HostConfig.Privileged}} capadd={{.HostConfig.CapAdd}} securityopt={{.HostConfig.SecurityOpt}}'
+  privileged=false capadd=[] securityopt=[]
+  [rc=0]
+
+### index everything (CLI, same as Library > Index in the UI), then faces
+$ docker exec pg_photoprism photoprism index 2>&1 | grep -E 'level=(warn|error)|indexed|index: ' | sed 's/time="[^"]*" //' | sort | uniq -c | sort -rn | head -8
+        1 level=info msg="library: indexed 327 files in 1m56.160505432s"
+        1 level=info msg="index: updated 280 files [1m55.354760063s]"
+        1 level=info msg="index: stacked related xmp file 2024/08/IMG_0240.jpg.xmp"
+        1 level=info msg="index: stacked related xmp file 2024/03/IMG_0200.jpg.xmp"
+        1 level=info msg="index: stacked related xmp file 2023/10/IMG_0160.jpg.xmp"
+        1 level=info msg="index: stacked related xmp file 2023/04/IMG_0120.jpg.xmp"
+        1 level=info msg="index: stacked related xmp file 2022/11/IMG_0080.jpg.xmp"
+        1 level=info msg="index: stacked related jpg file 2024/08/VID_0240.mp4.jpg"
+  [rc=0]
+$ docker exec pg_photoprism photoprism faces index 2>&1 | tail -3 | sed 's/time="[^"]*" //'
+  level=info msg="faces: 0 of the 10 new markers required for clustering clear the 112 px size and 85 score thresholds"
+  level=info msg="index: updated 282 files [31.105926118s]"
+  level=info msg="indexed 329 files in 31.893710837s"
+  [rc=0]
+  index + faces took 155 s
+$ pp state
+  counts photos=273 videos=2 archived=0 favorites=0 albums=0 people=0
+  unnamed face clusters=4
+  [rc=0]
+
+### write layer and master after indexing, thumbnails, face detection
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+  MASTER originals UNCHANGED (digest 02011a29d0b034e9 b2b4847a97a42723 )
+$ sudo find /srv/pglab/apps/photoprism/storage -type f | sed 's#/srv/pglab/apps/photoprism/storage/##; s#/.*##' | sort | uniq -c; sudo du -sh /srv/pglab/apps/photoprism/storage | cut -f1
+        1 .ppignore
+        1 .ppstorage
+        1 backup
+     2463 cache
+        5 config
+        1 serial
+      277 sidecar
+  119M
+  [rc=0]
+$ sudo find /srv/pglab/apps/photoprism/storage/sidecar -type f | sed 's/.*\.//' | sort | uniq -c
+        2 jpg
+      275 yml
+  [rc=0]

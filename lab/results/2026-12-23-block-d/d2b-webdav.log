@@ -1,0 +1,45 @@
+
+### new directory, new file, rename of the new file
+$ curl -u admin:*** -X MKCOL /originals/dav-in/
+  HTTP 201
+$ curl -u admin:*** -T /srv/pglab/scratch/ppupl/PPNEW_2.jpg /originals/dav-in/PPNEW_2.jpg
+  HTTP 201
+$ curl -u admin:*** -X MOVE -H Destination: /originals/dav-in/PPNEW_2_renamed.jpg /originals/dav-in/PPNEW_2.jpg
+  HTTP 201
+
+### rename of the new directory (exists only in the write layer)
+$ curl -u admin:*** -X MOVE -H Destination: /originals/dav-in-renamed /originals/dav-in
+  HTTP 201
+
+### move a master file to another directory
+$ curl -u admin:*** -X MOVE -H Destination: /originals/2023/IMG_0101_moved.jpg /originals/2023/02/IMG_0101.jpg
+  HTTP 201
+
+### rename a master directory
+$ curl -u admin:*** -X MOVE -H Destination: /originals/2023/05-renamed /originals/2023/05
+  HTTP 403
+$ docker logs --since 10s pg_photoprism 2>&1 | grep -iE 'cross-device' | tail -1 | sed 's/time="[^"]*" //' | cut -c1-200; docker exec pg_photoprism sh -c 'ls /photoprism/originals/2023 | tr "\n" " "'
+  level=error msg="webdav: rename /photoprism/originals/2023/05 /photoprism/originals/2023/05-renamed: invalid cross-device link in MOVE /originals/2023/05"
+  01 02 03 04 05 06 07 08 09 10 11 12 IMG_0101_moved.jpg   [rc=0]
+
+### delete a master file and a master directory
+$ curl -u admin:*** -X DELETE /originals/2023/02/IMG_0105.jpg
+  HTTP 404
+$ curl -u admin:*** -X DELETE /originals/2023/12/
+  HTTP 204
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2023/02
+  WHITEOUT                  -  0:0       0o0    2023/02/IMG_0101.jpg
+  WHITEOUT                  -  0:0       0o0    2023/12
+  FILE copy-up         186705  1000:1000 0o664  2023/IMG_0101_moved.jpg
+  OPAQUE-DIR                -  0:0       0o775  dav-in-renamed
+  FILE                 209460  0:0       0o664  dav-in-renamed/PPNEW_2_renamed.jpg
+  -- write layer now: 21 entries, 7 files, 6 whiteouts, 1492.7 KiB in files
+  MASTER originals UNCHANGED (digest 02011a29d0b034e9 b2b4847a97a42723 )
+$ sudo python3 ../../reconciler/reconcile.py plan --repo /srv/pglab/nas/nfs4-ext4/master --upper photoprism=/srv/pglab/local/ext4/views/photoprism/upper | grep -vE ' 2022/01/2022| 2023/0[34]/| 2023/10/' | cut -c1-150
+  photoprism delete_dir     2023/12
+  photoprism rename         2023/IMG_0101_moved.jpg  <- 2023/02/IMG_0101.jpg
+  photoprism new_dir        dav-in-renamed
+  photoprism new_file       dav-in-renamed/PPNEW_2_renamed.jpg
+  {"deletes": 13, "conflicts": [], "apps": {"photoprism": {"summary": {"new_file": 6, "delete": 4, "delete_dir": 1, "rename": 1, "new_dir": 1}, "warning
+  [rc=0]

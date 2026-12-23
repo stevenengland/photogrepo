@@ -1,0 +1,175 @@
+
+### 0 extra actions for this cycle
+  a tool rewrites a file inside PhotoPrism's view (exiftool, as digiKam or Lightroom would), and Immich deletes the same photo: a conflict
+$ docker exec pg_photoprism exiftool -q -overwrite_original -Rating=5 /photoprism/originals/2023/07/IMG_0140.jpg; echo exiftool rc=$?
+  exiftool rc=0
+  [rc=0]
+$ python3 ../block-c/immich.py call DELETE /assets '{"ids":["1808e912-de4d-4f3e-8f20-31dc95d90aeb"],"force":true}' | head -1
+  HTTP 204
+  [rc=0]
+  a no-op touch inside PhotoPrism's view (utimes only)
+$ docker exec pg_photoprism touch -d 2020-01-01 /photoprism/originals/2023/08/IMG_0150.jpg
+  [rc=0]
+
+### 1 state of both apps before the cycle
+  immich: assets total=274 images=272 videos=2
+  immich: trashed total=0
+  immich: album 'Lab album' id=5e2c63ff assets=4
+  immich: person id=0fd82419 assets=6
+  immich: person id=559e5d17 assets=6
+  immich: person id=a0647229 assets=6
+  immich: person id=cdf2c8bd assets=6
+  immich: asset IMG_0020.jpg id=2c70bf2d path=/mnt/view/2022/03/IMG_0020.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='edited in Immich' rating=4 date=2021-05-05 tags=['holiday'] people=0
+  immich: asset IMG_0030.jpg id=5fdaeec3 path=/mnt/view/2022/05/IMG_0030.jpg trashed=False offline=False fav=True vis=timeline edited=False desc='' rating=None date=2022-05-05 tags=[] people=0
+  immich: asset IMG_0050.jpg id=137f414b path=/mnt/view/2022/07/IMG_0050.jpg trashed=False offline=False fav=False vis=timeline edited=True desc='' rating=None date=2022-07-24 tags=[] people=0
+  immich: asset IMG_0101.jpg id=9726b62d path=/mnt/view/2023/02/IMG_0101.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2023-02-13 tags=[] people=0
+  immich: asset IMG_0110.jpg id=f4a8c435 path=/mnt/view/2023/03/IMG_0110.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2023-03-21 tags=[] people=0
+  immich: asset IMG_0130.jpg id=ffd7df0c path=/mnt/view/2023/06/IMG_0130.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2023-06-09 tags=[] people=0
+  immich: asset IMG_0140.jpg: NOT FOUND
+  immich: asset IMG_0225.jpg id=94a509b3 path=/mnt/view/2024/06/IMG_0225.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2024-06-23 tags=[] people=0
+  immich: asset PORTRAIT_01_1.jpg id=0e504a94 path=/mnt/view/2025/06/PORTRAIT_01_1.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2025-06-01 tags=[] people=1
+  photoprism: counts photos=276 videos=1 archived=0 favorites=1 albums=1 people=1
+  photoprism: album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=['IMG_0130.jpg', 'IMG_0131.jpg', 'IMG_0132.jpg']
+  photoprism: person 'Lab Person One' uid=jtqhtef6syseo53v files=6
+  photoprism: unnamed face clusters=3
+  photoprism: photo IMG_0010.jpg: NOT FOUND
+  photoprism: photo IMG_0020.jpg uid=ptqht8v9yoquygxh file=2022/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  photoprism: photo IMG_0101.jpg uid=ptqhta29828wkvmq file=2023/02/IMG_0101.jpg title='' caption=None fav=False archived=False taken=2023-02-13 labels=[] files=1
+  photoprism: photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  photoprism: photo IMG_0131.jpg uid=ptqhtag2z9dnez7e file=2023/06/IMG_0131.jpg title='' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  photoprism: photo IMG_0140.jpg uid=ptqhtajwuleg1o2v file=2023/07/IMG_0140.jpg title='' caption=None fav=False archived=False taken=2023-07-19 labels=[] files=1
+  photoprism: photo PORTRAIT_01_1.jpg uid=ptqhtbh66celvsml file=2025/06/PORTRAIT_01_1.jpg title='' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+
+### 2 both write layers before the cycle
+$ sudo python3 ../../reconciler/reconcile.py plan --repo /srv/pglab/nas/nfs4-ext4/master --upper immich=/srv/pglab/local/ext4/views/immich/upper --upper photoprism=/srv/pglab/local/ext4/views/photoprism/upper --landing immich=/srv/pglab/apps/immich/library/upload | cut -c1-170
+  immich     new_file       2022/03/IMG_0020.jpg.xmp
+  immich     modified       2022/11/IMG_0080.jpg.xmp
+  immich     delete         2023/07/IMG_0140.jpg
+  photoprism new_file       2022/01/20220109_103200_29D89577.jpg
+  photoprism new_file       2022/01/20220113_163800_073610C8.jpg
+  photoprism new_file       2022/01/20220121_154600_84A75F8F.jpg
+  photoprism new_file       2022/01/20220125_184300_8525B68F.jpg
+  photoprism new_file       2022/01/20220129_130400_96DF9CDD.jpg
+  photoprism delete         2023/03/IMG_0110.jpg
+  photoprism delete         2023/04/IMG_0120.jpg
+  photoprism delete         2023/04/IMG_0120.jpg.xmp
+  photoprism modified       2023/07/IMG_0140.jpg
+  photoprism metadata_only  2023/08/IMG_0150.jpg
+  photoprism delete         2023/10/VID_0160.mp4
+  photoprism delete_dir     2023/12
+  photoprism rename         2023/IMG_0101_moved.jpg  <- 2023/02/IMG_0101.jpg
+  photoprism new_dir        dav-in-renamed
+  photoprism new_file       dav-in-renamed/PPNEW_2_renamed.jpg
+  {"deletes": 14, "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}}], "apps": {"immich": {"summary": {"new_file": 1, "m
+  [rc=0]
+
+### 3 cycle with a low mass-delete threshold (5): the reconciler must refuse and change nothing
+  [cycle 10:07:53] apps:immich photoprism
+  [cycle 10:07:59] apps stopped after 5.3 s
+  [cycle 10:07:59] views unmounted
+    plan: {"deletes": 14, "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}}], "apps": {"immich": {"summary": {"new_file": 1, "modified": 1, "delete": 1}, "warnings": []}, "photoprism": {"summary": {"new_file":
+    result: applied=0 skipped=0 blocked=14 delete requests exceed the threshold of 5: nothing applied, confirmation needed
+  [cycle 10:07:59] reconcile done after 0.4 s (rc=1)
+  [cycle 10:07:59] NAS client cache dropped (drop_caches=2)
+  [cycle 10:08:01] view of immich verified: 280 files, identical to the expected listing
+  [cycle 10:08:02] view of photoprism verified: 273 files, identical to the expected listing
+  [cycle 10:08:31] apps answer again: downtime 36.9 s (stop 5.3, reconcile 0.4, verify 2.9, start 28.4)
+$ cmp /srv/pglab/scratch/orig.before /srv/pglab/scratch/orig.blocked && echo 'master originals identical after the refused cycle'
+  master originals identical after the refused cycle
+  [rc=0]
+
+### 4 cycle with the deletes confirmed
+  [cycle 10:08:32] apps:immich photoprism
+  [cycle 10:08:37] apps stopped after 5.3 s
+  [cycle 10:08:37] views unmounted
+    plan: {"deletes": 14, "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}}], "apps": {"immich": {"summary": {"new_file": 1, "modified": 1, "delete": 1}, "warnings": []}, "photoprism": {"summary": {"new_file": 6, "delete": 4, "modified": 1, "metadata_only": 1, "delete_dir": 1, "
+    result: applied=15 skipped=2 blocked=None
+    skipped: ['immich', 'delete', '2023/07/IMG_0140.jpg', 'conflict']
+    skipped: ['photoprism', 'modified', '2023/07/IMG_0140.jpg', 'conflict']
+  [cycle 10:08:38] reconcile done after 0.6 s (rc=0)
+  [cycle 10:08:38] NAS client cache dropped (drop_caches=2)
+  [cycle 10:08:39] view of immich verified: 273 files, identical to the expected listing
+  [cycle 10:08:40] view of photoprism verified: 273 files, identical to the expected listing
+  [cycle 10:08:53] apps answer again: downtime 20.6 s (stop 5.3, reconcile 0.6, verify 1.8, start 12.9)
+  HTTP 204
+  queues idle after 12 s
+  time="2026-12-23T10:09:14Z" level=info msg="cleanup: deleted 112 files in total [193.044459ms]"
+  time="2026-12-23T10:09:14Z" level=info msg="library: indexed 320 files in 6.695990302s"
+  [cycle 10:09:15] rescan finished 21.8 s after start
+
+### 5 master after the cycle (NAS disk): differences in originals/, and the journal of this cycle
+$ diff /srv/pglab/scratch/orig.before /srv/pglab/scratch/orig.after | grep '^[<>]' | sed -E 's/^([<>]) [0-9a-f]{56}/\1 ../' | sort -k3 | awk '{print $1, $3}' | paste -sd' ' | fold -w 230
+  > 2022/01/20220109_103200_29D89577.jpg > 2022/01/20220113_163800_073610C8.jpg > 2022/01/20220121_154600_84A75F8F.jpg > 2022/01/20220125_184300_8525B68F.jpg > 2022/01/20220129_130400_96DF9CDD.jpg < 2023/02/IMG_0101.jpg < 2023/03/IM
+  G_0110.jpg < 2023/04/IMG_0120.jpg < 2023/04/IMG_0120.jpg.xmp < 2023/10/VID_0160.mp4 < 2023/12/IMG_0174.jpg < 2023/12/IMG_0175.jpg < 2023/12/IMG_0176.jpg < 2023/12/IMG_0177.jpg < 2023/12/IMG_0178.jpg < 2023/12/IMG_0179.jpg < 2023/1
+  2/IMG_0180.jpg < 2023/12/IMG_0181.jpg < 2023/12/SCREEN_0180.png > 2023/IMG_0101_moved.jpg > dav-in-renamed/PPNEW_2_renamed.jpg
+  [rc=0]
+$ sudo tail -n 60 /srv/pglab/nasdisk/ext4/master/state/journal.jsonl | python3 -c "
+import json,sys,collections
+rs=[json.loads(l) for l in sys.stdin]; cyc=rs[-1]['cycle']; rs=[r for r in rs if r['cycle']==cyc]
+c=collections.Counter((r['app'],r['action']) for r in rs)
+for k,v in sorted(c.items()): print(' ', k[0], k[1], v)
+for r in rs:
+    if r['action'] in ('conflict','derived','rename','drop-noop-copy','drop-opaque-marker','skip'): print('  detail:', json.dumps({k:(v[:12] if k.endswith('sha256') or k=='derived_from' else v) for k,v in r.items() if k not in ('ts','cycle')}))
+"
+    - conflict 1
+    immich sidecar-to-meta 2
+    photoprism drop-noop-copy 1
+    photoprism drop-opaque-marker 1
+    photoprism ingest 6
+    photoprism rename 1
+    photoprism trash 13
+    detail: {"app": "-", "action": "conflict", "path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}}
+    detail: {"app": "photoprism", "action": "drop-noop-copy", "path": "2023/08/IMG_0150.jpg", "sha256": "550caaaedc0c", "changed": ["mtime"]}
+    detail: {"app": "photoprism", "action": "rename", "path": "2023/IMG_0101_moved.jpg", "from": "2023/02/IMG_0101.jpg", "sha256": "7da7138208f0"}
+    detail: {"app": "photoprism", "action": "drop-opaque-marker", "path": "dav-in-renamed"}
+  [rc=0]
+
+### 6 both write layers after the cycle
+  immich:
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/03
+  FILE                   1475  0:0       0o644  2022/03/IMG_0020.jpg.xmp
+  DIR                       -  1000:1000 0o775  2022/11
+  FILE                    713  1000:1000 0o664  2022/11/IMG_0080.jpg.xmp
+  DIR                       -  1000:1000 0o775  2023
+  DIR                       -  1000:1000 0o775  2023/07
+  WHITEOUT                  -  0:0       0o0    2023/07/IMG_0140.jpg
+  -- write layer now: 8 entries, 2 files, 1 whiteouts, 2.1 KiB in files
+  photoprism:
+  DIR                       -  1000:1000 0o775  2023
+  DIR                       -  1000:1000 0o775  2023/07
+  FILE                 198175  1000:1000 0o664  2023/07/IMG_0140.jpg
+  -- write layer now: 3 entries, 1 files, 0 whiteouts, 193.5 KiB in files
+
+### 7 state of both apps after the cycle and rescan (< before, > after)
+$ diff /srv/pglab/scratch/im.before /srv/pglab/scratch/im.after | cut -c1-260
+  1,2c1,2
+  < assets total=274 images=272 videos=2
+  < trashed total=0
+  ---
+  > assets total=268 images=267 videos=1
+  > trashed total=13
+  11,12c11,12
+  < asset IMG_0101.jpg id=9726b62d path=/mnt/view/2023/02/IMG_0101.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2023-02-13 tags=[] people=0
+  < asset IMG_0110.jpg id=f4a8c435 path=/mnt/view/2023/03/IMG_0110.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2023-03-21 tags=[] people=0
+  ---
+  > asset IMG_0101.jpg id=9726b62d path=/mnt/view/2023/02/IMG_0101.jpg trashed=True offline=True fav=False vis=timeline edited=False desc='' rating=None date=2023-02-13 tags=[] people=0
+  > asset IMG_0110.jpg id=f4a8c435 path=/mnt/view/2023/03/IMG_0110.jpg trashed=True offline=True fav=False vis=timeline edited=False desc='' rating=None date=2023-03-21 tags=[] people=0
+  [rc=0]
+$ diff /srv/pglab/scratch/pp.before /srv/pglab/scratch/pp.after | cut -c1-260
+  1c1
+  < counts photos=276 videos=1 archived=0 favorites=1 albums=1 people=1
+  ---
+  > counts photos=268 videos=1 archived=0 favorites=1 albums=1 people=1
+  7c7
+  < photo IMG_0101.jpg uid=ptqhta29828wkvmq file=2023/02/IMG_0101.jpg title='' caption=None fav=False archived=False taken=2023-02-13 labels=[] files=1
+  ---
+  > photo IMG_0101.jpg uid=ptqhta29828wkvmq file=2023/IMG_0101_moved.jpg title='Moved / 2023' caption=None fav=False archived=False taken=2023-02-13 labels=[] files=1
+  [rc=0]
+
+### 8 follow-up: how Immich sees the file PhotoPrism renamed, and the conflict file (run after the cycle)
+$ immich.find(<name>) -> (id, path, trashed, offline)
+  IMG_0101_moved.jpg [('8ee36369', '/mnt/view/2023/IMG_0101_moved.jpg', 'active', 'online')]
+  IMG_0101.jpg [('9726b62d', '/mnt/view/2023/02/IMG_0101.jpg', 'trashed', 'offline')]
+  IMG_0140.jpg []
+  PPNEW_2_renamed.jpg [('c7c75d86', '/mnt/view/dav-in-renamed/PPNEW_2_renamed.jpg', 'active', 'online')]

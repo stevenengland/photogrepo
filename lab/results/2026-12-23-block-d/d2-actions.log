@@ -1,0 +1,143 @@
+
+### A1 archive a photo (the UI's first step of deleting)
+$ pp call POST /api/v1/batch/photos/archive {"photos":["ptqhta88yxteyeww"]}
+  HTTP 200 {"code": 200, "message": "Selection archived", "messageId": "Selection archived"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+
+### A2 delete it permanently
+$ pp call POST /api/v1/batch/photos/delete {"photos":["ptqhta88yxteyeww"]}
+  HTTP 200 {"code": 200, "message": "Permanently deleted", "messageId": "Permanently deleted"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2023
+  DIR                       -  1000:1000 0o775  2023/03
+  WHITEOUT                  -  0:0       0o0    2023/03/IMG_0110.jpg
+  -- write layer now: 3 entries, 0 files, 1 whiteouts, 0.0 KiB in files
+
+### A3 archive + delete a photo that has an XMP sidecar in the master (stacked files)
+$ pp call POST /api/v1/batch/photos/delete {"photos":["ptqhtacqoe11pt95"]}
+  HTTP 200 {"code": 200, "message": "Permanently deleted", "messageId": "Permanently deleted"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2023/04
+  WHITEOUT                  -  0:0       0o0    2023/04/IMG_0120.jpg
+  WHITEOUT                  -  0:0       0o0    2023/04/IMG_0120.jpg.xmp
+  -- write layer now: 6 entries, 0 files, 3 whiteouts, 0.0 KiB in files
+
+### A4 archive + delete a video
+$ pp call POST /api/v1/batch/photos/delete {"photos":["ptqhtas5zv8ty3uf"]}
+  HTTP 200 {"code": 200, "message": "Permanently deleted", "messageId": "Permanently deleted"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2023/10
+  WHITEOUT                  -  0:0       0o0    2023/10/VID_0160.mp4
+  -- write layer now: 8 entries, 0 files, 4 whiteouts, 0.0 KiB in files
+
+### B1 edit title, caption, date and favourite
+$ pp call PUT /api/v1/photos/ptqhtagwmbuoi8gq {"Title":"Edited in PhotoPrism","TitleSrc":"manual","Caption":"lab caption","CaptionSrc":"manual","TakenAtLocal":"2021-06-06T10:00:00Z","TakenSrc":"manual","Favorite":true}
+  HTTP 200 {"ID": 130, "TakenAt": "2021-06-06T10:00:00Z", "TakenAtLocal": "2021-06-06T10:00:00Z", "TakenSrc": "manual", "UID": "ptqhtagwmbuoi8gq", "Type": "image", "TypeSrc": "", "Title": "Edited in PhotoPrism", "TitleSrc": "manual", "Caption": "lab caption", "CaptionSrc": "manual", "Path": "2023/06", "Name": "IMG_0130", "OriginalName": "", "Stack": 0, "Favorite": true, "Private": false, "Scan": false, "Pano ...
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 8 entries, 0 files, 4 whiteouts, 0.0 KiB in files
+  storage: sidecar/2023/06/IMG_0130.yml
+
+### B2 add a label, create an album with three photos
+$ pp call POST /api/v1/photos/ptqhtagwmbuoi8gq/label {"Name":"lab-label","Priority":10}
+  HTTP 200 {"ID": 130, "TakenAt": "2021-06-06T10:00:00Z", "TakenAtLocal": "2021-06-06T10:00:00Z", "TakenSrc": "manual", "UID": "ptqhtagwmbuoi8gq", "Type": "image", "TypeSrc": "", "Title": "Edited in PhotoPrism", "TitleSrc": "manual", "Caption": "lab caption", "CaptionSrc": "manual", "Path": "2023/06", "Name": "IMG_0130", "OriginalName": "", "Stack": 0, "Favorite": true, "Private": false, "Scan": false, "Pano ...
+  [rc=0]
+$ pp call POST /api/v1/albums/atqhtebxwvhs5ssj/photos {"photos":["ptqhtagwmbuoi8gq","ptqhtag2z9dnez7e","ptqhtagqtzdym8fh"]}
+  HTTP 200 {"added": [{"PhotoUID": "ptqhtagwmbuoi8gq", "AlbumUID": "atqhtebxwvhs5ssj", "Order": 0, "Hidden": false, "Missing": false, "CreatedAt": "2026-12-23T10:06:12Z", "UpdatedAt": "2026-12-23T10:06:12Z", "Photo": null, "Album": null}, {"PhotoUID": "ptqhtag2z9dnez7e", "AlbumUID": "atqhtebxwvhs5ssj", "Order": 0, "Hidden": false, "Missing": false, "CreatedAt": "2026-12-23T10:06:12Z", "UpdatedAt": "2026-12-2 ...
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 8 entries, 0 files, 4 whiteouts, 0.0 KiB in files
+  storage: backup/albums/album/atqhtebxwvhs5ssj.yml
+
+### B3 name a face cluster (creates a person)
+  named marker mtqhtbntl8m1i3uu of face 5TUTHU7V: HTTP 200, subject=jtqhtef6syseo53v
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 8 entries, 0 files, 4 whiteouts, 0.0 KiB in files
+
+### C1 web upload (two photos)
+$ pp upload /srv/pglab/scratch/ppupl/PPNEW_0.jpg /srv/pglab/scratch/ppupl/PPNEW_1.jpg
+  upload: HTTP 200 {"code": 200, "message": "2 files uploaded in 0 s", "messageId": "%d files uploaded in %d s", "messageParams": [2, 0]} | process: HTTP 200 {"code": 200, "message": "Upload has been processed", "messageId": "Upload has been processed"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/01
+  FILE                 239217  0:0       0o664  2022/01/20220109_103200_29D89577.jpg
+  FILE                 200575  0:0       0o664  2022/01/20220113_163800_073610C8.jpg
+  -- write layer now: 12 entries, 2 files, 4 whiteouts, 429.5 KiB in files
+
+### C2 WebDAV: PUT a new file, then MOVE (rename) it, then MOVE a whole master directory
+$ curl -sS -o /dev/null -w 'MKCOL HTTP %{http_code}\n' -u admin:$PW -X MKCOL http://127.0.0.1:2342/originals/dav-in/
+  MKCOL HTTP 401
+  [rc=0]
+$ dav -T /srv/pglab/scratch/ppupl/PPNEW_2.jpg http://127.0.0.1:2342/originals/dav-in/PPNEW_2.jpg
+  HTTP 409
+  [rc=0]
+$ dav -X MOVE -H Destination: http://127.0.0.1:2342/originals/dav-in/PPNEW_2_renamed.jpg http://127.0.0.1:2342/originals/dav-in/PPNEW_2.jpg
+  HTTP 404
+  [rc=0]
+$ dav -X MOVE -H Destination: http://127.0.0.1:2342/originals/2023/05-renamed http://127.0.0.1:2342/originals/2023/05
+  HTTP 403
+  [rc=0]
+$ docker exec pg_photoprism sh -c 'ls /photoprism/originals/2023 | tr "\n" " "'; docker logs --since 20s pg_photoprism 2>&1 | grep -iE 'webdav|cross-device|rename' | tail -3 | sed 's/time="[^"]*" //' | cut -c1-200
+  01 02 03 04 05 06 07 08 09 10 11 12 level=error msg="webdav: open /photoprism/originals/dav-in/PPNEW_2.jpg: no such file or directory in PUT /originals/dav-in/PPNEW_2.jpg"
+  level=error msg="webdav: rename /photoprism/originals/2023/05 /photoprism/originals/2023/05-renamed: invalid cross-device link in MOVE /originals/2023/05"
+  [rc=0]
+$ dav -X MOVE -H Destination: http://127.0.0.1:2342/originals/2023/IMG_0101_moved.jpg http://127.0.0.1:2342/originals/2023/01/IMG_0101.jpg
+  HTTP 404
+  [rc=0]
+$ dav -X DELETE http://127.0.0.1:2342/originals/2023/02/IMG_0105.jpg
+  HTTP 404
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 12 entries, 2 files, 4 whiteouts, 429.5 KiB in files
+
+### C3 import: three files in the import folder, imported with 'move'
+$ sudo cp /srv/pglab/scratch/ppupl/PPNEW_3.jpg /srv/pglab/scratch/ppupl/PPNEW_4.jpg /srv/pglab/scratch/ppupl/PPNEW_5.jpg /srv/pglab/apps/photoprism/import/
+  [rc=0]
+$ docker exec pg_photoprism photoprism import 2>&1 | grep -E 'level=(warn|error)|imported|import: ' | sed 's/time="[^"]*" //' | tail -5 | cut -c1-200; sudo ls /srv/pglab/apps/photoprism/import | wc -l
+  level=info msg="import: moving main jpg file PPNEW_5.jpg to 2022/01/20220129_130400_96DF9CDD.jpg"
+  level=info msg="import: added main jpg file 2022/01/20220121_154600_84A75F8F.jpg"
+  level=info msg="import: added main jpg file 2022/01/20220125_184300_8525B68F.jpg"
+  level=info msg="import: added main jpg file 2022/01/20220129_130400_96DF9CDD.jpg"
+  level=info msg="library: imported 3 files in 5.019991705s"
+  0
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/photoprism/upper   # changes since the previous step
+  FILE                 214642  0:0       0o644  2022/01/20220121_154600_84A75F8F.jpg
+  FILE                 239024  0:0       0o644  2022/01/20220125_184300_8525B68F.jpg
+  FILE                 238863  0:0       0o644  2022/01/20220129_130400_96DF9CDD.jpg
+  -- write layer now: 15 entries, 5 files, 4 whiteouts, 1105.8 KiB in files
+
+### after all actions
+  MASTER originals UNCHANGED (digest 02011a29d0b034e9 b2b4847a97a42723 )
+$ pp state IMG_0110.jpg IMG_0130.jpg IMG_0101.jpg
+  counts photos=276 videos=1 archived=0 favorites=1 albums=1 people=1
+  album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=['IMG_0130.jpg', 'IMG_0131.jpg', 'IMG_0132.jpg']
+  person 'Lab Person One' uid=jtqhtef6syseo53v files=6
+  unnamed face clusters=3
+  photo IMG_0110.jpg: NOT FOUND
+  photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  photo IMG_0101.jpg uid=ptqhta29828wkvmq file=2023/02/IMG_0101.jpg title='' caption=None fav=False archived=False taken=2023-02-13 labels=[] files=1
+  [rc=0]
+$ sudo python3 ../../reconciler/reconcile.py plan --repo /srv/pglab/nas/nfs4-ext4/master --upper photoprism=/srv/pglab/local/ext4/views/photoprism/upper | cut -c1-150
+  photoprism new_file       2022/01/20220109_103200_29D89577.jpg
+  photoprism new_file       2022/01/20220113_163800_073610C8.jpg
+  photoprism new_file       2022/01/20220121_154600_84A75F8F.jpg
+  photoprism new_file       2022/01/20220125_184300_8525B68F.jpg
+  photoprism new_file       2022/01/20220129_130400_96DF9CDD.jpg
+  photoprism delete         2023/03/IMG_0110.jpg
+  photoprism delete         2023/04/IMG_0120.jpg
+  photoprism delete         2023/04/IMG_0120.jpg.xmp
+  photoprism delete         2023/10/VID_0160.mp4
+  {"deletes": 4, "conflicts": [], "apps": {"photoprism": {"summary": {"new_file": 5, "delete": 4}, "warnings": []}}, "landing": {}}
+  [rc=0]
