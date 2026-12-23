@@ -110,7 +110,7 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 | 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry. `ON_CONFLICT=manual\|keep\|delete`, default `manual`, with commands to list and decide | rules in #27; **toggle and default confirmed by the owner** |
 | 11 | The cycle clears the NFS client cache with `drop_caches=2` and verifies the listing | block A section 2 |
 | 12 | Rescans were triggered by API (Immich) and CLI (PhotoPrism) in the lab | fastest for tests; the apps' own schedules would keep the API out of the path |
-| 13 | `redirect_dir` stays off, so directory renames of master directories fail in the app | tested on both apps' side in `lab/results/2026-12-23-redirect-dir/`: it works, but switching it off again cost PhotoPrism album membership, favourites and edits of 124 photos, it cannot be mounted in an unprivileged container, and the reconciler does not support it (it refuses such a write layer) |
+| 13 | `redirect_dir` stays off, so directory renames of master directories fail in the app | tested on both apps' side in `lab/results/2026-12-23-redirect-dir/`: it works, but switching it off again removed 124 photos from PhotoPrism's index, which later came back with new uids and without the album, favourite and edits they had, it cannot be mounted in an unprivileged container, and the reconciler does not support it (it refuses such a write layer) |
 
 ## Open risks
 

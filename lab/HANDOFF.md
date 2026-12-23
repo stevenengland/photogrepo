@@ -28,8 +28,9 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
   `lab/results/2026-12-23-reconciler/RESULTS.md`.
 - Konflikte: Schalter `ON_CONFLICT=manual|keep|delete`, Standard `manual` (Entscheidung des Besitzers).
   `cycle.sh conflicts` listet, `cycle.sh decide` hält eine Entscheidung fest.
-- `redirect_dir` bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`. Zurückschalten kostete
-  PhotoPrism Alben, Favoriten und Bearbeitungen von 124 Fotos (danach wiederhergestellt).
+- `redirect_dir` bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`. Nach dem
+  Zurückschalten fielen 124 Fotos aus PhotoPrisms Index; sie kamen mit neuen uids wieder, Album, Favorit und
+  Bearbeitungen waren weg (Stand danach aus der Sicherung wiederhergestellt).
 - Laufend: rclone (SFTP) als Master-Mount und Änderungen live in beide Richtungen.
 
 **Die wichtigsten Befunde**
