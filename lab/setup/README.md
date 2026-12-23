@@ -10,6 +10,8 @@ Scripts that build the VM test lab from scratch. Run them in order; each is idem
 | `20-nas.sh` | NFS (v3 + v4.2) and SMB exports of the NAS disks, bound to loopback and firewalled, mounted back under `nas/`: `nfs4-*`, `nfs3-*` (rw, no_root_squash), `nfs4ro-*` (ro, root_squash), `smb-*`, `smbro-*`. |
 | `25-incus.sh` | Incus (LXC) with a local bridge, plus the forward rule Docker's firewall needs. |
 | `30-testdata.py`, `31-portraits.sh` | Synthetic test library with EXIF dates, sidecars, videos; public-domain portraits for face recognition. |
+| `05-swap.sh` | 4 GB swap file (the VM has about 7 GB RAM). |
+| `40-apps.sh` | Test library in repo layout, Immich and PhotoPrism per Compose on their overlay views, Immich admin and external library. |
 | `90-status.sh` | Mounts, exports, listeners, firewall. |
 | `reset.sh` | Back to a known state: `scratch`, `apps`, `nas`, `all`. |
 
