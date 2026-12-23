@@ -1,0 +1,101 @@
+
+### host: propagation of the filesystem that holds the view directory
+$ findmnt -no TARGET,PROPAGATION -T /srv/pglab/scratch/blockb-views
+  / shared
+  [rc=0]
+
+### 1 app container started BEFORE the view is mounted (rslave and private bind of the still empty dir)
+$ docker run -d --name pgb-app-slave -v /srv/pglab/scratch/blockb-views/app:/data:rslave alpine:3 sleep 3600
+  4eee9d20f46ef02ff1e15e10eabaaffa558c4b908dfae230fc9960768f44703e
+  [rc=0]
+$ docker run -d --name pgb-app-private -v /srv/pglab/scratch/blockb-views/app:/data alpine:3 sleep 3600
+  656acde851987ca5933e7a4c0c46973e70794870e543cad6511d70ffcd0711c8
+  [rc=0]
+
+### 2 service container mounts the overlay into a bind mount with rshared propagation
+$ docker run -d --name pgb-svc --cap-add SYS_ADMIN --security-opt apparmor=unconfined -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/prop:/w --mount type=bind,src=/srv/pglab/scratch/blockb-views,dst=/views,bind-propagation=rshared alpine:3 sh -c mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /views/app && sleep 3600
+  9a383ddef13fa62f65538779db92ab0721b8fbb29f35007e67f6075c9ec21bcb
+  [rc=0]
+$ findmnt -no TARGET,FSTYPE /srv/pglab/scratch/blockb-views/app; ls /srv/pglab/scratch/blockb-views/app | head -3
+  /srv/pglab/scratch/blockb-views/app overlay
+  2022
+  2023
+  2024
+  [rc=0]
+$ docker exec pgb-app-slave   sh -c 'ls /data | head -3; grep -c " /data " /proc/mounts'
+  2022
+  2023
+  2024
+  2
+  [rc=0]
+$ docker exec pgb-app-private sh -c 'ls /data | head -3; grep -c " /data " /proc/mounts'
+  1
+  [rc=0]
+
+### 3 app container started AFTER the mount (plain bind, no propagation flag)
+$ docker run -d --name pgb-app-late -v /srv/pglab/scratch/blockb-views/app:/data alpine:3 sleep 3600
+  71eb4df93ae845093fabd287489db7a8215913421fca8ab9f3dd8e634f90e80f
+  [rc=0]
+$ docker exec pgb-app-late sh -c 'ls /data | head -3; rm /data/2022/01/IMG_0002.jpg; ls -la /data/2022/01 | head -4'
+  2022
+  2023
+  2024
+  total 984
+  drwxrwxr-x    1 1000     1000          4096 Dec 23 09:30 .
+  drwxrwxr-x    1 1000     1000          4096 Dec 23 09:26 ..
+  -rw-rw-r--    1 1000     1000        151737 Jan  9  2022 IMG_0001.jpg
+  [rc=0]
+$ sudo ls -la /srv/pglab/local/ext4/blockb/prop/upper/2022/01/
+  total 8
+  drwxrwxr-x+ 2 agent agent 4096 Dec 23 09:30 .
+  drwxrwxr-x+ 3 agent agent 4096 Dec 23 09:26 ..
+  c---------  2 root  root  0, 0 Dec 23 09:30 IMG_0002.jpg
+  [rc=0]
+
+### 4 refresh while app containers keep running: service unmounts and mounts again
+$ docker exec pgb-svc umount /views/app; echo umount rc=$?
+  umount rc=0
+  [rc=0]
+$ docker exec pgb-app-slave sh -c 'ls /data | wc -l'
+  0
+  [rc=0]
+$ docker exec pgb-app-late  sh -c 'ls /data | wc -l'   # plain bind: still holds the old overlay?
+  4
+  [rc=0]
+$ grep -c 'overlay /srv/pglab/scratch/blockb-views/app' /proc/mounts; sudo grep -l 'blockb/prop/upper' /proc/[0-9]*/mountinfo 2>/dev/null | wc -l   # processes still pinning the old overlay
+  0
+  0
+  [rc=0]
+$ sudo touch /srv/pglab/local/ext4/blockb/prop/upper/REFRESH_MARKER.jpg
+  [rc=0]
+$ docker exec pgb-svc sh -c 'mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /views/app; echo mount rc=$?'
+  mount rc=0
+  [rc=0]
+$ docker exec pgb-app-slave sh -c 'ls /data | tr "\n" " "'
+  2022 2023 2024 2025 REFRESH_MARKER.jpg   [rc=0]
+$ docker exec pgb-app-late  sh -c 'ls /data | tr "\n" " "'
+  2022 2023 2024 2025 REFRESH_MARKER.jpg   [rc=0]
+
+### 5 service container dies: does the view survive for the apps and on the host?
+$ docker rm -f pgb-svc
+  pgb-svc
+  [rc=0]
+$ findmnt -no TARGET,FSTYPE /srv/pglab/scratch/blockb-views/app; docker exec pgb-app-slave sh -c 'ls /data | wc -l'
+  /srv/pglab/scratch/blockb-views/app overlay
+  5
+  [rc=0]
+
+### 6 app container restarted while the view is NOT mounted (the empty-library failure mode)
+$ sudo umount /srv/pglab/scratch/blockb-views/app; docker restart -t 1 pgb-app-slave >/dev/null; docker exec pgb-app-slave sh -c 'ls /data | wc -l'
+  0
+  [rc=0]
+
+### kernel log during part 4 (second overlay on the same upper while an app container still pins the first)
+$ sudo dmesg | grep -i overlayfs | tail -4
+  overlayfs: null uuid in non-single lower fs 'pgo-test-105512.lower/T12c2', falling back to xino=off,index=off,nfs_export=off.
+  overlayfs: null uuid in non-single lower fs 'pgo-test-105512.lower/T12c2', falling back to xino=off,index=off,nfs_export=off.
+  overlayfs: null uuid in non-single lower fs 'pgo-test-105512.lower/T12d', falling back to xino=off,index=off,nfs_export=off.
+  overlayfs: null uuid in non-single lower fs 'pgo-test-105512.lower/T12d', falling back to xino=off,index=off,nfs_export=off.
+$ sudo dmesg | grep -iE "overlayfs.*(in-use|undefined)" | tail -2
+  overlayfs: upperdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+  overlayfs: workdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.

@@ -1,0 +1,77 @@
+
+### host: docker security defaults
+$ docker info --format '{{.ServerVersion}} {{.Driver}} {{.SecurityOptions}}'
+  29.10.2 overlayfs [name=apparmor,profile=default name=seccomp,profile=builtin name=cgroupns]
+  [rc=0]
+$ sysctl kernel.apparmor_restrict_unprivileged_userns kernel.unprivileged_userns_clone
+  kernel.apparmor_restrict_unprivileged_userns = 1
+  kernel.unprivileged_userns_clone = 1
+  [rc=0]
+
+### 1 default container (no extra privileges)
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w alpine:3 sh -c mkdir -p /w/upper /w/work /merged && mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /merged && ls /merged | head -3 && rm /merged/2022/01/IMG_0001.jpg && ls -la /w/upper/2022/01/ && umount /merged
+  mount: permission denied (are you root?)
+  [rc=1]
+
+### 2 --cap-add SYS_ADMIN (AppArmor docker-default and seccomp default still active)
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w --cap-add SYS_ADMIN alpine:3 sh -c mkdir -p /w/upper /w/work /merged && mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /merged && ls /merged | head -3 && rm /merged/2022/01/IMG_0001.jpg && ls -la /w/upper/2022/01/ && umount /merged
+  mount: mounting overlay on /merged failed: Permission denied
+  [rc=255]
+
+### 3 --cap-add SYS_ADMIN --security-opt apparmor=unconfined (seccomp default active)
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w --cap-add SYS_ADMIN --security-opt apparmor=unconfined alpine:3 sh -c mkdir -p /w/upper /w/work /merged && mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /merged && ls /merged | head -3 && rm /merged/2022/01/IMG_0001.jpg && ls -la /w/upper/2022/01/ && umount /merged
+  2022
+  2023
+  2024
+  total 8
+  drwxrwxr-x    2 1000     1000          4096 Dec 23 09:30 .
+  drwxrwxr-x    3 1000     1000          4096 Dec 23 09:26 ..
+  c---------    2 root     root        0,   0 Dec 23 09:30 IMG_0001.jpg
+  [rc=0]
+
+### 4 --cap-add SYS_ADMIN --security-opt apparmor=unconfined --security-opt seccomp=unconfined
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w --cap-add SYS_ADMIN --security-opt apparmor=unconfined --security-opt seccomp=unconfined alpine:3 sh -c mkdir -p /w/upper /w/work /merged && mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /merged && ls /merged | head -3 && rm /merged/2022/01/IMG_0001.jpg && ls -la /w/upper/2022/01/ && umount /merged
+  2022
+  2023
+  2024
+  total 8
+  drwxrwxr-x    2 1000     1000          4096 Dec 23 09:30 .
+  drwxrwxr-x    3 1000     1000          4096 Dec 23 09:26 ..
+  c---------    2 root     root        0,   0 Dec 23 09:30 IMG_0001.jpg
+  [rc=0]
+
+### 5 --privileged
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w --privileged alpine:3 sh -c mkdir -p /w/upper /w/work /merged && mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,xino=off,index=off,metacopy=off,redirect_dir=off /merged && ls /merged | head -3 && rm /merged/2022/01/IMG_0001.jpg && ls -la /w/upper/2022/01/ && umount /merged
+  2022
+  2023
+  2024
+  total 12
+  drwxrwxr-x    2 1000     1000          4096 Dec 23 09:30 .
+  drwxrwxr-x    3 1000     1000          4096 Dec 23 09:26 ..
+  c---------    2 root     root        0,   0 Dec 23 09:30 IMG_0001.jpg
+  [rc=0]
+
+### 6 no capabilities, own user namespace inside a default container (unshare -Urm + userxattr)
+$ docker run --rm -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w alpine:3 sh -c apk add -q util-linux >/dev/null 2>&1; mkdir -p /w/upper /w/work /merged; unshare -Urm sh -c "mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,userxattr /merged && ls /merged | head -3 && rm -r /merged/2022/01 && ls -la /w/upper/2022/"
+  unshare: unshare failed: Operation not permitted
+  [rc=1]
+
+### 7 same, with seccomp=unconfined and apparmor=unconfined
+$ docker run --rm --security-opt seccomp=unconfined --security-opt apparmor=unconfined -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w alpine:3 sh -c apk add -q util-linux >/dev/null 2>&1; mkdir -p /w/upper /w/work /merged; unshare -Urm sh -c "mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,userxattr /merged && ls /merged | head -3 && rm -r /merged/2022/01 && ls -la /w/upper/2022/"
+  unshare: write failed /proc/self/uid_map: Operation not permitted
+  [rc=1]
+
+### 8 same, with seccomp=unconfined only
+$ docker run --rm --security-opt seccomp=unconfined -v /srv/pglab/nas/nfs4ro-ext4/master:/lower:ro -v /srv/pglab/local/ext4/blockb/caps:/w alpine:3 sh -c apk add -q util-linux >/dev/null 2>&1; mkdir -p /w/upper /w/work /merged; unshare -Urm sh -c "mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/upper,workdir=/w/work,userxattr /merged && ls /merged | head -3 && rm -r /merged/2022/01 && ls -la /w/upper/2022/"
+  unshare: cannot change root filesystem propagation: Permission denied
+  [rc=1]
+
+### kernel log (apparmor denials during the runs)
+$ sudo dmesg | grep -E 'apparmor="DENIED"' | grep -E 'mount|userns' | tail -6 | sed -E 's/^\[[^]]*\] //; s/audit\([0-9.:]+\)/audit(..)/' | cut -c1-260
+  audit: type=1400 audit(..): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=16425 comm="fusermount3" capability=7  capname="setuid"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=16697 comm="fusermount3" capability=1  capname="dac_override"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=16697 comm="fusermount3" capability=7  capname="setuid"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="capable" class="cap" profile="fusermount3" pid=16711 comm="fusermount3" capability=7  capname="setuid"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="mount" class="mount" info="failed mntpnt match" error=-13 profile="fusermount3" name="/" pid=16744 comm="fusermount3" flags="rw, rprivate"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="capable" class="cap" profile="unprivileged_userns" pid=102066 comm="unshare" capability=21  capname="sys_admin"
+  [rc=0]
