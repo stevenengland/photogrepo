@@ -1,0 +1,135 @@
+
+## copy-mv [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "copy+whiteout (EXDEV fallback)"}
+  cycle 1: applied=5 skipped=[]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: apply-start -
+  journal: rename 2023/05-new/a.jpg <- 2023/05/a.jpg
+  journal: rename 2023/05-new/b.jpg <- 2023/05/b.jpg
+  journal: rename 2023/05-new/c.jpg <- 2023/05/c.jpg
+  journal: rename 2023/05-new/sub/e.jpg <- 2023/05/sub/e.jpg
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## copy-mv-add-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/n.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/a.jpg", "from": "2023/05/a.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/b.jpg", "from": "2023/05/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_file", "path": "2023/05-new/n.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=6 skipped=[]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: apply-start -
+  journal: rename 2023/05-new/a.jpg <- 2023/05/a.jpg
+  journal: rename 2023/05-new/b.jpg <- 2023/05/b.jpg
+  journal: rename 2023/05-new/c.jpg <- 2023/05/c.jpg
+  journal: rename 2023/05-new/sub/e.jpg <- 2023/05/sub/e.jpg
+  journal: ingest 2023/05-new/n.jpg
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## copy-mv-delete-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/b.jpg", "from": "2023/05/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=4 skipped=[]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: apply-start -
+  journal: trash 2023/05/a.jpg
+  journal: rename 2023/05-new/b.jpg <- 2023/05/b.jpg
+  journal: rename 2023/05-new/c.jpg <- 2023/05/c.jpg
+  journal: rename 2023/05-new/sub/e.jpg <- 2023/05/sub/e.jpg
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/05/a.jpg']; still in originals: none; in trash: ['20261223T172246Z/2023/05/a.jpg']
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## copy-mv-change-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/a.jpg", "from": "2023/05/a.jpg"}
+  classified: {"type": "new_file", "path": "2023/05-new/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=5 skipped=[]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: apply-start -
+  journal: trash 2023/05/b.jpg
+  journal: rename 2023/05-new/a.jpg <- 2023/05/a.jpg
+  journal: rename 2023/05-new/c.jpg <- 2023/05/c.jpg
+  journal: rename 2023/05-new/sub/e.jpg <- 2023/05/sub/e.jpg
+  journal: ingest 2023/05-new/b.jpg
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  journal: apply-start -
+  journal: apply-end -
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/05/b.jpg']; still in originals: none; in trash: ['20261223T172247Z/2023/05/b.jpg']
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-out-then-delete-parent [redirect_dir=on]
+  steps: mv 2023/05 2024/05 -> ok; rmtree 2023 -> ok
+  write layer: whiteout 2023; dir redirect=/2023/05 2024/05
+  classified: {"type": "delete_dir", "path": "2023"}
+  classified: {"type": "rename_dir", "path": "2024/05", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  reconcile rc=1 []
+  journal: refused -
+  write layer after: whiteout 2023; dir redirect=/2023/05 2024/05
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/06/d.jpg']; still in originals: ['2023/06/d.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none

@@ -1,18 +1,32 @@
 #!/bin/bash
 # cycle.sh - one refresh cycle of the lab: stop apps, reconcile, verify the views, start apps, rescan.
 #   cycle.sh [app ...]          default: every app that has a compose project and an upper dir
+#   cycle.sh conflicts          list open conflicts (apps keep running, nothing is changed)
+#   cycle.sh decide PATH STATE keep|delete      record a decision, the next cycle carries it out
+#   cycle.sh decide PATH - clear                withdraw it
 # Environment: MAX_DELETES (50), CONFIRM_DELETES=1, PRE_START_HOOK (command run after reconcile,
 #              before the views come back: the place where new photos are ingested into the master),
 #              CACHE_SYNC=drop|none (how the NAS client cache is made coherent, default drop),
+#              ON_CONFLICT=manual|keep|delete (one app deleted what another changed; default manual),
 #              RESCAN=1 (trigger the apps' own scan instead of waiting for their schedule)
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); . "$HERE/../setup/lab.env"
 REPO_RW=${REPO_RW:-$NAS/nfs4-ext4/master}          # the service's read-write path to the repo
-APPS=${*:-}; [ -z "$APPS" ] && for a in immich photoprism; do [ -d "$LOCAL/ext4/views/$a/upper" ] && [ -f "$HERE/../apps/$a/.env" ] && APPS="$APPS $a"; done
+ALL=; for a in immich photoprism; do [ -d "$LOCAL/ext4/views/$a/upper" ] && [ -f "$HERE/../apps/$a/.env" ] && ALL="$ALL $a"; done
+CMD=; case ${1:-} in conflicts|decide) CMD=$1; shift; DEC=("$@"); set --;; esac
+APPS=${*:-$ALL}
 ts() { date +%s.%N; }; el() { python3 -c "import sys; print('%.1f' % (float(sys.argv[2])-float(sys.argv[1])))" "$1" "$2"; }
 log() { echo "[cycle $(date -u +%H:%M:%S)] $*"; }
 compose() { local a=$1; shift; docker compose -f "$HERE/../apps/$a/compose.yml" --env-file "$HERE/../apps/$a/.env" "$@"; }
 landing_of() { case $1 in immich) echo "$PGLAB/apps/immich/library/upload";; esac; }
+
+args=(); for a in $APPS; do args+=(--upper "$a=$LOCAL/ext4/views/$a/upper"); l=$(landing_of $a); [ -n "$l" ] && args+=(--landing "$a=$l"); done
+# apps that are not part of this cycle keep running; their write layers are read to find conflicts
+for a in $ALL; do case " $APPS " in *" $a "*) ;; *) args+=(--watch "$a=$LOCAL/ext4/views/$a/upper");; esac; done
+case $CMD in
+  conflicts) exec sudo python3 "$HERE/reconcile.py" conflicts --repo "$REPO_RW" "${args[@]}";;
+  decide) exec sudo python3 "$HERE/reconcile.py" decide --repo "$REPO_RW" "${args[@]}" --path "${DEC[0]:?path}" --state "${DEC[1]:?state}" --take "${DEC[2]:?keep, delete or clear}";;
+esac
 
 T0=$(ts)
 log "apps:$APPS"
@@ -23,9 +37,9 @@ for a in $APPS; do
 done
 log "views unmounted"
 
-args=(); for a in $APPS; do args+=(--upper "$a=$LOCAL/ext4/views/$a/upper"); l=$(landing_of $a); [ -n "$l" ] && args+=(--landing "$a=$l"); done
-sudo python3 "$HERE/reconcile.py" apply --repo "$REPO_RW" "${args[@]}" --max-deletes "${MAX_DELETES:-50}" ${CONFIRM_DELETES:+--confirm-deletes} > "$PGLAB/scratch/last-reconcile.json"; rc=$?
+sudo python3 "$HERE/reconcile.py" apply --repo "$REPO_RW" "${args[@]}" --max-deletes "${MAX_DELETES:-50}" --on-conflict "${ON_CONFLICT:-manual}" ${CONFIRM_DELETES:+--confirm-deletes} > "$PGLAB/scratch/last-reconcile.json"; rc=$?
 python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('  plan:', json.dumps(d['plan'])); print('  result: applied=%d skipped=%d blocked=%s' % (d['result']['applied'], len(d['result']['skipped']), d['result']['blocked'])); [print('  skipped:', s) for s in d['result']['skipped']]" "$PGLAB/scratch/last-reconcile.json"
+python3 -c "import json,sys; [print('  OPEN CONFLICT:', c['path'], '(see: cycle.sh conflicts)') for c in json.load(open(sys.argv[1]))['plan']['conflicts'] if c['waits']]" "$PGLAB/scratch/last-reconcile.json"
 T2=$(ts); log "reconcile done after $(el $T1 $T2) s (rc=$rc)"
 if [ -n "${PRE_START_HOOK:-}" ]; then log "hook: $PRE_START_HOOK"; bash -c "$PRE_START_HOOK"; fi
 sync
@@ -41,7 +55,7 @@ for a in $APPS; do
   docker volume inspect "pg-${a}_view" >/dev/null 2>&1 || compose $a create >/dev/null 2>&1
   vt=$(docker volume inspect -f '{{index .Options "type"}}' "pg-${a}_view" 2>/dev/null)
   if [ "$vt" != overlay ]; then log "view volume of $a is not an overlay volume (type='$vt')"; fail=1; continue; fi
-  sudo python3 "$HERE/reconcile.py" expect --repo "$REPO_RW" --upper "$LOCAL/ext4/views/$a/upper" > "$PGLAB/scratch/expect-$a.txt"
+  sudo python3 "$HERE/reconcile.py" expect --repo "$REPO_RW" --upper "$a=$LOCAL/ext4/views/$a/upper" > "$PGLAB/scratch/expect-$a.txt"
   docker run --rm -v "pg-${a}_view:/v:ro" alpine:3 sh -c 'cd /v && find . -type f | sed "s#^\./##" | sort' > "$PGLAB/scratch/merged-$a.txt" 2> "$PGLAB/scratch/merged-$a.err" || { log "view of $a does not mount: $(head -c 300 "$PGLAB/scratch/merged-$a.err")"; fail=1; continue; }
   sort -o "$PGLAB/scratch/expect-$a.txt" "$PGLAB/scratch/expect-$a.txt"
   if cmp -s "$PGLAB/scratch/expect-$a.txt" "$PGLAB/scratch/merged-$a.txt"; then log "view of $a verified: $(wc -l < "$PGLAB/scratch/merged-$a.txt") files, identical to the expected listing"
