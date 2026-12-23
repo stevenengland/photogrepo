@@ -1,0 +1,2 @@
+# lab.env holds paths only, no secrets (the root .gitignore excludes *.env).
+!lab.env
