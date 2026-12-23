@@ -1,0 +1,22 @@
+
+### metadata edit on a read-only external library, polled
+  PUT /assets/<id> {description, rating:3} -> HTTP 200 | response shows description='edited on a read-only mount' rating=3
+  t= 0.5s GET -> description='edited on a read-only mount' rating=3
+  t= 2.0s GET -> description='' rating=None
+  t= 5.0s GET -> description='' rating=None
+  t=15.0s GET -> description='' rating=None
+  t=40.0s GET -> description='' rating=None
+$ docker logs --since 70s pg_immich_server 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -iE 'error|warn|EROFS|sidecar|exiftool' | grep -v RouterExplorer | cut -c1-260 | head -8
+  (node:7) ExperimentalWarning: WASI is an experimental feature and might change at any time
+  (Use `node --trace-warnings ...` to show where the warning was created)
+  (node:27) ExperimentalWarning: WASI is an experimental feature and might change at any time
+  (Use `node --trace-warnings ...` to show where the warning was created)
+  [Nest] 7  - 12/23/2026, 10:33:38 AM     LOG [Microservices:ServerService] Feature Flags: {"smartSearch":true,"facialRecognition":true,"duplicateDetection":true,"map":true,"reverseGeocoding":true,"importFaces":false,"sidecar":true,"search":true,"trash":true,"oa
+  [Nest] 27  - 12/23/2026, 10:33:39 AM     LOG [Api:ServerService] Feature Flags: {"smartSearch":true,"facialRecognition":true,"duplicateDetection":true,"map":true,"reverseGeocoding":true,"importFaces":false,"sidecar":true,"search":true,"trash":true,"oauth":fals
+  [Nest] 27  - 12/23/2026, 10:33:40 AM    WARN [Api:LegacyRouteConverter] Unsupported route path: "/api/*". In previous versions, the symbols ?, *, and + were used to denote optional or repeating path parameters. The latest version of "path-to-regexp" now requir
+  [Nest] 7  - 12/23/2026, 10:33:55 AM    WARN [Microservices:MetadataRepository] Error writing exif data (/mnt/ro/IMG_0039.jpg.xmp): Error: Error creating file: /mnt/ro/IMG_0039.jpg.xmp - /mnt/ro/IMG_0039.jpg.xmp
+  [rc=0]
+$ ls /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/ | grep -c xmp
+  0
+  [rc=1]
+ Container pg_immich_server Started 

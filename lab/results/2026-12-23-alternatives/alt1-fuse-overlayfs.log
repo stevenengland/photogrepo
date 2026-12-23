@@ -1,0 +1,94 @@
+
+### version
+$ fuse-overlayfs --version | head -2
+  fusermount3 version: 3.18.2
+  fuse-overlayfs: version 1.13-dev
+  [rc=0]
+
+### 1 as root, lower = read-only NFS mount
+$ sudo fuse-overlayfs -o lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/originals,upperdir=/srv/pglab/local/ext4/alt-fuse/u-root,workdir=/srv/pglab/local/ext4/alt-fuse/w-root,allow_other /srv/pglab/scratch/alt-fuse-merged
+  unknown argument ignored: lazytime
+  [rc=0]
+$ sudo env M=/srv/pglab/scratch/alt-fuse-merged bash -c 'rm $M/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r $M/2022/02 && echo dir-delete ok; python3 -c "import os,sys; os.rename(sys.argv[1]+\"/2022/03\", sys.argv[1]+\"/2022/03-renamed\")" $M && echo "rename(2) of a lower dir ok"; chmod 600 $M/2022/04/IMG_0022.jpg && echo chmod ok; echo new > $M/2022/04/NEW.jpg && echo new-file ok'
+  file-delete ok
+  dir-delete ok
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+      import os,sys; os.rename(sys.argv[1]+"/2022/03", sys.argv[1]+"/2022/03-renamed")
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  OSError: [Errno 18] Invalid cross-device link: '/srv/pglab/scratch/alt-fuse-merged/2022/03' -> '/srv/pglab/scratch/alt-fuse-merged/2022/03-renamed'
+  chmod ok
+  new-file ok
+  [rc=0]
+$ sudo python3 ../lib/upper_ls.py /srv/pglab/local/ext4/alt-fuse/u-root | head -12; sudo getfattr -d -m - /srv/pglab/local/ext4/alt-fuse/u-root/2022/03-renamed /srv/pglab/local/ext4/alt-fuse/u-root/2022/04/IMG_0022.jpg 2>/dev/null | grep -v '^$' | cut -c1-120
+    DIR                       -  1000:1000 0o775  2022
+    DIR                       -  1000:1000 0o775  2022/01
+    WHITEOUT                  -  0:0       0o0    2022/01/IMG_0001.jpg
+    WHITEOUT                  -  0:0       0o0    2022/02
+    DIR                       -  1000:1000 0o775  2022/04
+    FILE                 244068  1000:1000 0o600  2022/04/IMG_0022.jpg
+    FILE                      4  0:0       0o644  2022/04/NEW.jpg
+    -- write layer now: 7 entries, 2 files, 2 whiteouts, 238.4 KiB in files
+  # file: srv/pglab/local/ext4/alt-fuse/u-root/2022/04/IMG_0022.jpg
+  user.fuseoverlayfs.origin="2022/04/IMG_0022.jpg"
+  [rc=0]
+$ sudo python3 ../../reconciler/classify_upper.py --lower /srv/pglab/nas/nfs4ro-ext4/master/originals --upper /srv/pglab/local/ext4/alt-fuse/u-root | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['summary'], d['whiteout_representations_seen'], d['overlay_xattr_namespaces_seen'])"
+  {'delete': 1, 'delete_dir': 1, 'metadata_only': 1, 'new_file': 1} ['chardev-0:0'] []
+  [rc=0]
+
+### 2 the same view in an unprivileged Docker container (bind mount of the FUSE mount)
+$ docker run --rm -v /srv/pglab/scratch/alt-fuse-merged:/data alpine:3 sh -c 'ls /data/2022 | tr "\n" " "; rm /data/2022/05/IMG_0030.jpg && echo delete-in-container ok'
+  01 03 04 05 06 07 08 09 10 11 12 delete-in-container ok
+  [rc=0]
+
+### 3 read throughput: 300 MiB file in the upper-less view, cold cache, kernel overlay vs fuse-overlayfs vs direct
+$ dd if=/srv/pglab/nas/nfs4ro-ext4/master/originals/_big.bin of=/dev/null bs=1M 2>&1 | tail -1 | sed 's/.*s, //'
+  884 MB/s
+  [rc=0]
+$ dd if=/srv/pglab/scratch/alt-kernel-merged/_big.bin of=/dev/null bs=1M 2>&1 | tail -1 | sed 's/.*s, //'
+  971 MB/s
+  [rc=0]
+$ dd if=/srv/pglab/scratch/alt-fuse-merged/_big.bin of=/dev/null bs=1M 2>&1 | tail -1 | sed 's/.*s, //'
+  245 MB/s
+  [rc=0]
+
+### 4 metadata walk: find over the whole view (cold cache)
+$ /usr/bin/time -f '%e s' find /srv/pglab/nas/nfs4ro-ext4/master/originals -type f 2>&1 | tail -1
+  0.12 s
+  [rc=0]
+$ /usr/bin/time -f '%e s' find /srv/pglab/scratch/alt-kernel-merged -type f 2>&1 | tail -1
+  0.12 s
+  [rc=0]
+$ /usr/bin/time -f '%e s' find /srv/pglab/scratch/alt-fuse-merged -type f 2>&1 | tail -1
+  0.72 s
+  [rc=0]
+
+### 5 as an ordinary user (no root, no capabilities)
+$ fuse-overlayfs -o lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/originals,upperdir=/srv/pglab/local/ext4/alt-fuse/u-user,workdir=/srv/pglab/local/ext4/alt-fuse/w-user /srv/pglab/scratch/alt-fuse-merged
+  fusermount3: mount failed: Permission denied
+  fuse-overlayfs: cannot mount: Operation not permitted
+  [rc=1]
+$ env M=/srv/pglab/scratch/alt-fuse-merged bash -c 'rm $M/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r $M/2022/02 && echo dir-delete ok; python3 -c "import os,sys; os.rename(sys.argv[1]+\"/2022/03\", sys.argv[1]+\"/2022/03-renamed\")" $M && echo "rename(2) of a lower dir ok"; chmod 600 $M/2022/04/IMG_0022.jpg && echo chmod ok; echo new > $M/2022/04/NEW.jpg && echo new-file ok'
+  rm: cannot remove '/srv/pglab/scratch/alt-fuse-merged/2022/01/IMG_0001.jpg': No such file or directory
+  rm: cannot remove '/srv/pglab/scratch/alt-fuse-merged/2022/02': No such file or directory
+  Traceback (most recent call last):
+    File "<string>", line 1, in <module>
+      import os,sys; os.rename(sys.argv[1]+"/2022/03", sys.argv[1]+"/2022/03-renamed")
+                     ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  FileNotFoundError: [Errno 2] No such file or directory: '/srv/pglab/scratch/alt-fuse-merged/2022/03' -> '/srv/pglab/scratch/alt-fuse-merged/2022/03-renamed'
+  chmod: cannot access '/srv/pglab/scratch/alt-fuse-merged/2022/04/IMG_0022.jpg': No such file or directory
+  bash: line 1: /srv/pglab/scratch/alt-fuse-merged/2022/04/NEW.jpg: No such file or directory
+  [rc=1]
+$ sudo python3 ../lib/upper_ls.py /srv/pglab/local/ext4/alt-fuse/u-user | head -12; getfattr -d -m - /srv/pglab/local/ext4/alt-fuse/u-user/2022/03-renamed 2>/dev/null | grep -v '^$' | cut -c1-120
+    (no change in the write layer)
+    -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+  [rc=0]
+$ sudo python3 ../../reconciler/classify_upper.py --lower /srv/pglab/nas/nfs4ro-ext4/master/originals --upper /srv/pglab/local/ext4/alt-fuse/u-user | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['summary'], d['whiteout_representations_seen'], d['overlay_xattr_namespaces_seen'], d['warnings'])"
+  {} [] [] []
+  [rc=0]
+umount: /srv/pglab/scratch/alt-fuse-merged: not mounted.
+
+### kernel log for the failed unprivileged mount
+$ sudo dmesg | grep fusermount3 | tail -2
+  audit: type=1400 audit(..): apparmor="DENIED" operation="mount" class="mount" info="failed mntpnt match" error=-13 profile="fusermount3" name="/srv/pglab/scratch/alt-fuse-merged/" pid=N comm="fusermount3" fstype="fuse.fuse-overlayfs" srcname="fuse-overlayfs" flags="rw, nosuid, nodev, noatime"
+  audit: type=1400 audit(..): apparmor="DENIED" operation="mount" class="mount" info="failed mntpnt match" error=-13 profile="fusermount3" name="/srv/pglab/scratch/alt-fuse-merged/" pid=N comm="fusermount3" fstype="fuse" srcname="/dev/fuse" flags="rw, nosuid, nodev, noatime"
