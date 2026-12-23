@@ -1,0 +1,69 @@
+
+### 0 first pass, nothing done by the apps
+  pass: 13 ms; nothing to do
+  write layers untouched by the pass (digest 5382929ca138)
+
+### 1 app A: upload, delete, rename, change, sidecar, delete a directory
+  pass: 130 ms; ingest ['2023/upA.jpg'], trash ['2023/m1.jpg', '2023/d/d2.jpg', '2023/d/d1.jpg', '2023/d/d3.jpg'], rename [('A', '2023/m2.jpg', '2023/m2-renamed.jpg')], derived ['2023/m3.jpg'], meta ['2023/m4.jpg.xmp']
+  write layers untouched by the pass (digest 47d12e7f7c2f)
+  master: 2023/m2-renamed.jpg 2023/m3.jpg 2023/m4.jpg 2023/m5.jpg 2023/m6.jpg 2023/m7.jpg 2023/m8.jpg 2023/m9.jpg 2023/upA.jpg 
+  trash: ./000002/A/2023/d/d2.jpg ./000002/A/2023/d/d1.jpg ./000002/A/2023/d/d3.jpg ./000002/A/2023/m1.jpg 
+
+### 2 the same pass again (idempotent?)
+  pass: 16 ms; nothing to do
+  write layers untouched by the pass (digest 47d12e7f7c2f)
+
+### 3 what B's view shows without any refresh (B had read all files before)
+  B sees 2023/upA.jpg: No such file or directory
+  B sees 2023/m1.jpg: m1
+  B sees 2023/m2.jpg: m2
+  B sees 2023/m2-renamed.jpg: No such file or directory
+  B sees 2023/d/d1.jpg: d1
+
+### 4 B's view after a generation swap (new master mount, mounted beneath)
+  B sees 2023/upA.jpg: upA
+  B sees 2023/m1.jpg: No such file or directory
+  B sees 2023/m2.jpg: No such file or directory
+  B sees 2023/m2-renamed.jpg: m2
+  B sees 2023/d/d1.jpg: No such file or directory
+
+### 5 a NEW master file under a name A had deleted: naive reading would delete it again
+  pass: 14 ms; masked ['2023/m1.jpg']
+  write layers untouched by the pass (digest 47d12e7f7c2f)
+  master: 2023/m1.jpg 2023/m2-renamed.jpg 2023/m3.jpg 2023/m4.jpg 2023/m5.jpg 2023/m6.jpg 2023/m7.jpg 2023/m8.jpg 2023/m9.jpg 2023/upA.jpg 
+  A sees 2023/m1.jpg: No such file or directory
+  what the stateless classifier + reconcile.py plan would do with it:
+    stale_whiteout 2023/d
+    delete 2023/m1.jpg
+    metadata_only 2023/m2-renamed.jpg
+    stale_whiteout 2023/m2.jpg
+    modified 2023/m3.jpg
+    new_file 2023/m4.jpg.xmp
+    metadata_only 2023/upA.jpg
+
+### 6 the user deletes A's upload upA.jpg in B (B saw it after the swap)
+  pass: 33 ms; trash ['2023/upA.jpg'], masked ['2023/m1.jpg']
+  write layers untouched by the pass (digest 0299586134c6)
+  master: 2023/m1.jpg 2023/m2-renamed.jpg 2023/m3.jpg 2023/m4.jpg 2023/m5.jpg 2023/m6.jpg 2023/m7.jpg 2023/m8.jpg 2023/m9.jpg 
+  A sees 2023/upA.jpg: upA
+  stateless classifier on A's write layer now says: ['new_file 2023/upA.jpg']  (new_file = the deleted photo would come back)
+
+### 7 upload in progress
+  pass: 15 ms; pending ['2023/slow.jpg'], masked ['2023/m1.jpg', '2023/upA.jpg']
+  write layers untouched by the pass (digest 1d53348de745)
+  pass: 34 ms; ingest ['2023/slow.jpg'], masked ['2023/m1.jpg', '2023/upA.jpg']
+  write layers untouched by the pass (digest 821e3785f39a)
+  master has: half-rest
+
+### 8 a program that closes the file between two chunks (open for append twice)
+  pass: 35 ms; ingest ['2023/chunk.jpg'], masked ['2023/m1.jpg', '2023/upA.jpg']
+  write layers untouched by the pass (digest be84529bbef3)
+  pass: 40 ms; derived ['2023/chunk.jpg'], conflict [('A', 'name taken', '2023/chunk.jpg')], masked ['2023/m1.jpg', '2023/upA.jpg']
+  write layers untouched by the pass (digest 4ee6c86455b9)
+  originals: part1   derived: part1 part2 
+
+### 9 cut: A gets a clean write layer without stopping it; what is left in it
+  old layer: 9 entries, new layer: ./2023/m3.jpg ./2023/m4.jpg.xmp ./2023/chunk.jpg 
+  A sees 2023/m1.jpg: brandnew
+  A sees 2023/upA.jpg: No such file or directory
+  A sees 2023/m3.jpg: changed

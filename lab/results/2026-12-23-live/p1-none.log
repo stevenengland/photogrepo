@@ -1,0 +1,431 @@
+mode=none: 48 cases on 14 lowers; the changes took 1.3 s, drop/swap 0.00 s; polled for 100 s
+
+== local
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old  content: >100 old
+   delete     held      lookup: >100 old  content: >100 old
+   delete     updir     lookup: >100 old  content: >100 old
+   rename     cached    lookup: >100 old  content: >100 ENOENT
+   rename     held      lookup: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 old  content: >100 ENOENT
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old  content: >100 ENOENT
+   move       cached    lookup: >100 old  content: >100 ENOENT
+   move       held      lookup: >100 old  content: >100 ENOENT
+   move       updir     lookup: >100 old  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   replace    cached    content: >100 old
+   replace    held      content: >100 old
+   replace    updir     content: >100 old
+   right at once: 24 of 48 cases
+
+== nfs4 <disk
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old/ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 old/ESTALE  content: >100 old/ESTALE
+   delete     updir     lookup: >100 old/ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     held      lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     updir     lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   move       cached    lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       updir     lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old/ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 old/ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 22 of 48 cases
+
+== nfs4 <rw-mount
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old/ESTALE  content: >100 old/ESTALE
+   delete     held      lookup: >100 old  listing: >100 old  content: >100 old
+   delete     updir     lookup: >100 old/ESTALE  listing: <5 old  content: >100 old/ESTALE
+   delete     changed   lookup: >100 ESTALE
+   rename     cached    lookup: >100 old  content: >100 ENOENT
+   rename     held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   rename     whiteout  lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   move       cached    lookup: >100 old  content: >100 ENOENT
+   move       held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   move       updir     lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   move       changed   lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 old/ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 old/ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 old/ENOENT  content: >100 ENOENT
+   edit-same  cached    content: >100 old
+   edit-same  held      content: >100 old
+   edit-same  updir     content: >100 old
+   edit-grow  cached    content: <6 old
+   edit-grow  held      content: >100 old
+   edit-grow  updir     content: <6 old
+   replace    cached    lookup: >101 ESTALE  content: >101 old/ESTALE
+   replace    held      content: >101 old
+   replace    updir     lookup: >101 ESTALE  content: >101 old/ESTALE
+   replace    changed   lookup: >101 ESTALE
+   right at once: 16 of 48 cases
+
+== nfs4 same-mount
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old  content: >100 old
+   delete     held      lookup: >100 old  content: >100 old
+   delete     updir     lookup: >100 old  content: >100 old
+   delete     changed   content: >100 MIX(2000 bytes)
+   rename     cached    lookup: >100 old  content: >100 ENOENT
+   rename     held      lookup: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 old  content: >100 ENOENT
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old  content: >100 ENOENT
+   move       cached    lookup: >100 old  content: >100 ENOENT
+   move       held      lookup: >100 old  content: >100 ENOENT
+   move       updir     lookup: >100 old  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   replace    cached    content: >101 old
+   replace    held      content: >101 old
+   replace    updir     content: >101 old
+   replace    changed   content: >101 MIX(2000 bytes)
+   right at once: 22 of 48 cases
+
+== nfs4-lcnone <disk
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 ESTALE  content: >100 ESTALE
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   rename     held      lookup: >100 ESTALE  content: >100 ESTALE
+   rename     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   move       cached    lookup: >100 ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 ESTALE  content: >100 ENOENT
+   move       updir     lookup: >100 ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   rendir     held      lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     updir     lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     whiteout  lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     changed   lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 22 of 48 cases
+
+== nfs4-lcnone <rw-mount
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old/ESTALE  content: >100 old/ESTALE
+   delete     held      lookup: >100 old  content: >100 old
+   delete     updir     lookup: >100 old/ESTALE  content: >100 old/ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     held      lookup: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   move       cached    lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 old  content: >100 ENOENT
+   move       updir     lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old/ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     held      lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     updir     lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     whiteout  lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     changed   lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   edit-same  cached    content: >101 old
+   edit-same  held      content: >101 old
+   edit-same  updir     content: >101 old
+   edit-grow  held      content: >101 old
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      content: >101 old
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 18 of 48 cases
+
+== nfs4-noac,lcnone <rw
+   add        cached    lookup: >100 old  listing: <9 old  content: >100 ENOENT
+   add        held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  listing: <10 old  content: >100 ENOENT
+   delete     cached    lookup: >100 old/ESTALE  listing: <10 old  content: >100 old/ESTALE
+   delete     held      lookup: >100 old  listing: >100 old  content: >100 old
+   delete     updir     lookup: >100 old/ESTALE  listing: <10 old  content: >100 old/ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 old/ESTALE  listing: <4 old  content: >100 ENOENT/ESTALE
+   rename     held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 old/ESTALE  listing: <5 old  content: >100 ENOENT/ESTALE
+   rename     whiteout  lookup: >100 old  listing: <5 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old/ESTALE  listing: <5 old  content: >100 ENOENT/ESTALE
+   move       cached    lookup: >100 old/ESTALE  listing: <5 old  content: >100 ENOENT
+   move       held      lookup: >101 old  listing: >101 old  content: >101 ENOENT
+   move       updir     lookup: >101 old/ESTALE  listing: <5 old  content: >101 ENOENT
+   move       whiteout  lookup: >101 old  listing: <6 old  content: >101 ENOENT
+   move       changed   lookup: >101 old/ESTALE  listing: <6 old  content: >101 ENOENT
+   rendir     cached    lookup: >101 old/ESTALE  listing: >101 old/ENOENT  content: >101 ENOENT/ESTALE
+   rendir     held      lookup: >101 old  listing: >101 old  content: >101 ENOENT
+   rendir     updir     lookup: >101 old/ESTALE  listing: >101 old/ENOENT  content: >101 ENOENT/ESTALE
+   rendir     whiteout  lookup: >101 old/ESTALE  listing: >101 old/ENOENT  content: >101 ENOENT/ESTALE
+   rendir     changed   lookup: >101 old/ESTALE  listing: >101 old/ENOENT  content: >101 ENOENT/ESTALE
+   edit-same  cached    content: >101 old
+   edit-same  held      content: >101 old
+   edit-same  updir     content: >101 old
+   edit-grow  cached    content: <8 old
+   edit-grow  held      content: >101 old
+   edit-grow  updir     content: <8 old
+   replace    cached    lookup: >101 ESTALE  content: >101 old/ESTALE
+   replace    held      content: >101 old
+   replace    updir     lookup: >101 ESTALE  content: >101 old/ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 16 of 48 cases
+
+== nfs3 <disk
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 ESTALE  content: >100 ESTALE
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     held      lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     updir     lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   move       cached    lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       updir     lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old/ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 22 of 48 cases
+
+== nfs3 <rw-mount
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 ESTALE  content: >100 ESTALE
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     held      lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     updir     lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 old/ESTALE  content: >100 ENOENT/ESTALE
+   move       cached    lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       updir     lookup: >100 old/ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 old/ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     held      lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     updir     lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     whiteout  lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   rendir     changed   lookup: >100 old  listing: >100 ENOENT  content: >100 ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 22 of 48 cases
+
+== nfs3-ac1 <rw-mount
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 ESTALE  content: >100 ESTALE
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   rename     held      lookup: >100 ESTALE  content: >100 ESTALE
+   rename     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   move       cached    lookup: >100 ESTALE  content: >100 ENOENT
+   move       held      lookup: >100 ESTALE  content: >100 ENOENT
+   move       updir     lookup: >100 ESTALE  content: >100 ENOENT
+   move       whiteout  lookup: >100 old  content: >100 ENOENT
+   move       changed   lookup: >100 ESTALE  content: >100 ENOENT
+   rendir     cached    lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   rendir     held      lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   rendir     updir     lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   rendir     whiteout  lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   rendir     changed   lookup: >100 ESTALE/old  listing: >100 ENOENT  content: >100 ESTALE/ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 22 of 48 cases
+
+== nfs3-noac,lcnone <rw
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 ESTALE  content: >100 ESTALE
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   rename     held      lookup: >100 ESTALE  content: >100 ESTALE
+   rename     updir     lookup: >101 ESTALE  content: >101 ESTALE
+   rename     whiteout  lookup: >101 old  content: >101 ENOENT
+   rename     changed   lookup: >101 ESTALE  content: >101 ESTALE
+   move       cached    lookup: >101 ESTALE  content: >101 ENOENT
+   move       held      lookup: >101 ESTALE  content: >101 ENOENT
+   move       updir     lookup: >101 ESTALE  content: >101 ENOENT
+   move       whiteout  lookup: >101 old  content: >101 ENOENT
+   move       changed   lookup: >101 ESTALE  content: >101 ENOENT
+   rendir     cached    lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     held      lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     updir     lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     whiteout  lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   rendir     changed   lookup: >101 ESTALE/old  listing: >101 ENOENT  content: >101 ESTALE/ENOENT
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 ESTALE  content: >101 ESTALE
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >102 ESTALE  content: >102 ESTALE
+   right at once: 22 of 48 cases
+
+== smb <disk
+   add        cached    lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  listing: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 old  content: >100 old
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   rename     held      lookup: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   move       cached    lookup: >101 ESTALE  content: >101 ENOENT
+   move       held      lookup: >101 old  content: >101 ENOENT
+   move       updir     lookup: >101 ESTALE  content: >101 ENOENT
+   move       whiteout  lookup: >101 old  content: >101 ENOENT
+   move       changed   lookup: >101 ESTALE  content: >101 ENOENT
+   rendir     cached    lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     held      lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     updir     lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     whiteout  lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     changed   lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   edit-same  held      content: >101 old
+   edit-grow  held      content: >101 old/MIX(36000 bytes)
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      content: >101 old
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 20 of 48 cases
+
+== smb <rw-mount
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub2'
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 old  content: >100 ENOENT
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   rename     held      lookup: >100 old  content: >100 ENOENT
+   rename     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   rename     whiteout  lookup: >100 old  content: >100 ENOENT
+   rename     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   move       cached    lookup: >100 ESTALE  content: >100 ENOENT
+   move       held      lookup: >101 old  content: >101 ENOENT
+   move       updir     lookup: >101 ESTALE  content: >101 ENOENT
+   move       whiteout  lookup: >101 old  content: >101 ENOENT
+   move       changed   lookup: >101 ESTALE  content: >101 ENOENT
+   rendir     cached    lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     updir     lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     whiteout  lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     changed   lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   replace    cached    lookup: >101 ESTALE  content: >101 ESTALE
+   replace    held      lookup: >101 old  content: >101 ENOENT
+   replace    updir     lookup: >101 ESTALE  content: >101 ESTALE
+   replace    changed   lookup: >101 ESTALE  content: >101 ESTALE
+   right at once: 23 of 48 cases
+
+== smb-nocache <rw
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub2'
+   add        cached    lookup: >100 old  content: >100 ENOENT
+   add        held      lookup: >100 old  content: >100 ENOENT
+   add        updir     lookup: >100 old  content: >100 ENOENT
+   delete     cached    lookup: >100 ESTALE  content: >100 ESTALE
+   delete     held      lookup: >100 old  content: >100 ENOENT
+   delete     updir     lookup: >100 ESTALE  content: >100 ESTALE
+   delete     changed   lookup: >100 ESTALE  content: >100 ESTALE
+   rename     cached    lookup: >101 ESTALE  content: >101 ESTALE
+   rename     held      lookup: >101 old  content: >101 ENOENT
+   rename     updir     lookup: >101 ESTALE  content: >101 ESTALE
+   rename     whiteout  lookup: >101 old  content: >101 ENOENT
+   rename     changed   lookup: >101 ESTALE  content: >101 ESTALE
+   move       cached    lookup: >101 ESTALE  content: >101 ENOENT
+   move       held      lookup: >101 old  content: >101 ENOENT
+   move       updir     lookup: >101 ESTALE  content: >101 ENOENT
+   move       whiteout  lookup: >101 old  content: >101 ENOENT
+   move       changed   lookup: >101 ESTALE  content: >101 ENOENT
+   rendir     cached    lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     updir     lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     whiteout  lookup: >101 ESTALE  listing: >101 ENOENT  content: >101 ESTALE
+   rendir     changed   lookup: >102 ESTALE  listing: >102 ENOENT  content: >102 ESTALE
+   replace    cached    lookup: >102 ESTALE  content: >102 ESTALE
+   replace    held      lookup: >102 old  content: >102 ENOENT
+   replace    updir     lookup: >102 ESTALE  content: >102 ESTALE
+   replace    changed   lookup: >102 ESTALE  content: >102 ESTALE
+   right at once: 23 of 48 cases
+
+kernel log since the start:
+     30 NFS: server <ip> error: fileid changed
+      8 overlayfs: failed to get metacopy (-5)
+      1 CIFS: enabling forceuid mount option implicitly because uid= option is specified
+      1 CIFS: enabling forcegid mount option implicitly because gid= option is specified
+      1 CIFS: Attempting to mount //<ip>/pg-ext4-ro
+

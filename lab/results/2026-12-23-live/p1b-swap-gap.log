@@ -1,0 +1,32 @@
+mounted
+
+### method: umount-mount; three changes to the master, each followed by cache drop + swap
+  swap 1: drop_caches 36 ms, swap 35 ms, container sees f1=new1 new file: 1 deleted file gone: yes
+ls: /mnt/view/a/f42.jpg: No such file or directory
+  swap 2: drop_caches 12 ms, swap 29 ms, container sees f1=new2 new file: 0 deleted file gone: yes
+ls: /mnt/view/a/f43.jpg: No such file or directory
+ls: /mnt/view/a/f42.jpg: No such file or directory
+  swap 3: drop_caches 18 ms, swap 36 ms, container sees f1=new2 new file: 0 deleted file gone: yes
+
+### what the reading loop saw (counts)
+  listing error No such file or directory 771
+  listing of 50 files                11680
+  read error No such file or directory 771
+  read f1: new1                      4168
+  read f1: new2                      5526
+  read f1: old1                      1986
+
+### upload that ran across all swaps: lines in the new view and in the write layer (120 written)
+  120 120
+
+### file held open since before the swaps reads
+  new3  (master now: new3)
+
+### events the app's inotify watch got (created after the swaps: after-swap.jpg)
+    120 /mnt/view/a/ MODIFY upload.jpg
+      1 Watches established.
+      1 Setting up watches.
+      1 /mnt/view/a/ CREATE upload.jpg
+0
+
+### mounts of the view: host 1, container 1

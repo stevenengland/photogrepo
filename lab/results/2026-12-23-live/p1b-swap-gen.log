@@ -1,0 +1,30 @@
+mounted
+
+### method: gen; three changes to the master, each followed by cache drop + swap
+  swap 1: drop_caches 7 ms, swap 120 ms, container sees f1=new1 new file: 1 deleted file gone: yes
+  swap 2: drop_caches 6 ms, swap 152 ms, container sees f1=new2 new file: 1 deleted file gone: yes
+  swap 3: drop_caches 6 ms, swap 150 ms, container sees f1=new3 new file: 1 deleted file gone: yes
+
+### what the reading loop saw (counts)
+  listing of 50 files                6777
+  listing of 51 files                16
+  read error Stale file handle       242
+  read f1: new1                      1294
+  read f1: new2                      1208
+  read f1: new3                      1454
+  read f1: old1                      2595
+
+### upload that ran across all swaps: lines in the new view and in the write layer (120 written)
+  120 120
+
+### file held open since before the swaps reads
+  new3  (master now: new3)
+
+### events the app's inotify watch got (created after the swaps: after-swap.jpg)
+    120 /mnt/view/a/ MODIFY upload.jpg
+      1 Watches established.
+      1 Setting up watches.
+      1 /mnt/view/a/ CREATE upload.jpg
+0
+
+### mounts of the view: host 1, container 1

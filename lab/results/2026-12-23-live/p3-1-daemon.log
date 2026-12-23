@@ -1,0 +1,55 @@
+1798047095.35 ready, generation 2
+1798047122.09 event 1.02 s ago, pass: {'masked': 1}  master changed
+1798047122.41 refresh done, apps frozen 0.24 s, in the final pass: {}
+1798047122.62 told immich 0.0 s
+1798047127.69 told photoprism 5.1 s
+1798047127.69 cycle finished
+1798047128.91 event 1.21 s ago, pass: {'masked': 1}  
+1798047131.98 event 0.92 s ago, pass: {'masked': 1}  master changed
+1798047132.40 refresh done, apps frozen 0.31 s, in the final pass: {}
+1798047132.61 told immich 0.0 s
+1798047132.95 told photoprism 0.3 s
+1798047132.95 cycle finished
+1798047133.81 event 0.86 s ago, pass: {'masked': 1}  
+1798047136.42 event 0.83 s ago, pass: {'masked': 1}  master changed
+1798047136.73 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798047136.94 told immich 0.0 s
+1798047138.01 told photoprism 1.1 s
+1798047138.01 cycle finished
+1798047139.23 event 1.22 s ago, pass: {'masked': 1}  
+1798047143.32 event 1.40 s ago, pass: {'masked': 1}  master changed
+1798047143.76 refresh done, apps frozen 0.33 s, in the final pass: {}
+1798047143.99 told immich 0.0 s
+1798047146.27 told photoprism 2.3 s
+1798047146.27 cycle finished
+1798047148.78 event 2.51 s ago, pass: {'masked': 1}  
+1798047154.29 event 2.01 s ago, pass: {'masked': 1}  master changed
+1798047155.05 refresh done, apps frozen 0.57 s, in the final pass: {}
+1798047155.28 told immich 0.0 s
+1798047163.28 told photoprism 8.0 s
+1798047163.28 cycle finished
+1798047164.82 event 1.54 s ago, pass: {'masked': 1}  
+1798047173.72 event 0.78 s ago, pass: {'masked': 1}  master changed
+1798047174.05 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798047174.26 told immich 0.0 s
+1798047176.43 told photoprism 2.2 s
+1798047176.43 cycle finished
+1798047177.16 event 0.73 s ago, pass: {'masked': 1}  
+1798047298.49 event 1.26 s ago, pass: {'masked': 1}  master changed
+1798047298.83 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798047299.05 told immich 0.0 s
+1798047301.84 told photoprism 2.8 s
+1798047301.84 cycle finished
+1798047302.69 event 0.85 s ago, pass: {'masked': 1}  
+1798047315.47 event 0.86 s ago, pass: {'masked': 1}  master changed
+1798047315.87 refresh done, apps frozen 0.29 s, in the final pass: {}
+1798047316.07 told immich 0.0 s
+1798047318.07 told photoprism 2.0 s
+1798047318.07 cycle finished
+1798047318.92 event 0.85 s ago, pass: {'masked': 1}  
+1798047322.29 event 0.74 s ago, pass: {'masked': 1}  master changed
+1798047322.67 refresh done, apps frozen 0.28 s, in the final pass: {}
+1798047322.89 told immich 0.0 s
+1798047323.34 told photoprism 0.4 s
+1798047323.34 cycle finished
+1798047324.10 event 0.76 s ago, pass: {'masked': 1}  

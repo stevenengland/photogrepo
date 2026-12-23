@@ -1,0 +1,41 @@
+freeze seed 1: 2 refreshes in 40 s (apps frozen 0.68 s median, 0.68 max; put off by up to 27.3 s), 726 operations {'new': 204, 'delete': 103, 'edit': 103, 'slow': 103, 'again': 110, 'part': 103}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+freeze seed 2: 2 refreshes in 40 s (apps frozen 0.73 s median, 0.73 max; put off by up to 33.7 s), 784 operations {'part': 123, 'slow': 102, 'again': 124, 'edit': 101, 'new': 215, 'delete': 119}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+freeze seed 3: 1 refreshes in 40 s (apps frozen 1.46 s median, 1.46 max; put off by up to 39.6 s), 822 operations {'slow': 109, 'new': 246, 'part': 130, 'delete': 110, 'again': 128, 'edit': 99}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+nofreeze seed 1: 18 refreshes in 25 s (apps frozen 1.15 s median, 1.72 max; put off by up to 0.1 s), 727 operations {'new': 204, 'delete': 103, 'edit': 103, 'slow': 104, 'again': 110, 'part': 103}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 159 {'again: view, older content': 7, 'edit: view, older content': 6, 'delete: view, still there': 42, 'delete: master, still there': 42, 'slow: view, truncated': 25, 'slow: master, truncated': 25, 'part: view, missing': 3, 'part: master, missing': 3, 'slow: view, missing': 1, 'slow: master, missing': 1, 'new: view, missing': 2, 'new: master, missing': 2}
+    ('again', 'upA/0/f32.jpg', 'view', 'older content')
+    ('edit', 'poolA/223.jpg', 'view', 'older content')
+    ('delete', 'poolA/064.jpg', 'view', 'still there')
+    ('delete', 'poolA/064.jpg', 'master', 'still there')
+    ('delete', 'poolA/187.jpg', 'view', 'still there')
+    ('delete', 'poolA/187.jpg', 'master', 'still there')
+unchecked seed 1: 36 refreshes in 40 s (apps frozen 0.79 s median, 2.12 max; put off by up to 0.2 s), 392 operations {'new': 111, 'delete': 64, 'edit': 60, 'slow': 49, 'again': 57, 'part': 51}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 70 {'slow: view, truncated': 35, 'slow: master, truncated': 35}
+    ('slow', 'upA/0/f31.jpg', 'view', '170 of 200 bytes')
+    ('slow', 'upA/0/f31.jpg', 'master', '170 of 200 bytes')
+    ('slow', 'upA/1/f44.jpg', 'view', '80 of 200 bytes')
+    ('slow', 'upA/1/f44.jpg', 'master', '80 of 200 bytes')
+    ('slow', 'upA/1/f55.jpg', 'view', '30 of 200 bytes')
+    ('slow', 'upA/1/f55.jpg', 'master', '30 of 200 bytes')
+freeze seed 11, up to 1.2 s between two writes: 49 refreshes in 60 s (apps frozen 0.91 s median, 1.21 max; put off by up to 1.7 s), 126 operations {'delete': 12, 'part': 16, 'again': 17, 'slow': 24, 'edit': 14, 'new': 43}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+freeze seed 12, up to 1.2 s between two writes: 48 refreshes in 60 s (apps frozen 0.89 s median, 1.10 max; put off by up to 1.5 s), 123 operations {'delete': 15, 'slow': 20, 'new': 36, 'part': 19, 'again': 19, 'edit': 14}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+freeze seed 13, up to 1.2 s between two writes: 50 refreshes in 60 s (apps frozen 0.92 s median, 1.12 max; put off by up to 1.4 s), 121 operations {'new': 32, 'slow': 16, 'edit': 24, 'again': 16, 'delete': 16, 'part': 17}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+freeze seed 14, up to 1.2 s between two writes: 50 refreshes in 60 s (apps frozen 0.92 s median, 1.16 max; put off by up to 1.5 s), 135 operations {'part': 17, 'again': 17, 'new': 32, 'slow': 20, 'delete': 27, 'edit': 22}
+  errors the writer saw: none
+  CONFIRMED BUT WRONG: 0 {}
+
+(4 blocks removed: a first run of seeds 11 to 14 ended with a formatting error in the harness' last print; the runs above are the repetition)

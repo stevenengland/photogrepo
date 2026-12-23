@@ -1,0 +1,12 @@
+# Test only: see immich-live.override.yml. PhotoPrism stores paths relative to the originals folder.
+services:
+  photoprism:
+    environment:
+      PHOTOPRISM_ORIGINALS_PATH: /live/view
+    volumes: !override
+      - type: bind
+        source: /srv/pglab/scratch/live-app-views/photoprism
+        target: /live
+        bind: {propagation: rslave}
+      - ${PG_STATE}/storage:/photoprism/storage
+      - ${PG_STATE}/import:/photoprism/import

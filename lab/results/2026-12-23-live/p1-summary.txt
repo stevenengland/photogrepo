@@ -1,0 +1,104 @@
+lower <changed through  refresh   at once  <=5 s  later  never   wrong answers seen (cases)
+local                   none           24      0      0     24   old content 6
+local                   drop           40      1      0      7   old content 5, MIX 2, ESTALE 1
+local                   swap           45      0      0      3   MIX 2, ESTALE 1
+local                   swapdrop       45      0      0      3   MIX 2, ESTALE 1
+local                   gen            45      0      0      3   MIX 2, ESTALE 1
+nfs4 <disk              none           22      0      0     26   ESTALE 16, old content 2
+nfs4 <disk              drop           43      0      1      4   ESTALE 5
+nfs4 <disk              swap           24      0      0     24   ESTALE 11, old content 2
+nfs4 <disk              swapdrop       48      0      0      0   
+nfs4 <disk              gen            48      0      0      0   
+nfs4 <rw-mount          none           16      0      2     30   ESTALE 6, old content 12
+nfs4 <rw-mount          drop           43      1      0      4   ESTALE 5
+nfs4 <rw-mount          swap           18      0      0     30   old content 12
+nfs4 <rw-mount          swapdrop       48      0      0      0   
+nfs4 <rw-mount          gen            48      0      0      0   
+nfs4 same-mount         none           22      0      0     26   old content 6, MIX 2
+nfs4 same-mount         drop           43      1      0      4   old content 5
+nfs4 same-mount         swap           48      0      0      0   
+nfs4 same-mount         swapdrop       48      0      0      0   
+nfs4 same-mount         gen            48      0      0      0   
+nfs4-lcnone <disk       none           22      0      0     26   ESTALE 21
+nfs4-lcnone <disk       drop           43      0      1      4   ESTALE 5
+nfs4-lcnone <disk       swap           48      0      0      0   
+nfs4-lcnone <disk       swapdrop       48      0      0      0   
+nfs4-lcnone <disk       gen            48      0      0      0   
+nfs4-lcnone <rw-mount   none           18      0      0     30   ESTALE 17, old content 8
+nfs4-lcnone <rw-mount   drop           43      0      1      4   ESTALE 5
+nfs4-lcnone <rw-mount   swap           30      0      0     18   old content 18
+nfs4-lcnone <rw-mount   swapdrop       48      0      0      0   
+nfs4-lcnone <rw-mount   gen            48      0      0      0   
+nfs4-noac,lcnone <rw    none           16      0      2     30   ESTALE 16, old content 12
+nfs4-noac,lcnone <rw    drop           43      0      1      4   ESTALE 5
+nfs4-noac,lcnone <rw    swap           18      0      0     30   old content 20, ESTALE 3
+nfs4-noac,lcnone <rw    swapdrop       48      0      0      0   
+nfs4-noac,lcnone <rw    gen            48      0      0      0   
+nfs3 <disk              none           22      0      0     26   ESTALE 16
+nfs3 <disk              drop           43      1      0      4   ESTALE 5
+nfs3 <disk              swap           24      0      0     24   ESTALE 12
+nfs3 <disk              swapdrop       48      0      0      0   
+nfs3 <disk              gen            48      0      0      0   
+nfs3 <rw-mount          none           22      0      0     26   ESTALE 16
+nfs3 <rw-mount          drop           43      1      0      4   ESTALE 5
+nfs3 <rw-mount          swap           24      0      0     24   ESTALE 12
+nfs3 <rw-mount          swapdrop       48      0      0      0   
+nfs3 <rw-mount          gen            48      0      0      0   
+nfs3-ac1 <rw-mount      none           22      0      0     26   ESTALE 21
+nfs3-ac1 <rw-mount      drop           43      1      0      4   ESTALE 5
+nfs3-ac1 <rw-mount      swap           48      0      0      0   
+nfs3-ac1 <rw-mount      swapdrop       48      0      0      0   
+nfs3-ac1 <rw-mount      gen            48      0      0      0   
+nfs3-noac,lcnone <rw    none           22      0      0     26   ESTALE 21
+nfs3-noac,lcnone <rw    drop           43      0      1      4   ESTALE 5
+nfs3-noac,lcnone <rw    swap           48      0      0      0   
+nfs3-noac,lcnone <rw    swapdrop       48      0      0      0   
+nfs3-noac,lcnone <rw    gen            48      0      0      0   
+smb <disk               none           20      0      0     28   ESTALE 17, old content 4, MIX 1
+smb <disk               drop           38      0      0     10   old content 6, ESTALE 1, MIX 1
+smb <disk               swap           39      0      0      9   old content 6, MIX 1
+smb <disk               swapdrop       39      0      0      9   old content 6, MIX 1
+smb <disk               gen            48      0      0      0   
+smb <rw-mount           none           23      0      0     25   ESTALE 16
+smb <rw-mount           drop           44      0      0      4   old content 2
+smb <rw-mount           swap           44      0      0      4   old content 2
+smb <rw-mount           swapdrop       44      0      0      4   old content 2
+smb <rw-mount           gen            46      0      0      2   
+smb-nocache <rw         none           23      0      0     25   ESTALE 16
+smb-nocache <rw         drop           44      0      0      4   old content 2
+smb-nocache <rw         swap           44      0      0      4   old content 2
+smb-nocache <rw         swapdrop       44      0      0      4   old content 2
+smb-nocache <rw         gen            46      0      0      2   
+
+not right at once after a refresh, by case:
+  local | drop: delete/held (lookup: >12 old content: >12 old); rename/held (lookup: >12 old content: >12 old); rename/changed (content: >12 MIX(2000 bytes)); move/held (lookup: >12 old content: >12 old); move/changed (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <4 old content: <4 old); rendir/changed (content: >12 MIX(2000 bytes)) ... 8 in all
+  nfs4 <disk | drop: delete/held (lookup: >12 ESTALE content: >12 ESTALE); rename/held (lookup: >12 ESTALE content: >12 ESTALE); move/held (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <6 ESTALE content: <6 ESTALE); replace/held (lookup: >13 ESTALE content: >13 ESTALE)
+  nfs4 <rw-mount | drop: delete/held (lookup: >12 ESTALE content: >12 ESTALE); rename/held (lookup: >12 ESTALE content: >12 ESTALE); move/held (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <5 ESTALE content: <5 ESTALE); replace/held (lookup: >13 ESTALE content: >13 ESTALE)
+  nfs4 same-mount | drop: delete/held (lookup: >12 old content: >12 old); rename/held (lookup: >12 old content: >12 old); move/held (lookup: >12 old content: >12 old); rendir/held (lookup: <5 old content: <5 old); replace/held (content: >13 old)
+  nfs4-lcnone <disk | drop: delete/held (lookup: >15 ESTALE content: >15 ESTALE); rename/held (lookup: >15 ESTALE content: >15 ESTALE); move/held (lookup: >15 ESTALE content: >15 ESTALE); rendir/held (lookup: <7 ESTALE content: <7 ESTALE); replace/held (lookup: >16 ESTALE content: >16 ESTALE)
+  nfs4-lcnone <rw-mount | drop: delete/held (lookup: >15 ESTALE content: >15 ESTALE); rename/held (lookup: >15 ESTALE content: >15 ESTALE); move/held (lookup: >16 ESTALE content: >16 ESTALE); rendir/held (lookup: <7 ESTALE content: <7 ESTALE); replace/held (lookup: >16 ESTALE content: >16 ESTALE)
+  nfs4-noac,lcnone <rw | drop: delete/held (lookup: >20 ESTALE content: >20 ESTALE); rename/held (lookup: >20 ESTALE content: >20 ESTALE); move/held (lookup: >20 ESTALE content: >20 ESTALE); rendir/held (lookup: <9 ESTALE content: <9 ESTALE); replace/held (lookup: >21 ESTALE content: >21 ESTALE)
+  nfs3 <disk | drop: delete/held (lookup: >12 ESTALE content: >12 ESTALE); rename/held (lookup: >12 ESTALE content: >12 ESTALE); move/held (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <5 ESTALE content: <5 ESTALE); replace/held (lookup: >13 ESTALE content: >13 ESTALE)
+  nfs3 <rw-mount | drop: delete/held (lookup: >12 ESTALE content: >12 ESTALE); rename/held (lookup: >12 ESTALE content: >12 ESTALE); move/held (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <5 ESTALE content: <5 ESTALE); replace/held (lookup: >13 ESTALE content: >13 ESTALE)
+  nfs3-ac1 <rw-mount | drop: delete/held (lookup: >12 ESTALE content: >12 ESTALE); rename/held (lookup: >12 ESTALE content: >12 ESTALE); move/held (lookup: >12 ESTALE content: >12 ESTALE); rendir/held (lookup: <5 ESTALE content: <5 ESTALE); replace/held (lookup: >13 ESTALE content: >13 ESTALE)
+  nfs3-noac,lcnone <rw | drop: delete/held (lookup: >18 ESTALE content: >18 ESTALE); rename/held (lookup: >19 ESTALE content: >19 ESTALE); move/held (lookup: >19 ESTALE content: >19 ESTALE); rendir/held (lookup: <9 ESTALE content: <9 ESTALE); replace/held (lookup: >20 ESTALE content: >20 ESTALE)
+  smb <disk | drop: add/cached (listing: >15 old); add/held (listing: >15 old); add/updir (listing: >15 old); delete/held (lookup: >15 old content: >15 old); rename/held (lookup: >16 old content: >16 old); move/held (lookup: >16 old content: >16 old); rendir/held (lookup: >16 ESTALE content: >16 ESTALE) ... 10 in all
+  smb <rw-mount | drop: delete/held (lookup: >15 old content: >15 ENOENT); rename/held (lookup: >15 old content: >15 old); move/held (lookup: >15 old content: >15 old); replace/held (lookup: >16 old content: >16 ENOENT)
+  smb-nocache <rw | drop: delete/held (lookup: >26 old content: >26 ENOENT); rename/held (lookup: >26 old content: >26 old); move/held (lookup: >27 old content: >27 old); replace/held (lookup: >28 old content: >28 ENOENT)
+  local | swap: rename/changed (content: >12 MIX(2000 bytes)); move/changed (lookup: >12 ESTALE content: >12 ESTALE); rendir/changed (content: >12 MIX(2000 bytes))
+  nfs4 <disk | swap: add/cached (lookup: >15 old content: >15 ENOENT); add/held (lookup: >15 old content: >15 ENOENT); add/updir (lookup: >15 old content: >15 ENOENT); delete/cached (lookup: >15 ESTALE content: >15 ESTALE); delete/held (lookup: >15 old/ESTALE content: >15 old/ESTALE); delete/updir (lookup: >15 ESTALE content: >15 ESTALE); rename/cached (lookup: >15 old/ESTALE content: >15 ENOENT/ESTALE) ... 24 in all
+  nfs4 <rw-mount | swap: add/cached (lookup: >14 old content: >14 ENOENT); add/held (lookup: >14 old listing: >14 old content: >14 ENOENT); add/updir (lookup: >14 old listing: >14 old content: >14 ENOENT); delete/cached (lookup: >14 old content: >14 old); delete/held (lookup: >14 old listing: >14 old content: >14 old); delete/updir (lookup: >14 old listing: >14 old content: >14 old); rename/cached (lookup: >15 old content: >15 ENOENT) ... 30 in all
+  nfs4-lcnone <rw-mount | swap: delete/cached (lookup: >23 old content: >23 old); delete/held (lookup: >23 old content: >23 old); delete/updir (lookup: >23 old content: >23 old); rename/cached (lookup: >23 old content: >23 old); rename/held (lookup: >23 old content: >23 old); rename/updir (lookup: >23 old content: >23 old); move/cached (lookup: >23 old content: >23 old) ... 18 in all
+  nfs4-noac,lcnone <rw | swap: add/cached (listing: >17 old); add/held (listing: >17 old); add/updir (listing: >17 old); delete/cached (lookup: >17 old listing: >17 old content: >17 old); delete/held (lookup: >17 old listing: >17 old content: >17 old); delete/updir (lookup: >17 old listing: >17 old content: >17 old); rename/cached (lookup: >17 old listing: >17 old content: >17 old) ... 30 in all
+  nfs3 <disk | swap: add/cached (lookup: >17 old content: >17 ENOENT); add/held (lookup: >17 old content: >17 ENOENT); add/updir (lookup: >17 old content: >17 ENOENT); delete/cached (lookup: >17 ESTALE content: >17 ESTALE); delete/held (lookup: >17 ESTALE content: >17 ESTALE); delete/updir (lookup: >17 ESTALE content: >17 ESTALE); rename/cached (lookup: >17 old/ESTALE content: >17 ENOENT/ESTALE) ... 24 in all
+  nfs3 <rw-mount | swap: add/cached (lookup: >17 old content: >17 ENOENT); add/held (lookup: >17 old content: >17 ENOENT); add/updir (lookup: >17 old content: >17 ENOENT); delete/cached (lookup: >17 ESTALE content: >17 ESTALE); delete/held (lookup: >17 ESTALE content: >17 ESTALE); delete/updir (lookup: >17 ESTALE content: >17 ESTALE); rename/cached (lookup: >17 old/ESTALE content: >17 ENOENT/ESTALE) ... 24 in all
+  smb <disk | swap: add/cached (listing: >28 old); add/held (listing: >28 old); add/updir (listing: >28 old); delete/held (lookup: >29 old content: >29 old); rename/held (lookup: >29 old content: >29 old); move/held (lookup: >29 old content: >29 old); edit-same/held (content: >30 old) ... 9 in all
+  smb <rw-mount | swap: delete/held (lookup: >29 old content: >29 ENOENT); rename/held (lookup: >29 old content: >29 old); move/held (lookup: >29 old content: >29 old); replace/held (lookup: >31 old content: >31 ENOENT)
+  smb-nocache <rw | swap: delete/held (lookup: >41 old content: >41 ENOENT); rename/held (lookup: >42 old content: >42 old); move/held (lookup: >42 old content: >42 old); replace/held (lookup: >43 old content: >43 ENOENT)
+  local | swapdrop: rename/changed (content: >12 MIX(2000 bytes)); move/changed (lookup: >12 ESTALE content: >12 ESTALE); rendir/changed (content: >12 MIX(2000 bytes))
+  smb <disk | swapdrop: add/cached (listing: >14 old); add/held (listing: >14 old); add/updir (listing: >14 old); delete/held (lookup: >15 old content: >15 old); rename/held (lookup: >15 old content: >15 old); move/held (lookup: >15 old content: >15 old); edit-same/held (content: >15 old) ... 9 in all
+  smb <rw-mount | swapdrop: delete/held (lookup: >15 old content: >15 ENOENT); rename/held (lookup: >15 old content: >15 old); move/held (lookup: >15 old content: >15 old); replace/held (lookup: >15 old content: >15 ENOENT)
+  smb-nocache <rw | swapdrop: delete/held (lookup: >23 old content: >23 ENOENT); rename/held (lookup: >23 old content: >23 old); move/held (lookup: >23 old content: >23 old); replace/held (lookup: >25 old content: >25 ENOENT)
+  local | gen: rename/changed (content: >5 MIX(2000 bytes)); move/changed (lookup: >5 ESTALE content: >5 ESTALE); rendir/changed (content: >5 MIX(2000 bytes))
+  smb <rw-mount | gen: delete/held (lookup: >13 old content: >13 ENOENT); replace/held (lookup: >14 old content: >14 ENOENT)
+  smb-nocache <rw | gen: delete/held (lookup: >13 old content: >13 ENOENT); replace/held (lookup: >14 old content: >14 ENOENT)

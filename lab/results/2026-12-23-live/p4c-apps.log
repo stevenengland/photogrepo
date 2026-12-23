@@ -1,0 +1,26 @@
+start: 40 photos of its own next to 276 others, seen by both apps after 13.3 s
+lower nfs4, 235 s: seed 9: 35 rounds, 135 operations {'master add': 21, 'immich upload': 21, 'photoprism upload': 22, 'photoprism move': 21, 'photoprism delete': 7, 'master rename': 7, 'immich delete': 21, 'master rendir': 6, 'master delete': 6, 'master replace': 3}
+  everything right in master, Immich and PhotoPrism after: median 2.9 s, max 18.5 s (from the end of the last operation)
+  FAILURES: 0; PhotoPrism uid changed: 0; Immich id changed without a rename: 0; at the end 49 photos, 21 uploads from Immich
+start: 40 photos of its own next to 325 others, seen by both apps after 14.7 s
+  round 3: PhotoPrism uid changed for soak10/a/p_3_6.jpg
+  round 3: PhotoPrism uid changed for soak10/b/p_3_7.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m2.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m5.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m14.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m15.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m22.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m24.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m27.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m32.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m34.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m35.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/m_1_1.jpg
+  round 4: PhotoPrism uid changed for soak10/trip/x-11/p_2_3.jpg
+lower nfs4, 230 s: seed 10: 35 rounds, 131 operations {'photoprism upload': 21, 'master add': 16, 'immich upload': 17, 'photoprism move': 23, 'photoprism delete': 9, 'master rendir': 8, 'master replace': 8, 'immich delete': 21, 'master rename': 5, 'master delete': 3}
+  everything right in master, Immich and PhotoPrism after: median 3.4 s, max 14.2 s (from the end of the last operation)
+  FAILURES: 0; PhotoPrism uid changed: 14; Immich id changed without a rename: 0; at the end 44 photos, 17 uploads from Immich
+start: 40 photos of its own next to 369 others, seen by both apps after 13.0 s
+lower nfs4, 208 s: seed 11: 35 rounds, 130 operations {'master delete': 7, 'master rendir': 7, 'photoprism upload': 19, 'master rename': 3, 'immich upload': 23, 'photoprism move': 19, 'photoprism delete': 11, 'master add': 16, 'immich delete': 19, 'master replace': 6}
+  everything right in master, Immich and PhotoPrism after: median 3.6 s, max 10.6 s (from the end of the last operation)
+  FAILURES: 0; PhotoPrism uid changed: 0; Immich id changed without a rename: 0; at the end 38 photos, 23 uploads from Immich

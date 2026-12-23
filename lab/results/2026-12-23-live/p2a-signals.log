@@ -1,0 +1,55 @@
+
+### new file, written in two steps with a pause
+  inotify on the mounted view:         a/up.jpg CREATE|a/up.jpg MODIFY|a/up.jpg CLOSE_WRITE,CLOSE
+  inotify on the write layer:           ATTRIB,ISDIR|a MOVED_TO,ISDIR|a/up.jpg MODIFY|a/up.jpg CLOSE_WRITE,CLOSE
+  fanotify, whole view, one mark:      
+
+### delete a master file
+  inotify on the mounted view:         a/m1.jpg DELETE
+  inotify on the write layer:          a/m1.jpg MOVED_TO
+  fanotify, whole view, one mark:      
+
+### rename a master file (copy up + whiteout)
+  inotify on the mounted view:         a/m2.jpg MOVED_FROM|a/m2b.jpg MOVED_TO
+  inotify on the write layer:          a ATTRIB,ISDIR|a/ ATTRIB,ISDIR|a/m2.jpg CREATE|a/m2.jpg MOVED_FROM|a/m2b.jpg MOVED_TO
+  fanotify, whole view, one mark:      
+
+### change a master file
+  inotify on the mounted view:         a/m3.jpg MODIFY|a/m3.jpg CLOSE_WRITE,CLOSE
+  inotify on the write layer:          a/m3.jpg CREATE|a ATTRIB,ISDIR|a/ ATTRIB,ISDIR|a/m3.jpg MODIFY|a/m3.jpg CLOSE_WRITE,CLOSE
+  fanotify, whole view, one mark:      
+
+### upload to a temporary name, then rename
+  inotify on the mounted view:         a/.part CREATE|a/.part MODIFY|a/.part CLOSE_WRITE,CLOSE|a/.part MOVED_FROM|a/done.jpg MOVED_TO
+  inotify on the write layer:          a/.part CREATE|a/.part MODIFY|a/.part CLOSE_WRITE,CLOSE|a/.part MOVED_FROM|a/done.jpg MOVED_TO
+  fanotify, whole view, one mark:      
+
+### delete a master directory
+  inotify on the mounted view:         a/d/d2.jpg DELETE|a/d/d1.jpg DELETE|a/d/d4.jpg DELETE|a/d/d3.jpg DELETE|a/d/ DELETE_SELF|a/d DELETE,ISDIR
+  inotify on the write layer:          a/d MOVED_TO,ISDIR|a ATTRIB,ISDIR|a/ ATTRIB,ISDIR|a/d/d1.jpg MOVED_TO|a/d/d4.jpg MOVED_TO|a/d/d3.jpg MOVED_TO|a/d MOVED_FROM,ISDIR|a/d/ MOVE_SELF|a/d/d2.jpg DELETE|a/d/d1.jpg DELETE|a/d/d4.jpg DELETE|a/d/d3.jpg DELETE|a/d MOVED_TO|a/d/ DELETE_SELF
+  fanotify, whole view, one mark:      
+
+### new directory with a file in it
+  inotify on the mounted view:         a/n CREATE,ISDIR|a/n/n1.jpg CREATE|a/n/n1.jpg MODIFY|a/n/n1.jpg CLOSE_WRITE,CLOSE
+  inotify on the write layer:          a/n CREATE,ISDIR|a/n/n1.jpg CREATE|a/n/n1.jpg MODIFY|a/n/n1.jpg CLOSE_WRITE,CLOSE
+  fanotify, whole view, one mark:      
+
+### is a file still being written? A read lease on the file in the write layer is refused while anybody has it open for writing
+  +0.7 s: size 4, still open for writing
+  +2 s: size 4, still open for writing
+  +3 s: size 9, no writer, complete
+
+### the same after the view was swapped while the file was open (writer still on the old view)
+swapped
+  still open for writing
+  +3 s: no writer, complete, content half-rest
+
+### fanotify checked separately (fanwatch.py on a view, then on the file system of the write layer)
+  overlay view:
+  fanotify_mark: Operation not supported
+  write layer (ext4):
+  local/ext4/fant/u/zz/n CREATE
+  local/ext4/fant/u/zz/n MODIFY,CLOSE_WRITE
+  local/ext4/fant/u/zz/yy CREATE,ISDIR
+  local/ext4/fant/u/zz/yy/m MODIFY,CLOSE_WRITE,CREATE
+  (the mark covers the whole file system of the write layers; lines caused by another test on the same disk removed)

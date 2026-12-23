@@ -1,0 +1,22 @@
+
+### restore: write layers and app state from the copy, compose files as committed (nofollow)
+Error response from daemon: get pg-photoprism_view: no such volume
+$ docker exec pg_photoprism sh -c 'grep " /photoprism/originals " /proc/mounts' | sed 's/.*workdir=[^,]*,//'
+  redirect_dir=nofollow,xino=off,nouserxattr 0 0
+  [rc=0]
+  im: identical to the start
+  pp: identical to the start
+  uids: identical to the start
+  layers: identical to the start
+  master: identical to the start
+  dfb2cfb3ac777dbc 9375b72f48c800f5 
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: file 2023/07/IMG_0140.jpg
+$ docker ps --format '{{.Names}} {{.Status}}' | grep '^pg_' | sed -E 's/Up [^(]*/Up /' | sort
+  pg_immich_machine_learning Up (health: starting)
+  pg_immich_postgres Up (healthy)
+  pg_immich_redis Up (health: starting)
+  pg_immich_server Up (health: starting)
+  pg_photoprism Up 
+  pg_photoprism_mariadb Up 
+  [rc=0]

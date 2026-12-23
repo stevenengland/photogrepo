@@ -1,0 +1,68 @@
+prepared 13 photos: favourite, album, description/caption
+
+### master: add a photo
+  Immich     after 2.1 s       id=0d022651 fav=False albums=0 people=['a06472'] desc='' rating=None
+  PhotoPrism after 3.7 s       uid=ptqim3hhtc5etzd3 fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+
+### master: delete
+  before: Immich     id=392fc666 fav=True albums=1 people=['a06472'] desc='im m_delete' rating=4
+          PhotoPrism uid=ptqim2ffrlmpg6uk fav=1 albums=1 people=['BSG4X6'] title='Delete / 2027' caption='pp m_delete'
+  Immich     after 2.2 s       id=392fc666 TRASHED OFFLINE fav=True albums=1 people=['a06472'] desc='im m_delete' rating=4
+  PhotoPrism after 2.9 s       absent
+
+### master: rename a file
+  before: Immich     id=b50bec5b fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4
+          PhotoPrism uid=ptqim2j0f8j6jlq0 fav=1 albums=1 people=['Z24XZN'] title='Rename / 2027' caption='pp m_rename'
+  Immich     after 3.0 s       id=9605a020 fav=False albums=0 people=['559e5d'] desc='im m_rename' rating=4
+  PhotoPrism after 4.6 s       uid=ptqim2j0f8j6jlq0 fav=1 albums=1 people=['Z24XZN'] title='Rename New / 2027' caption='pp m_rename'
+
+### master: move a file to another directory
+  before: Immich     id=9a2a87f5 fav=True albums=1 people=['0fd824'] desc='im m_move' rating=4
+          PhotoPrism uid=ptqim2ir4psrurlb fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp m_move'
+  Immich     after 2.9 s       id=7a3f4a2c fav=False albums=0 people=['0fd824'] desc='im m_move' rating=4
+  PhotoPrism after 4.3 s       uid=ptqim2ir4psrurlb fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp m_move'
+
+### master: rename a directory
+  before: Immich     id=788994dd fav=True albums=1 people=['559e5d'] desc='im m_rendir' rating=4
+          PhotoPrism uid=ptqim2xtqqvqjdmh fav=1 albums=1 people=['Z24XZN'] title='Rendir / 2027' caption='pp m_rendir'
+  Immich     after 2.4 s       id=e0dca9dc fav=False albums=0 people=['559e5d'] desc='im m_rendir' rating=4
+  PhotoPrism after 3.9 s       uid=ptqim2xtqqvqjdmh fav=1 albums=1 people=['Z24XZN'] title='Rendir / 2027' caption='pp m_rendir'
+
+### master: replace the picture
+  before: Immich     id=ac61f31e fav=True albums=1 people=['559e5d'] desc='im m_replace' rating=4
+          PhotoPrism uid=ptqim2l0cqi53uv2 fav=1 albums=1 people=['Z24XZN'] title='Replace / 2027' caption='pp m_replace'
+  Immich     after 3.0 s       id=ac61f31e fav=True albums=1 people=['0fd824'] desc='im m_replace' rating=4
+  PhotoPrism after 4.6 s       uid=ptqim2l0cqi53uv2 fav=1 albums=1 people=['Z24XZN'] title='Replace / 2027' caption='pp m_replace'
+
+### master: change metadata in the file (user has edits in both apps)
+  before: Immich     id=8054281d fav=True albums=1 people=['0fd824'] desc='im m_meta' rating=4
+          PhotoPrism uid=ptqim2hh3f3smhnc fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp m_meta'
+  Immich     NOT seen in time  id=8054281d fav=True albums=1 people=['0fd824'] desc='im m_meta' rating=4
+  PhotoPrism after 4.5 s       uid=ptqim2hh3f3smhnc fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp m_meta'
+
+### Immich: delete for good -> master -> PhotoPrism
+  left the master after 2.4 s, gone in PhotoPrism after 7.1 s; trash/: ./000588/immich/rc/i_delete.jpg
+
+### Immich: upload -> master -> PhotoPrism
+  in the master after 1.0 s, in PhotoPrism after 4.7 s
+
+### Immich: description and rating
+  sidecar in meta/ after 1.0 s; PhotoPrism uid=ptqim2e1bxrkecbm fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp i_rate'
+
+### PhotoPrism: delete for good -> master -> Immich
+  left the master after 0.8 s, gone from Immich after 2.5 s; trash/: ./000595/photoprism/rc/p_delete.jpg
+
+### PhotoPrism: upload (WebDAV) -> master -> Immich
+  HTTP 201: in the master after 1.1 s, in Immich after 4.0 s
+
+### PhotoPrism: move a file (WebDAV) -> master -> Immich
+  (time limit of the first run reached here; the case again, on its own)
+  before: Immich     id=5f8e2576 fav=True albums=1 people=['0fd824'] desc='im p_edit' rating=4
+          PhotoPrism uid=ptqim2y8ug84eexk fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp p_edit'
+  HTTP 201; in the master after 1.0 s, in Immich after 2.9 s
+  after:  Immich     id=42872d37 fav=False albums=0 people=['0fd824'] desc='im p_edit' rating=4
+          PhotoPrism uid=ptqim2y8ug84eexk fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2027' caption='pp p_edit'
+
+### control: untouched photo
+  before: Immich     id=6671fb8a fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+          PhotoPrism uid=ptqim2xyk3vpcc1s fav=1 albums=1 people=['BSG4X6'] title='' caption='pp keep'

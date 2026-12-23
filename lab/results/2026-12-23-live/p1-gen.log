@@ -1,0 +1,63 @@
+mode=gen: 48 cases on 14 lowers; the changes took 2.7 s, drop/swap 1.28 s; polled for 5 s
+
+== local
+   rename     changed   content: >5 MIX(2000 bytes)
+   move       changed   lookup: >5 ESTALE  content: >5 ESTALE
+   rendir     changed   content: >5 MIX(2000 bytes)
+   right at once: 45 of 48 cases
+
+== nfs4 <disk
+   right at once: 48 of 48 cases
+
+== nfs4 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs4 same-mount
+   right at once: 48 of 48 cases
+
+== nfs4-lcnone <disk
+   right at once: 48 of 48 cases
+
+== nfs4-lcnone <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs4-noac,lcnone <rw
+   right at once: 48 of 48 cases
+
+== nfs3 <disk
+   right at once: 48 of 48 cases
+
+== nfs3 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs3-ac1 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs3-noac,lcnone <rw
+   right at once: 48 of 48 cases
+
+== smb <disk
+   right at once: 48 of 48 cases
+
+== smb <rw-mount
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub2'
+   delete     held      lookup: >13 old  content: >13 ENOENT
+   replace    held      lookup: >14 old  content: >14 ENOENT
+   right at once: 46 of 48 cases
+
+== smb-nocache <rw
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub2'
+   delete     held      lookup: >13 old  content: >13 ENOENT
+   replace    held      lookup: >14 old  content: >14 ENOENT
+   right at once: 46 of 48 cases
+
+kernel log since the start:
+     14 overlayfs: workdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+     14 overlayfs: upperdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+     10 overlayfs: failed to get inode (-116)
+      4 CIFS: enabling forceuid mount option implicitly because uid= option is specified
+      4 CIFS: enabling forcegid mount option implicitly because gid= option is specified
+      4 CIFS: Attempting to mount //<ip>/pg-ext4-ro
+      1 overlayfs: failed to get index nlink (replace_changed/f.jpg, err=-61)
+      1 overlayfs: failed to get index nlink (delete_changed/f.jpg, err=-61)
+

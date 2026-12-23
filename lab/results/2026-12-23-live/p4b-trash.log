@@ -1,0 +1,92 @@
+gone         file deleted in the master
+back         deleted, back at the same path, scanned
+back_noscan  deleted, back at the same path, NOT scanned
+u_plain      user trash; file untouched
+u_young      user trash; file untouched; not yet 30 days
+u_rename     user trash; file renamed in the master
+u_newfile    user trash; deleted in the master, scanned, ANOTHER photo at the path, scanned
+u_replace    user trash; picture replaced in the master, scanned
+u_stale      user trash; picture replaced in the master, view not renewed
+
+## start
+  gone         2025/06/PORTRAIT_03_5.jpg          master b06539c0  view yes  PhotoPrism uid=ptqhtbnbwphiwo3d fav=1 albums=1 people=['Lab Person One' Immich 6536f698 active
+  back         2025/06/PORTRAIT_03_4.jpg          master b7c67a48  view yes  PhotoPrism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] Immich da921e08 active
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master 53382592  view yes  PhotoPrism uid=ptqhtbof6e9u846t fav=1 albums=1 people=['BSG4X6'] Immich dbec168c active
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master 2bdbf9a3  view yes  PhotoPrism uid=ptqhtbjgyel2xyo8 fav=0 albums=0 people=['Z24XZN'] Immich 85cb90ef active
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc active
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master 6a3139cc  view yes  PhotoPrism uid=ptqhtblcubshehxv fav=0 albums=0 people=['RGVAE2'] Immich a6e91bed active
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master 79a78c80  view yes  PhotoPrism uid=ptqhtbl1e6lrlu7o fav=0 albums=0 people=['RGVAE2'] Immich d1b8293e active
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master fe18e8c6  view yes  PhotoPrism uid=ptqhtbntsj8c2gp7 fav=0 albums=0 people=['5TUTHU'] Immich 5da02b78 active
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 7ff28276  view yes  PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich 18a4cbc5 active
+
+putting photos in Immich's trash changes the write layer: nothing to carry over
+
+## master: deleted / renamed / replaced; view renewed, both apps scanned
+  gone         2025/06/PORTRAIT_03_5.jpg          master -         view no   PhotoPrism absent                       Immich 6536f698 offline in trash
+  back         2025/06/PORTRAIT_03_4.jpg          master -         view no   PhotoPrism absent                       Immich da921e08 offline in trash
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master -         view no   PhotoPrism absent                       Immich dbec168c offline in trash
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master 2bdbf9a3  view yes  PhotoPrism uid=ptqhtbjgyel2xyo8 fav=0 albums=0 people=['Z24XZN'] Immich 85cb90ef in trash
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc in trash
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master -         view no   PhotoPrism absent                       Immich a6e91bed offline in trash
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master -         view no   PhotoPrism absent                       Immich d1b8293e offline in trash
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master bad672d3  view yes  PhotoPrism uid=ptqhtbntsj8c2gp7 fav=0 albums=0 people=['5TUTHU'] Immich 5da02b78 in trash
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 7ff28276  view yes  PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich 18a4cbc5 in trash
+  u_rename: new path 2025/06/PORTRAIT_02_5-new.jpg -> Immich de93d403 active
+
+## back / other photo at the path; view renewed, scanned
+  gone         2025/06/PORTRAIT_03_5.jpg          master -         view no   PhotoPrism absent                       Immich 6536f698 offline in trash
+  back         2025/06/PORTRAIT_03_4.jpg          master b7c67a48  view yes  PhotoPrism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] Immich da921e08 active
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master -         view no   PhotoPrism absent                       Immich dbec168c offline in trash
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master 2bdbf9a3  view yes  PhotoPrism uid=ptqhtbjgyel2xyo8 fav=0 albums=0 people=['Z24XZN'] Immich 85cb90ef in trash
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc in trash
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master -         view no   PhotoPrism absent                       Immich a6e91bed offline in trash
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master 130b722a  view yes  PhotoPrism uid=ptqhtbl1e6lrlu7o fav=0 albums=0 people=['BSG4X6', 'RGVAE Immich d1b8293e in trash
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master bad672d3  view yes  PhotoPrism uid=ptqhtbntsj8c2gp7 fav=0 albums=0 people=['5TUTHU'] Immich 5da02b78 in trash
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 7ff28276  view yes  PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich 18a4cbc5 in trash
+  back: Immich id=da921e08 fav=True albums=1 people=['0fd824'] desc='im m_gone_back' rating=4
+
+## back_noscan returns, view renewed, no scan; u_stale replaced, view NOT renewed
+  gone         2025/06/PORTRAIT_03_5.jpg          master -         view no   PhotoPrism absent                       Immich 6536f698 offline in trash
+  back         2025/06/PORTRAIT_03_4.jpg          master b7c67a48  view yes  PhotoPrism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] Immich da921e08 active
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master 53382592  view yes  PhotoPrism absent                       Immich dbec168c offline in trash
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master 2bdbf9a3  view yes  PhotoPrism uid=ptqhtbjgyel2xyo8 fav=0 albums=0 people=['Z24XZN'] Immich 85cb90ef in trash
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc in trash
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master -         view no   PhotoPrism absent                       Immich a6e91bed offline in trash
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master 130b722a  view yes  PhotoPrism uid=ptqhtbl1e6lrlu7o fav=0 albums=0 people=['BSG4X6', 'RGVAE Immich d1b8293e in trash
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master bad672d3  view yes  PhotoPrism uid=ptqhtbntsj8c2gp7 fav=0 albums=0 people=['5TUTHU'] Immich 5da02b78 in trash
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 48bf50a2  view yes  PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich 18a4cbc5 in trash
+
+deletedAt moved back 31 days: 37 assets, of them offline: 33
+
+nightly job set to 19:28
+00 PM     LOG [Microservices:AssetService] Automatically queued 37 expired trash asset(s) for deletion
+
+## after the nightly job (nothing carried over yet)
+  gone         2025/06/PORTRAIT_03_5.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  back         2025/06/PORTRAIT_03_4.jpg          master b7c67a48  view yes  PhotoPrism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] Immich da921e08 active
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master 53382592  view yes  PhotoPrism absent                       Immich no asset
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master 2bdbf9a3  view no   PhotoPrism uid=ptqhtbjgyel2xyo8 fav=0 albums=0 people=['Z24XZN'] Immich no asset
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc in trash
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master 130b722a  view no   PhotoPrism uid=ptqhtbl1e6lrlu7o fav=0 albums=0 people=['BSG4X6', 'RGVAE Immich no asset
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master bad672d3  view no   PhotoPrism uid=ptqhtbntsj8c2gp7 fav=0 albums=0 people=['5TUTHU'] Immich no asset
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 48bf50a2  view no   PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich no asset
+  whiteouts in Immich's write layer: ['2023/07/IMG_0140.jpg', '2025/06/PORTRAIT_01_6.jpg', '2025/06/PORTRAIT_02_6.jpg', '2025/06/PORTRAIT_03_6.jpg', '2025/06/PORTRAIT_05_3.jpg']
+
+live pass: {'trash': [('immich', '2025/06/PORTRAIT_03_6.jpg'), ('immich', '2025/06/PORTRAIT_02_6.jpg'), ('immich', '2025/06/PORTRAIT_01_6.jpg')], 'conflict': [('immich', 'delete', '2025/06/PORTRAIT_05_3.jpg')]}
+left the master: ['2025/06/PORTRAIT_01_6.jpg', '2025/06/PORTRAIT_02_6.jpg', '2025/06/PORTRAIT_03_6.jpg']
+in trash/: {'u_plain': './000068/immich/2025/06/PORTRAIT_01_6.jpg', 'u_newfile': './000068/immich/2025/06/PORTRAIT_02_6.jpg', 'u_replace': './000068/immich/2025/06/PORTRAIT_03_6.jpg'}
+undecided: {'immich': {'2023/07/IMG_0140.jpg': 'dcb22abe3592ab20922cccab0b799ae4ce4cccd11ad5353c96f2591b86856b0d', '2025/06/PORTRAIT_05_3.jpg': '48bf50a21e79fbe7406d3793f0910f68df91845ad4171e46e8315fa9205d39fd'}, 'photoprism': {}}
+
+## view renewed, both apps scanned
+  gone         2025/06/PORTRAIT_03_5.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  back         2025/06/PORTRAIT_03_4.jpg          master b7c67a48  view yes  PhotoPrism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] Immich da921e08 active
+  back_noscan  2025/06/PORTRAIT_05_2.jpg          master 53382592  view yes  PhotoPrism uid=ptqhtbof6e9u846t fav=1 albums=1 people=['BSG4X6'] Immich 32d69af0 active
+  u_plain      2025/06/PORTRAIT_01_6.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  u_young      2025/06/PORTRAIT_02_4.jpg          master 1874a65e  view yes  PhotoPrism uid=ptqhtbkois9nr79l fav=0 albums=0 people=['RGVAE2'] Immich 0adf5acc in trash
+  u_rename     2025/06/PORTRAIT_02_5.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  u_newfile    2025/06/PORTRAIT_02_6.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  u_replace    2025/06/PORTRAIT_03_6.jpg          master -         view no   PhotoPrism absent                       Immich no asset
+  u_stale      2025/06/PORTRAIT_05_3.jpg          master 48bf50a2  view no   PhotoPrism uid=ptqhtbok09ho9kcn fav=0 albums=0 people=['BSG4X6'] Immich no asset
+  back_noscan: Immich id=32d69af0 fav=False albums=0 people=['a06472'] desc='im m_ex_moved' rating=4
+               PhotoPrism uid=ptqhtbof6e9u846t fav=1 albums=1 people=['BSG4X6'] title='' caption='pp m_ex_moved'

@@ -1,0 +1,11 @@
+--dir-cache-time 0s    : HANGS after 9 s, nobody gets an answer for 12 s, rclone uses 320.0 % CPU
+   busy: vfs.(*Dir).ForgetAll < vfs.(*Dir).cacheCleanup < created by time.goFunc
+--dir-cache-time 1ms   : answers all the time (45 s), last round trip 0.1 s and 0.1 s ago
+--dir-cache-time 1s    : answers all the time (45 s), last round trip 0.0 s and 0.0 s ago
+--dir-cache-time 5m    : answers all the time (45 s), last round trip 0.1 s and 0.1 s ago
+# second round, 130 s
+--dir-cache-time 0s    : HANGS after 13 s, nobody gets an answer for 12 s, rclone uses 281.8 % CPU
+   busy: vfs.(*Dir).ForgetAll < vfs.(*Dir).cacheCleanup < created by time.goFunc
+--dir-cache-time 1ms   : answers all the time (130 s), last round trip 0.8 s and 0.1 s ago
+--dir-cache-time 10ms  : answers all the time (130 s), last round trip 0.1 s and 0.0 s ago
+--dir-cache-time 100ms : answers all the time (130 s), last round trip 0.4 s and 0.1 s ago

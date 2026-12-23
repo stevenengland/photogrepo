@@ -1,0 +1,22 @@
+--- run r1 (40 rounds, written before the sidecar rule of the model was added)
+     trace (1, 'B', 'sidecar', '2023/02/m031.jpg.xmp', '', b'B-63-B-63-B-')
+     trace (16, 'B', 'sidecar', '2023/02/m031.jpg.xmp', '', b'B-120-B-120-')
+     trace (28, 'A', 'delete', '2023/02/m031.jpg', '', '')
+     trace (36, 'A', 'reuse', '2023/02/m031.jpg', '', b'A-193-A-193-')
+     trace (40, 'B', 'sidecar', '2023/02/m031.jpg.xmp', '', b'B-207-B-207-')
+  FAIL round 40: content lost: [('B', b'B-120-B-120-')] | [(16, 'B', 'sidecar', '2023/02/m031.jpg.xmp', '', b'B-120-B-120-')] later on that path: [(40, 'B', 'sidecar', '2023/02/m031.jpg.xmp')]
+engine reconcile.py/manual, seed 1, lower nfs4: 40 rounds in 37 s, 240 operations, 209 contents created, 122 files in the master at the end, FAILURES: 1
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 770 ms, max 1322 ms
+  app change 19, app copy 18, app delete 24, app rename 18, app reuse 23, app sidecar 25, app upload 41, changed version came back as a new file 3, conflict manual 12, conflict with an older change, manual 1, expected listing compared 80, full refresh 39, master add 20, master delete 20, master move 9, master rename 12, master rendir 2, master replace 9, pass pending 0, reconciler skipped: conflict 510, view checks 78
+--- run r2 (40 rounds, written before the sidecar rule of the model was added)
+engine reconcile.py/manual, seed 2, lower nfs4: 40 rounds in 36 s, 205 operations, 193 contents created, 104 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 730 ms, max 1349 ms
+  app change 15, app copy 13, app delete 30, app rename 16, app reuse 19, app rmdir 2, app sidecar 21, app upload 36, conflict manual 9, conflict with an older change, manual 3, expected listing compared 80, full refresh 40, master add 26, master delete 7, master move 5, master rename 8, master replace 7, pass pending 0, reconciler skipped: conflict 416, view checks 80
+--- run r3 (40 rounds, written before the sidecar rule of the model was added)
+engine reconcile.py/keep, seed 3, lower nfs4: 40 rounds in 35 s, 204 operations, 179 contents created, 93 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 738 ms, max 1103 ms
+  app change 18, app copy 22, app delete 19, app rename 22, app reuse 5, app rmdir 3, app sidecar 20, app upload 41, changed version came back as a new file 9, conflict keep 9, conflict with an older change, keep 3, expected listing compared 80, full refresh 40, master add 16, master delete 8, master move 10, master rename 9, master rendir 1, master replace 10, pass pending 0, view checks 80
+--- run r5 (40 rounds, written before the sidecar rule of the model was added)
+engine reconcile.py/delete, seed 5, lower nfs4: 40 rounds in 32 s, 205 operations, 173 contents created, 73 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 695 ms, max 957 ms
+  app change 15, app copy 16, app delete 28, app rename 17, app reuse 14, app rmdir 2, app sidecar 15, app upload 32, changed version came back as a new file 2, conflict delete 5, conflict with an older change, delete 1, expected listing compared 80, full refresh 40, master add 19, master delete 7, master move 11, master rename 13, master rendir 3, master replace 13, pass pending 0, view checks 80
