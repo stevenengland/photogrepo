@@ -21,6 +21,17 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 - Abgleich-Prototyp: `lab/reconciler/`. Ein voller Zyklus für beide Apps lief ohne Änderung an einem
   Original und ohne dass die Apps Alben, Personen oder Bearbeitungen verloren.
 
+**Nachtrag, gleicher Tag** (zweite Runde nach Rückfragen des Besitzers, läuft noch)
+
+- **Korrektur:** Der Abgleich-Prototyp aus Block C und D (b546818) konnte in zwei Fällen, die in den Läufen
+  nicht vorkamen, eine Datei endgültig verlieren. Behoben und getestet in aa2f49a:
+  `lab/results/2026-12-23-reconciler/RESULTS.md`.
+- Konflikte: Schalter `ON_CONFLICT=manual|keep|delete`, Standard `manual` (Entscheidung des Besitzers).
+  `cycle.sh conflicts` listet, `cycle.sh decide` hält eine Entscheidung fest.
+- `redirect_dir` bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`. Zurückschalten kostete
+  PhotoPrism Alben, Favoriten und Bearbeitungen von 124 Fotos (danach wiederhergestellt).
+- Laufend: rclone (SFTP) als Master-Mount und Änderungen live in beide Richtungen.
+
 **Die wichtigsten Befunde**
 
 1. Empfehlung (vorläufig): Kernel-overlayfs als Docker-Volume vom Typ `overlay`, feste Optionen

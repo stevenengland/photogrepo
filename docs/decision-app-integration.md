@@ -3,6 +3,14 @@
 Status: **provisional recommendation after VM lab blocks A to D (23.12.2026).** Blocks E to I are open.
 The owner decides. Everything cited here was run on the lab VM; the evidence is under `lab/results/`.
 
+> **Correction, 23.12.2026, later the same day.** The reconciler version used for blocks C and D (commit
+> b546818) could finally lose a file in two cases that did not occur in those runs: the same path trashed
+> twice in one cycle (the second file overwrote the first), and a new photo saved under the name of a photo
+> that had been moved out of a re-created directory. Both are reproduced, fixed in aa2f49a and tested
+> (`lab/results/2026-12-23-conflicts/`, `lab/results/2026-12-23-reconciler/`). The view itself was not
+> involved: no app could reach an original. Tests of live operation and of an rclone master are running;
+> freshness, SMB and the rename rules below will be revised with their results.
+
 ## Recommendation
 
 Give each app its own **kernel overlayfs view, mounted by Docker as a volume of type `overlay`**: the
@@ -44,7 +52,7 @@ Criteria in the order of the brief. "yes" and "no" are what the lab showed; "not
 
 | | 1. No path to change or finally delete an original | 2. Full app function | 3. No app API in the critical path | 4. Any filesystem, Docker and LXC | 5. Simple, clear failure modes | 6. New photos appear quickly |
 |---|---|---|---|---|---|---|
-| **A. Kernel overlay as Docker volume, explicit options** (recommended) | yes: master digest unchanged through every action of both apps; lower is exported read-only | Immich: all tested functions. PhotoPrism: all except renaming a master directory by WebDAV (HTTP 403) | yes: everything is read from the write layer | lower ext4, xfs, btrfs, NFS v3 and v4.2, SMB; upper ext4, xfs, btrfs; Docker without privileges | start fails when the NAS is missing; stale cache and empty-volume traps need the checks above | after a refresh: 17 to 37 s downtime in three cycles in the lab. Additions showed up in a mounted view within 45 s in a probe, which the kernel documentation does not guarantee |
+| **A. Kernel overlay as Docker volume, explicit options** (recommended) | yes for the view: master digest unchanged through every action of both apps; lower is exported read-only. The reconciler, which any overlay option needs, had two loss bugs, now fixed (see the correction above) | Immich: all tested functions. PhotoPrism: all except renaming a master directory by WebDAV (HTTP 403) | yes: everything is read from the write layer | lower ext4, xfs, btrfs, NFS v3 and v4.2, SMB; upper ext4, xfs, btrfs; Docker without privileges | start fails when the NAS is missing; stale cache and empty-volume traps need the checks above | after a refresh: 17 to 37 s downtime in three cycles in the lab. Additions showed up in a mounted view within 45 s in a probe, which the kernel documentation does not guarantee |
 | B. Kernel overlay with kernel defaults | yes | as A | yes | as A | behaviour depends on the distribution (`xino_auto` on here, off in the cloud lab); in a user namespace kernel 7.0 switches to `userxattr` by itself, 6.18 gave EIO | as A |
 | C. Kernel overlay with `userxattr` in an unprivileged LXC container | yes | as A; 54 of 55 checks pass, the failing one is the inode number | yes; the reconciler must read `user.overlay.*` too | works only if the files on the NAS belong to a uid inside the container's range; NFS cannot be idmapped | permission errors when ownership does not map | as A |
 | D. A service container mounts, apps receive the view by mount propagation | yes | as A | yes | Docker only | **no**: wrong start order gives an empty library, a plain bind pins the old view during a refresh, a second mount on the same upper is accepted with only a kernel log line | as A |
@@ -99,10 +107,10 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 | 7 | A rename in an app is followed in the master | otherwise the app's view and the master drift apart |
 | 8 | A delete in one app moves the file to `trash/<cycle>/` for all apps | rules in #27 |
 | 9 | More than 50 delete requests in one cycle need confirmation | guards against an app that lost its library |
-| 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry | rules in #27 |
+| 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry. `ON_CONFLICT=manual\|keep\|delete`, default `manual`, with commands to list and decide | rules in #27; **toggle and default confirmed by the owner** |
 | 11 | The cycle clears the NFS client cache with `drop_caches=2` and verifies the listing | block A section 2 |
 | 12 | Rescans were triggered by API (Immich) and CLI (PhotoPrism) in the lab | fastest for tests; the apps' own schedules would keep the API out of the path |
-| 13 | `redirect_dir` stays off, so directory renames of master directories fail in the app | cloud lab advice; keeps the write layer simple |
+| 13 | `redirect_dir` stays off, so directory renames of master directories fail in the app | tested on both apps' side in `lab/results/2026-12-23-redirect-dir/`: it works, but switching it off again cost PhotoPrism album membership, favourites and edits of 124 photos, it cannot be mounted in an unprivileged container, and the reconciler does not support it (it refuses such a write layer) |
 
 ## Open risks
 
@@ -112,11 +120,12 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 3. Unprivileged LXC needs NAS file ownership inside the container's uid range.
 4. `docker run -v <name>` on a missing volume creates an empty plain volume without a word.
 5. Renames and deletes across apps lose per-photo state in the other app (see above).
-6. Unresolved conflicts accumulate; there is no tool yet to resolve one.
+6. Unresolved conflicts accumulate until someone decides them (`cycle.sh conflicts`, `cycle.sh decide`).
 7. All numbers come from one VM with a loopback NAS and 280 files. Nothing is known yet about a library of
    real size, a real Synology, a NAS that disappears while apps run, or several days of operation.
-8. The reconciler is a prototype of about 730 lines (classifier, reconciler, cycle script). It has no tests of its own, `rename_dir` is not
-   implemented, and one bug (leftover opaque marker) was found and fixed during block D.
+8. The reconciler is a prototype. It now has tests (673 checks, 401 kill points during `apply`, all passed on
+   local ext4), and they found two final-loss bugs in the version used for blocks C and D. Not covered:
+   power loss, two reconcilers at once, the new version with the real apps or with a network master.
 
 ## Not tested
 
