@@ -1,0 +1,169 @@
+
+### A default mount (root:root 0755/0644), Docker
+$ docker run -u 0:0 -v <view>:/v alpine:3 <delete, create, overwrite, append, mkdir, delete dir>
+  0
+  -rw-r--r--    1 0        0        
+  delete: ok
+  create: ok
+  overwrite: ok
+  append: ok
+  mkdir: ok
+  delete a directory: ok
+write layer root owned by 1000:1000:
+$ docker run -u 1000:1000 -v <view>:/v alpine:3 <delete, create, overwrite, append, mkdir, delete dir>
+  1000
+  -rw-r--r--    1 0        0        
+  delete: REFUSED (Permission denied)
+  create: REFUSED (Permission denied)
+  overwrite: REFUSED (Permission denied)
+  append: REFUSED (Permission denied)
+  mkdir: REFUSED (Permission denied)
+  delete a directory: REFUSED (Permission denied)
+
+### B mount with --uid 1000 --gid 1000 --umask 022, Docker
+$ rclone mount pgnas:<tree> <mnt>/t-uid --read-only --allow-other --uid 1000 --gid 1000 --umask 022
+$ docker run -u 0:0 -v <view>:/v alpine:3 <delete, create, overwrite, append, mkdir, delete dir>
+  0
+  -rw-r--r--    1 1000     1000     
+  delete: ok
+  create: ok
+  overwrite: ok
+  append: ok
+  mkdir: ok
+  delete a directory: ok
+$ docker run -u 1000:1000 -v <view>:/v alpine:3 <delete, create, overwrite, append, mkdir, delete dir>
+  1000
+  -rw-r--r--    1 1000     1000     
+  delete: ok
+  create: ok
+  overwrite: ok
+  append: ok
+  mkdir: ok
+  delete a directory: ok
+
+### C mount with --umask 000 (0777/0666, still root:root), Docker
+$ rclone mount pgnas:<tree> <mnt>/t-um --read-only --allow-other --umask 000
+$ docker run -u 1000:1000 -v <view>:/v alpine:3 <delete, create, overwrite, append, mkdir, delete dir>
+  1000
+  -rw-rw-rw-    1 0        0        
+  delete: ok
+  create: ok
+  overwrite: ok
+  append: ok
+  mkdir: ok
+  delete a directory: ok
+
+### D does the raw rw mount protect files from other local users? (0644 root:root shown, no overlay)
+$ ls -ln /mnt/pglab/rclone-rw/own/dir2/ | sed -n 2p | cut -c1-40; grep ' /mnt/pglab/rclone-rw ' /proc/mounts | grep -o default_permissions || echo 'mount option default_permissions: absent'
+  -rw-r--r-- 1 0 0 7 Dec 23 16:28 f1
+  mount option default_permissions: absent
+  [rc=0]
+$ setpriv --reuid 1000 --regid 1000 --clear-groups sh -c 'echo changed > /mnt/pglab/rclone-rw/own/dir2/f9; rm /mnt/pglab/rclone-rw/own/dir2/f8'
+  [rc=0]
+$ cat /srv/pglab/nasdisk/ext4/rclone-lab/own/dir2/f9; ls /srv/pglab/nasdisk/ext4/rclone-lab/own/dir2 | tr '\n' ' '
+  changed
+  f1 f2 f3 f4 f5 f6 f7 f9   [rc=0]
+$ rclone mount pgnas:<tree> <mnt>/t-dp --allow-other --default-permissions
+$ setpriv --reuid 1000 --regid 1000 --clear-groups sh -c 'echo changed > /mnt/pglab/t-dp/own/dir2/f9; rm -f /mnt/pglab/t-dp/own/dir2/f8'
+  sh: 1: cannot create /mnt/pglab/t-dp/own/dir2/f9: Permission denied
+  rm: cannot remove '/mnt/pglab/t-dp/own/dir2/f8': Permission denied
+  [rc=1]
+
+### E unprivileged LXC container (container root = host uid 1000000)
+$ rclone mount pgnas:<tree> <mnt>/t-lxc --read-only --allow-other --uid 1001000 --gid 1001000 --umask 022
+$ rclone mount pgnas:<tree> <mnt>/t-lxc0 --read-only --allow-other --uid 1000000 --gid 1000000 --umask 022
+$ rclone mount pgnas:<tree> <mnt>/t-lxcna --read-only --uid 1000000 --gid 1000000
+
+--- default mount, root:root on the host
+  app uid 0 in the container:
+    0
+    -rw-r--r-- 1 65534 65534 7 Dec 23 
+    delete: REFUSED (Permission denied)
+    create: REFUSED (Permission denied)
+    overwrite: REFUSED (Permission denied)
+    append: REFUSED (Permission denied)
+    mkdir: REFUSED (Permission denied)
+    delete a directory: REFUSED (Permission denied)
+  app uid 1000 in the container:
+    1000
+    -rw-r--r-- 1 65534 65534 7 Dec 23 
+    delete: REFUSED (Permission denied)
+    create: REFUSED (Permission denied)
+    overwrite: REFUSED (Permission denied)
+    append: REFUSED (Permission denied)
+    mkdir: REFUSED (Permission denied)
+    delete a directory: REFUSED (Permission denied)
+
+--- --uid/--gid 1000000 (container root)
+  app uid 0 in the container:
+    0
+    -rw-r--r-- 1 0 0 7 Dec 23 16:28 f9
+    delete: ok
+    create: ok
+    overwrite: ok
+    append: ok
+    mkdir: ok
+    delete a directory: ok
+  app uid 1000 in the container:
+    1000
+    -rw-r--r-- 1 0 0 7 Dec 23 16:28 f9
+    delete: REFUSED (Permission denied)
+    create: REFUSED (Permission denied)
+    overwrite: REFUSED (Permission denied)
+    append: REFUSED (Permission denied)
+    mkdir: REFUSED (Permission denied)
+    delete a directory: REFUSED (Permission denied)
+
+--- --uid/--gid 1001000 (uid 1000 in the container)
+  app uid 0 in the container:
+    0
+    -rw-r--r-- 1 1000 1000 7 Dec 23 16
+    delete: ok
+    create: ok
+    overwrite: ok
+    append: ok
+    mkdir: ok
+    delete a directory: ok
+  app uid 1000 in the container:
+    1000
+    -rw-r--r-- 1 1000 1000 7 Dec 23 16
+    delete: ok
+    create: ok
+    overwrite: ok
+    append: ok
+    mkdir: ok
+    delete a directory: ok
+
+--- the raw rw mount (default options, no overlay) passed into the container: is it write-protected there?
+  uid 0 in the container:
+    -rw-r--r-- 1 65534 65534 7 Dec 23 
+    create: ok
+    delete: ok
+  uid 1000 in the container:
+    -rw-r--r-- 1 65534 65534 7 Dec 23 
+    create: ok
+    delete: ok
+
+### F the same with the lower mounted in the container's Docker as a volume (uid 1001000 mount)
+Device rcl added to pgb-lxc
+  1000
+  -rw-r--r--    1 1000     1000     
+  delete: ok
+  create: ok
+  overwrite: ok
+  append: ok
+  mkdir: ok
+  delete a directory: ok
+
+### G mount with --uid/--gid 1000000 but without allow_other, passed into the container (last, because it cannot be removed the normal way)
+Device rcl added to pgb-lxc
+$ incus exec pgb-lxc -- ls /rcl
+  ls: cannot access '/rcl': Permission denied
+  [rc=2]
+Device rcl removed from pgb-lxc
+$ incus exec pgb-lxc -- grep -c ' /rcl ' /proc/mounts
+  1
+  [rc=0]
+
+### nothing reached the NAS tree
+  digest of the NAS tree unchanged

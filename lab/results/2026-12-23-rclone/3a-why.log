@@ -1,0 +1,20 @@
+$ rclone mount ... --read-only --dir-cache-time 5s --debug-fuse -vv; overlay on top; ls a; wait 12 s; ls a
+1st: f1
+2nd: Stale file handle
+rclone log (kernel request 'Lookup a' in directory dbg, and rclone's answer with the node number):
+17:09:02 fuse: -> [ID=0x6] Lookup error=ENOENT
+17:09:02 fuse: -> [ID=0x8] Lookup error=ENOENT
+17:09:02 fuse: -> [ID=0xa] Lookup 0x2 gen=0 valid=1s attr={valid=1s ino=9939380487476201363 size=0 mode=drwxr-xr-x}
+17:09:02 fuse: <- Lookup [ID=0xe Node=0x2 Uid=0 Gid=0 Pid=283917] "a"
+17:09:02 fuse: -> [ID=0xe] Lookup 0x3 gen=0 valid=1s attr={valid=1s ino=3901687534562731509 size=0 mode=drwxr-xr-x}
+17:09:12 dbg: forgetting directory cache
+17:09:12 dbg/a: forgetting directory cache
+=== second access ===
+17:09:14 fuse: <- Lookup [ID=0x1c Node=0x2 Uid=0 Gid=0 Pid=284263] "a"
+17:09:14 fuse: -> [ID=0x1c] Lookup 0x4 gen=0 valid=1s attr={valid=1s ino=3901687534562731509 size=0 mode=drwxr-xr-x}
+17:09:14 fuse: <- Lookup [ID=0x1e Node=0x2 Uid=0 Gid=0 Pid=284263] "a"
+17:09:14 fuse: -> [ID=0x1e] Lookup 0x4 gen=0 valid=1s attr={valid=1s ino=3901687534562731509 size=0 mode=drwxr-xr-x}
+17:09:14 fuse: <- Lookup [ID=0x22 Node=0x2 Uid=0 Gid=0 Pid=284263] "a"
+17:09:14 fuse: -> [ID=0x22] Lookup 0x4 gen=0 valid=1s attr={valid=1s ino=3901687534562731509 size=0 mode=drwxr-xr-x}
+17:09:14 fuse: <- Lookup [ID=0x26 Node=0x2 Uid=0 Gid=0 Pid=284263] "a"
+17:09:14 fuse: -> [ID=0x26] Lookup 0x4 gen=0 valid=1s attr={valid=1s ino=3901687534562731509 size=0 mode=drwxr-xr-x}

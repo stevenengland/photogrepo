@@ -1,0 +1,107 @@
+rclone v1.76.1 and rclone v1.60.1-DEV, kernel 7.0.0-56-generic, fusermount3 version: 3.18.2
+== default-65s: mount (defaults: --dir-cache-time 5m --attr-timeout 1s)
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 65 s   view: list=ok read=ok read-in-subdir=ok
+   +3 s          view: list=ok read=ok read-in-subdir=ok   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== default: mount (defaults: --dir-cache-time 5m --attr-timeout 1s)
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 660 s  view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== default-pinned: pin (defaults: --dir-cache-time 5m --attr-timeout 1s)
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 660 s  view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== default-active: active (defaults: --dir-cache-time 5m --attr-timeout 1s)
+   at once       view: list=ok read=ok read-in-subdir=ok
+   first error after 603 s of steady use
+   after 660 s  view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s: mount --dir-cache-time 10s
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-full: mount --dir-cache-time 10s --vfs-cache-mode full
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-attr1h: mount --dir-cache-time 10s --attr-timeout 1h
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ok read=ok read-in-subdir=ok
+   +3 s          view: list=ok read=ok read-in-subdir=ok   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-usemod: mount --dir-cache-time 10s --use-server-modtime
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-old: old --dir-cache-time 10s
+   at once       view: list=ok read=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/f2: Input/output error] read-in-subdir=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/sub/g2: Input/output error]
+   after 25 s   view: list=ok read=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/f2: Input/output error] read-in-subdir=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/sub/g2: Input/output error]
+   +3 s          view: list=ok read=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/f2: Input/output error] read-in-subdir=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/sub/g2: Input/output error]   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/f2: Input/output error] read-in-subdir=[cat: /srv/pglab/local/ext4/rclone_3a_dircache/dc10s-old/m/a/sub/g2: Input/output error]
+== dc10s-mount2: mount2 --dir-cache-time 10s
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-bind: bind --dir-cache-time 10s
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-fuse-overlayfs: fuseovl --dir-cache-time 10s
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ok read=ok read-in-subdir=ok
+   +3 s          view: list=ok read=ok read-in-subdir=ok   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc10s-serve-nfs: nfs --dir-cache-time 10s
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 25 s   view: list=ESTALE read=ESTALE read-in-subdir=ESTALE
+   +3 s          view: list=ESTALE read=ESTALE read-in-subdir=ESTALE   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: Stale file handle
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc-long: mount --dir-cache-time 87600h
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 660 s  view: list=ok read=ok read-in-subdir=ok
+   +3 s          view: list=ok read=ok read-in-subdir=ok   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=ok read-in-subdir=ok
+== dc-long-attr0: mount --dir-cache-time 87600h --attr-timeout 0s   (separate run)
+   at once       view: list=ok read=ok read-in-subdir=ok
+   after 660 s  view: list=ok read=ok read-in-subdir=ok
+   +3 s          view: list=ok read=ok read-in-subdir=ok   (drop_caches by anybody meanwhile: 0)
+         the lower mount itself: list=ok read=ok read-in-subdir=ok
+         writing into the view: ok
+         view mounted again: list=ok read=ok read-in-subdir=ok

@@ -1,0 +1,133 @@
+reconcile.py of commit aa2f49a, rclone v1.76.1
+
+### --vfs-cache-mode off
+$ rclone mount pgnas:<tree> <mnt>/rec-rw1 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-1/cache --vfs-cache-mode off
+  reconcile.py apply: rc=1 PermissionError: [Errno 1] Operation not permitted
+  state the moment apply returned:
+    new-big1.jpg: write layer: yes; NAS: MISSING
+    new-small1.jpg: write layer: yes; NAS: MISSING
+    journal on the NAS: 1 lines, 'ingest' 0; trash: 0 files; temp files: 0
+  12 s later:
+    new-big1.jpg: write layer: yes; NAS: MISSING
+    new-small1.jpg: write layer: yes; NAS: MISSING
+    journal on the NAS: 1 lines, 'ingest' 0; trash: 0 files; temp files: 0
+  second cycle (journal exists already):
+  reconcile.py apply: rc=1 PermissionError: [Errno 1] Operation not permitted
+    new-big1.jpg: write layer: yes; NAS: MISSING
+    new-big2.jpg: write layer: yes; NAS: MISSING
+    new-small1.jpg: write layer: yes; NAS: MISSING
+    new-small2.jpg: write layer: yes; NAS: MISSING
+    journal on the NAS: 1 lines, 'ingest' 0; trash: 0 files; temp files: 0
+
+### --vfs-cache-mode writes
+$ rclone mount pgnas:<tree> <mnt>/rec-rw2 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-2/cache --vfs-cache-mode writes
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+  state the moment apply returned:
+    new-big1.jpg: write layer: no; NAS: MISSING
+    new-small1.jpg: write layer: no; NAS: MISSING
+    journal on the NAS: 0 lines, 'ingest' ; trash: 1 files; temp files: 0
+  12 s later:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+  second cycle (journal exists already):
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+    new-big2.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small2.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 16 lines, 'ingest' 4; trash: 2 files; temp files: 0
+
+### --vfs-cache-mode writes --vfs-write-back 0s
+$ rclone mount pgnas:<tree> <mnt>/rec-rw3 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-3/cache --vfs-cache-mode writes --vfs-write-back 0s
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+  state the moment apply returned:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+  12 s later:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+  second cycle (journal exists already):
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+    new-big2.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small2.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 16 lines, 'ingest' 4; trash: 2 files; temp files: 0
+
+### --vfs-cache-mode off: rclone killed (SIGKILL) right after apply returned
+$ rclone mount pgnas:<tree> <mnt>/rec-rw4 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-4/cache --vfs-cache-mode off
+  reconcile.py apply: rc=1 PermissionError: [Errno 1] Operation not permitted
+  after the kill:
+    new-big1.jpg: write layer: yes; NAS: MISSING
+    new-small1.jpg: write layer: yes; NAS: MISSING
+    journal on the NAS: 1 lines, 'ingest' 0; trash: 0 files; temp files: 0
+$ rclone mount pgnas:<tree> <mnt>/rec-rw4 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-4/cache --vfs-cache-mode off
+  rclone started again with the same cache directory, 15 s later:
+    new-big1.jpg: write layer: yes; NAS: MISSING
+    new-small1.jpg: write layer: yes; NAS: MISSING
+    journal on the NAS: 1 lines, 'ingest' 0; trash: 0 files; temp files: 0
+
+### --vfs-cache-mode writes: rclone killed (SIGKILL) right after apply returned
+$ rclone mount pgnas:<tree> <mnt>/rec-rw5 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-5/cache --vfs-cache-mode writes
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+  after the kill:
+    new-big1.jpg: write layer: no; NAS: MISSING
+    new-small1.jpg: write layer: no; NAS: MISSING
+    journal on the NAS: 0 lines, 'ingest' ; trash: 1 files; temp files: 0
+$ rclone mount pgnas:<tree> <mnt>/rec-rw5 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-5/cache --vfs-cache-mode writes
+  rclone started again with the same cache directory, 15 s later:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+$ rclone mount pgnas:<tree> <mnt>/rec-rw5 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-5/cache --vfs-cache-mode writes
+$ rclone mount pgnas:<tree> <mnt>/rec-rw5 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-5/cache --vfs-cache-mode writes
+  same again, but the cache directory is gone (host lost):
+    new-big1.jpg: write layer: no; NAS: MISSING
+    new-small1.jpg: write layer: no; NAS: MISSING
+    journal on the NAS: 0 lines, 'ingest' ; trash: 1 files; temp files: 0
+
+### --vfs-cache-mode writes --vfs-write-back 0s: rclone killed (SIGKILL) right after apply returned
+$ rclone mount pgnas:<tree> <mnt>/rec-rw6 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-6/cache --vfs-cache-mode writes --vfs-write-back 0s
+  reconcile.py apply: rc=0 applied=6 skipped=[]
+  after the kill:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+$ rclone mount pgnas:<tree> <mnt>/rec-rw6 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-6/cache --vfs-cache-mode writes --vfs-write-back 0s
+  rclone started again with the same cache directory, 15 s later:
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+$ rclone mount pgnas:<tree> <mnt>/rec-rw6 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-6/cache --vfs-cache-mode writes --vfs-write-back 0s
+$ rclone mount pgnas:<tree> <mnt>/rec-rw6 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-6/cache --vfs-cache-mode writes --vfs-write-back 0s
+  same again, but the cache directory is gone (host lost):
+    new-big1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    new-small1.jpg: write layer: no; NAS: complete, mtime 2025-01-02 03:04:05.000
+    journal on the NAS: 8 lines, 'ingest' 2; trash: 1 files; temp files: 0
+
+### single file operations on the rw mount, --vfs-cache-mode off
+$ rclone mount pgnas:<tree> <mnt>/rec-rw7 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-7/cache --vfs-cache-mode off
+    append to a new file                           ok
+    append to an existing file                     [Errno 1] Operation not permitted
+    content afterwards                             ok -> 'one\n'
+    change bytes in the middle (r+b)               [Errno 1] Operation not permitted
+    fsync                                          ok -> on the NAS after fsync, before close: nothing, after close: 4
+    os.replace over an existing file               ok
+    rename of a directory with files               ok
+    utime with nanoseconds                         ok -> mount 1700000000000000000, NAS 1700000000000000000
+    chmod 600                                      ok -> NAS mode 644
+    set a user xattr                               [Errno 95] Operation not supported: '/mnt/pglab/rec-rw7/rec7/originals/2024b/P4.jpg'
+    hard link                                      [Errno 1] Operation not permitted: '/mnt/pglab/rec-rw7/rec7/originals/2024b/P4.jpg' -> '/mnt/pglab/rec-rw7/rec7/originals/2024b/P4l.jpg'
+
+### single file operations on the rw mount, --vfs-cache-mode writes
+$ rclone mount pgnas:<tree> <mnt>/rec-rw8 --allow-other --cache-dir /srv/pglab/local/ext4/rclone_4_reconcile-8/cache --vfs-cache-mode writes
+    append to a new file                           ok
+    append to an existing file                     ok
+    content afterwards                             ok -> 'one\ntwo\n'
+    change bytes in the middle (r+b)               ok
+    fsync                                          ok -> on the NAS after fsync, before close: nothing, after close: nothing
+    os.replace over an existing file               ok
+    rename of a directory with files               ok
+    utime with nanoseconds                         ok -> mount 1700000000000000000, NAS 1700000000000000000
+    chmod 600                                      ok -> NAS mode 644
+    set a user xattr                               [Errno 95] Operation not supported: '/mnt/pglab/rec-rw8/rec8/originals/2024b/P4.jpg'
+    hard link                                      [Errno 1] Operation not permitted: '/mnt/pglab/rec-rw8/rec8/originals/2024b/P4.jpg' -> '/mnt/pglab/rec-rw8/rec8/originals/2024b/P4l.jpg'

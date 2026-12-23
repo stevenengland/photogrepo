@@ -1,0 +1,118 @@
+
+### method gen
+  at the start: 1 rclone process(es), 91 MB
+  12 changes; right at the first look after the swap: 12 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 1080 985 1075 1132 1029 838 1027 625 608 655 588 752
+  at the end: 2 rclone process(es), 177 MB
+  what the reading loop saw:
+    listing complete                   3715
+    read CUT OFF                       1887
+    read complete                      1743
+    read error: I/O error              85
+  upload written across all swaps: 795 lines written, 795 in the write layer
+  file held open since before the first swap reads: old9 (master now: new12)
+  after the held files are closed: 1 rclone process(es), 91 MB
+
+### method hup
+  at the start: 1 rclone process(es), 92 MB
+  swap 2: view shows: new2 x app gone gone 
+tr: read error: I/O error
+cat: can't open '/mnt/view/a/fnew4.jpg': Stale file handle
+cat: can't open '/mnt/view/a/f21.jpg': Stale file handle
+  swap 4: view shows: new4 gone gone 
+  swap 6: view shows: new6 x app gone gone 
+sh: line 0: can't open /mnt/view/a/f1.jpg: Stale file handle
+cat: can't open '/mnt/view/a/fnew8.jpg': Stale file handle
+cat: can't open '/mnt/view/a/f21.jpg': Stale file handle
+  swap 8: view shows: gone gone 
+  swap 10: view shows: new10 x app gone gone 
+tr: read error: I/O error
+  swap 12: view shows: new12 x app gone gone 
+  12 changes; right at the first look after the swap: 6 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 393 534 432 417 423 528 489 447 529 359 391 301
+  at the end: 1 rclone process(es), 93 MB
+sh: line 0: can't create /mnt/view/a/after.jpg: Stale file handle
+  what the reading loop saw:
+    listing complete                   1744
+    listing error: Stale file handle   5711
+    read CUT OFF                       615
+    read complete                      1079
+    read error: I/O error              52
+    read error: Stale file handle      5709
+  upload written across all swaps: 518 lines written, 518 in the write layer
+  file held open since before the first swap reads: old9 (master now: new12)
+  after the held files are closed: 1 rclone process(es), 93 MB
+
+### method refresh
+  at the start: 1 rclone process(es), 92 MB
+  swap 1: view shows: new1 x app gone gone 
+  swap 2: view shows: new2 x app gone gone 
+  swap 3: view shows: new3 x app gone gone 
+  swap 4: view shows: new4 x app gone gone 
+  swap 5: view shows: new5 x app gone gone 
+  swap 6: view shows: new6 x app gone gone 
+  swap 7: view shows: new7 x app gone gone 
+  swap 9: view shows: new9 x app gone gone 
+  swap 10: view shows: new10 x app gone gone 
+  swap 11: view shows: new11 x app gone gone 
+  12 changes; right at the first look after the swap: 2 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 276 259 191 288 320 234 253 423 270 434 206 236
+  at the end: 1 rclone process(es), 94 MB
+  what the reading loop saw:
+    listing complete                   2719
+    read CUT OFF                       1589
+    read complete                      1124
+    read error: I/O error              6
+  upload written across all swaps: 427 lines written, 427 in the write layer
+  file held open since before the first swap reads: I/O error (master now: new12)
+  after the held files are closed: 1 rclone process(es), 93 MB
+
+### method refresh0
+  at the start: 1 rclone process(es), 92 MB
+  12 changes; right at the first look after the swap: 12 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 287 300 218 237 218 237 225 435 347 361 203 293
+  at the end: 1 rclone process(es), 91 MB
+  what the reading loop saw:
+    listing complete                   1974
+    read CUT OFF                       251
+    read complete                      1710
+    read error: I/O error              13
+  upload written across all swaps: 416 lines written, 416 in the write layer
+  file held open since before the first swap reads: I/O error (master now: new12)
+  after the held files are closed: 1 rclone process(es), 91 MB
+
+### method drop
+  at the start: 1 rclone process(es), 91 MB
+  swap 1: view shows: new1 x app gone gone 
+  swap 3: view shows: new3 x app gone gone 
+  swap 5: view shows: new5 x app gone gone 
+  swap 7: view shows: new7 x app gone gone 
+  swap 8: view shows: new8 x app gone gone 
+  swap 9: view shows: new9 x app gone gone 
+  swap 10: view shows: new10 x app gone gone 
+  swap 12: view shows: new12 x app gone gone 
+  12 changes; right at the first look after the swap: 4 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 143 173 208 231 348 118 113 124 197 116 135 140
+  at the end: 1 rclone process(es), 91 MB
+  what the reading loop saw:
+    listing complete                   1597
+    read CUT OFF                       834
+    read complete                      758
+    read error: I/O error              5
+  upload written across all swaps: 362 lines written, 362 in the write layer
+  file held open since before the first swap reads: I/O error (master now: new12)
+  after the held files are closed: 1 rclone process(es), 92 MB
+
+### method drop0
+  at the start: 1 rclone process(es), 90 MB
+  12 changes; right at the first look after the swap: 12 (new content, new file, deleted file gone, the app's own delete and edit still win)
+  change to view in ms: 153 121 118 171 180 156 243 116 128 146 119 178
+  at the end: 1 rclone process(es), 92 MB
+  what the reading loop saw:
+    listing complete                   1161
+    read CUT OFF                       167
+    read complete                      985
+    read error: I/O error              9
+  upload written across all swaps: 347 lines written, 347 in the write layer
+  file held open since before the first swap reads: I/O error (master now: new12)
+  after the held files are closed: 1 rclone process(es), 90 MB

@@ -1,0 +1,111 @@
+INFO  PRE  kernel 7.0.0-56-generic, uid=0, OVL_OPTS='xino=off,index=off,metacopy=off,redirect_dir=nofollow'
+INFO  PRE  lower is written via /srv/pglab/nasdisk/ext4/rclone-lab/ovltest/pgo-test-367552.lower (ext2/ext3) and mounted via /mnt/pglab/t-fresh/ovltest/pgo-test-367552.lower: fuse.rclone ro,nosuid,nodev,relatime,user_id=0,group_id=0,al
+INFO  PRE  lower parent fs: fuseblk (/mnt/pglab/t-fresh/ovltest/pgo-test-367552.lower)   upper parent fs: ext2/ext3 (/srv/pglab/local/ext4/pgo-test-367552.upper)
+INFO  PRE  overlay module defaults: check_copy_up=N index=N metacopy=N nfs_export=N redirect_always_follow=Y redirect_dir=N redirect_max=256 xino_auto=Y 
+PASS  PRE  overlay mount works with this lower/upper combination
+INFO  PRE  effective mount options: rw,relatime,lowerdir=<L>/PRE,upperdir=<U>/PRE/upper,workdir=<U>/PRE/work,redirect_dir=nofollow,uuid=on,xino=off,nouserxattr
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T1/2024/IMG_1.jpg': Stale file handle
+PASS  T1  deleted file is gone from merged view
+FAIL  T1  upper holds only a whiteout marker for it
+stat: cannot statx '/srv/pglab/local/ext4/pgo-test-367552.upper/T1/upper/2024/IMG_1.jpg': No such file or directory
+INFO  T1  whiteout looks like: 
+PASS  T1  lower file still present
+PASS  T1  lower layer byte-identical (content, mode, size, mtime)
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 137: /srv/pglab/scratch/pgo-test-367552.merged/T2/2024/IMG_2.jpg: Stale file handle
+PASS  T2  overwrite: new content lives in upper
+head: cannot open '/srv/pglab/local/ext4/pgo-test-367552.upper/T2/upper/2024/IMG_2.jpg' for reading: No such file or directory
+stat: cannot statx '/srv/pglab/local/ext4/pgo-test-367552.upper/T2/upper/2024/IMG_2.jpg': No such file or directory
+FAIL  T2  append: upper copy = lower bytes + appended tail
+PASS  T2  lower layer byte-identical (content, mode, size, mtime)
+chmod: cannot stat attributes of '/srv/pglab/scratch/pgo-test-367552.merged/T3/big.bin'
+FAIL  T3  chmod on lower file failed (rc=1)
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+touch: setting times of '/srv/pglab/scratch/pgo-test-367552.merged/T3/big.bin': Stale file handle
+FAIL  T3  utimes on lower file failed (rc=1)
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+PASS  T3  setxattr: metadata-only change copies the WHOLE file up (50 MiB, identical content) in 0.589 s
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+FAIL  T4  rename(2) of a lower file within a directory succeeds
+FAIL  T4  rename(2) of a lower file across directories succeeds
+FAIL  T4  old names are whiteouts in upper
+FAIL  T4  new names are full copies in upper (rename = copy-up + whiteout)
+INFO  T4  rename of the 50 MiB lower file took 0.330 s (cost = full copy from lower)
+INFO  T4  origin xattr on renamed file: 
+PASS  T4  lower layer byte-identical (content, mode, size, mtime)
+FAIL  T5  rename(2) of a lower directory failed with ESTALE
+PASS  T5  lower layer byte-identical (content, mode, size, mtime)
+FAIL  T5r  rename(2) of directory failed even with redirect_dir=on
+PASS  T5r  lower layer byte-identical (content, mode, size, mtime)
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 189: /srv/pglab/scratch/pgo-test-367552.merged/T6/2024/IMG_1.jpg.xmp: Stale file handle
+FAIL  T6  new file, new sidecar and new directory exist only in upper
+PASS  T6  new files carry no origin xattr (distinguishable from copy-ups)
+PASS  T6  sidecar creation did not copy up the photo next to it
+PASS  T6  lower layer byte-identical (content, mode, size, mtime)
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T7/2024/trip': Stale file handle
+FAIL  T7  rm -r of a directory with lower files succeeds
+FAIL  T7  upper holds ONE whiteout for the whole directory (no per-file markers)
+PASS  T7  lower layer byte-identical (content, mode, size, mtime)
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T8/2024/IMG_1.jpg': Stale file handle
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 203: /srv/pglab/scratch/pgo-test-367552.merged/T8/2024/IMG_1.jpg: Stale file handle
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T8/2024/trip': Stale file handle
+mkdir: Stale file handle
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 204: /srv/pglab/scratch/pgo-test-367552.merged/T8/2024/trip/new.jpg: Stale file handle
+FAIL  T8  recreated file: plain regular file in upper, whiteout replaced
+PASS  T8  recreated file has no origin xattr (looks like 'modified', not like a copy-up)
+FAIL  T8  recreated directory is marked opaque and hides the lower files
+PASS  T8  lower layer byte-identical (content, mode, size, mtime)
+PASS  T9  read-only open does not copy up
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys; open(sys.argv[1],'r+b').close()
+                ~~~~^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 116] Stale file handle: '/srv/pglab/scratch/pgo-test-367552.merged/T9/2024/IMG_1.jpg'
+INFO  T9  O_RDWR open without write did not copy up on this kernel
+PASS  T9  lower layer byte-identical (content, mode, size, mtime)
+stat: cannot statx '/srv/pglab/scratch/pgo-test-367552.merged/T10/2024': Stale file handle
+chmod: cannot stat attributes of '/srv/pglab/scratch/pgo-test-367552.merged/T10/2024/IMG_1.jpg'
+stat: cannot statx '/srv/pglab/scratch/pgo-test-367552.merged/T10/2024/IMG_1.jpg': Stale file handle
+stat: cannot statx '/srv/pglab/scratch/pgo-test-367552.merged/T10/2024': Stale file handle
+INFO  T10  st_dev:st_ino lower=707:131633 merged-before=d9:11233549133973726338 after-copy-up= after-remount=d9:11233549133973726338
+FAIL  T10  file st_ino/st_dev CHANGED by copy-up: d9:11233549133973726338 -> 
+FAIL  T10  copied-up file st_ino/st_dev NOT stable across remount:  -> d9:11233549133973726338 (origin file handle not usable: userxattr-in-userns or lower fs without file handles)
+PASS  T10  untouched lower file keeps st_ino/st_dev across remount
+INFO  T10  directory st_ino same after remount () - not guaranteed when layers are on different filesystems and xino is off
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T11/2024/IMG_1.jpg': Stale file handle
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 231: /srv/pglab/scratch/pgo-test-367552.merged/T11/2024/NEW_1.jpg: Stale file handle
+lab/cloud-lab-2026-12-23/overlay/run_tests.sh: line 231: /srv/pglab/scratch/pgo-test-367552.merged/T11/2024/IMG_3.jpg: Stale file handle
+sha256sum: /srv/pglab/scratch/pgo-test-367552.merged/T11/2024/NEW_1.jpg: Stale file handle
+rm: cannot remove '/srv/pglab/local/ext4/pgo-test-367552.upper/T11/upper/2024/IMG_1.jpg': No such file or directory
+cp: cannot stat '/srv/pglab/local/ext4/pgo-test-367552.upper/T11/upper/2024/NEW_1.jpg': No such file or directory
+PASS  T11  remount after offline lower change + upper cleanup succeeds
+ls: unknown io error: '/srv/pglab/scratch/pgo-test-367552.merged/T11/2024', 'Os { code: 116, kind: StaleNetworkFileHandle, message: "Stale file handle" }'
+FAIL  T11  merged listing differs: got '' want 'ADDED_OFFLINE.jpg IMG_2.jpg IMG_2.jpg.xmp IMG_3.jpg NEW_1.jpg trip '
+sha256sum: /srv/pglab/scratch/pgo-test-367552.merged/T11/2024/ADDED_OFFLINE.jpg: Stale file handle
+cat: /srv/pglab/scratch/pgo-test-367552.merged/T11/2026/x.jpg: Stale file handle
+FAIL  T11  offline-added files readable with correct content
+sha256sum: /srv/pglab/scratch/pgo-test-367552.merged/T11/2024/NEW_1.jpg: Stale file handle
+PASS  T11  ingested file now served from lower with identical content
+tail: cannot open '/srv/pglab/scratch/pgo-test-367552.merged/T11/2024/IMG_3.jpg' for reading: Stale file handle
+FAIL  T11  pending modification (still in upper) is still served
+PASS  T11  applied delete stays deleted
+FAIL  T11  view is still fully writable (append to offline-added file, delete another)
+PASS  T11  every file in merged is readable
+PASS  T11  no overlayfs messages in dmesg during the refresh cycle
+tail: cannot open '/srv/pglab/scratch/pgo-test-367552.merged/T12a/2024/IMG_1.jpg' for reading: Stale file handle
+FAIL  T12a  (a) unexpected: ls: unknown io error: '/srv/pglab/scratch/pgo-test-367552.merged/T12a/2024/IMG_1.jpg', 'Os { code: 116, kind: StaleNetworkFileHandle, message: "Stale file handle" }'
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T12b/2024/IMG_1.jpg': Stale file handle
+PASS  T12b  (b) stale whiteout (name gone from lower) is invisible and harmless by itself
+INFO  T12b  (b) new lower file re-using a whited-out name is visible on this kernel
+sha256sum: /srv/pglab/scratch/pgo-test-367552.merged/T12c/2024/IMG_2.jpg: Stale file handle
+touch: setting times of '/srv/pglab/scratch/pgo-test-367552.merged/T12c/2024/OTHER.jpg': Stale file handle
+sha256sum: /srv/pglab/scratch/pgo-test-367552.merged/T12c/2024/IMG_2.jpg: Stale file handle
+FAIL  T12c  (c) lower file replaced offline, nothing in upper: merged shows the NEW lower content
+chmod: cannot stat attributes of '/srv/pglab/scratch/pgo-test-367552.merged/T12c2/2024/IMG_2.jpg'
+head: cannot open '/srv/pglab/scratch/pgo-test-367552.merged/T12c2/2024/IMG_2.jpg' for reading: Stale file handle
+INFO  T12c2  (c2) merged shows: 
+rm: cannot remove '/srv/pglab/scratch/pgo-test-367552.merged/T12d/2024/trip': Stale file handle
+mkdir: Stale file handle
+ls: unknown io error: '/srv/pglab/scratch/pgo-test-367552.merged/T12d/2024/trip', 'Os { code: 116, kind: StaleNetworkFileHandle, message: "Stale file handle" }'
+PASS  T12d  (d) opaque upper dir hides files added offline to the same lower dir
+----
+SUMMARY  pass=29 fail=23 info=13   (kernel 7.0.0-56-generic, lower fs fuseblk, upper fs ext2/ext3, opts 'xino=off,index=off,metacopy=off,redirect_dir=nofollow')

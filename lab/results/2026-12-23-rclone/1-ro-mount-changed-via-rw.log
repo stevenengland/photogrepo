@@ -1,0 +1,6 @@
+INFO  PRE  kernel 7.0.0-56-generic, uid=0, OVL_OPTS='xino=off,index=off,metacopy=off,redirect_dir=nofollow'
+INFO  PRE  lower is written via /mnt/pglab/rclone-rw/ovltest/pgo-test-367554.lower (fuseblk) and mounted via /mnt/pglab/rclone-ro/ovltest/pgo-test-367554.lower: 
+stat: cannot read file system information for '/mnt/pglab/rclone-ro/ovltest/pgo-test-367554.lower': No such file or directory
+INFO  PRE  lower parent fs:  (/mnt/pglab/rclone-ro/ovltest/pgo-test-367554.lower)   upper parent fs: ext2/ext3 (/srv/pglab/local/ext4/pgo-test-367554.upper)
+INFO  PRE  overlay module defaults: check_copy_up=N index=N metacopy=N nfs_export=N redirect_always_follow=Y redirect_dir=N redirect_max=256 xino_auto=Y 
+FAIL  PRE  overlay mount failed: mount: /srv/pglab/scratch/pgo-test-367554.merged/PRE: special device overlay does not exist.        dmesg(1) may have more information after failed mount system call. 

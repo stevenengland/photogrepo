@@ -1,0 +1,64 @@
+
+### A rclone is killed under a running container
+$ rclone mount pgnas:<tree> <mnt>/flA --allow-other --read-only --dir-cache-time 87600h
+  container start: ok
+  before:
+    ls: ok | read a file not read before: ok | read one read before: ok | the app's own file: ok | write: ok | 0 s
+  rclone killed:
+    ls: Stale file handle | read a file not read before: Stale file handle | read one read before: Stale file handle | the app's own file: Stale file handle | write: Stale file handle | 0 s
+  rclone started again at the same path: 9 files there
+  the running container:
+    ls: Stale file handle | read a file not read before: Stale file handle | read one read before: Stale file handle | the app's own file: Stale file handle | write: Stale file handle | 0 s
+  docker restart: ok
+  after docker restart:
+    ls: ok | read a file not read before: ok | read one read before: ok | the app's own file: ok | write: ok | 0 s
+
+### B the SFTP server is away, rclone keeps running; default timeouts
+  container start: ok
+  server stopped:
+    (docker exec: no answer within 60 s)
+  server back for 5 s:
+    ls: ok | read a file not read before: ok | read one read before: ok | the app's own file: ok | write: ok | 0 s
+
+### B the SFTP server is away, rclone keeps running; --contimeout 5s --timeout 10s --low-level-retries 2
+  container start: ok
+  server stopped:
+    ls: ok | read a file not read before: I/O error | read one read before: I/O error | the app's own file: ok | write: ok | 15 s
+  server back for 5 s:
+    ls: ok | read a file not read before: ok | read one read before: ok | the app's own file: ok | write: ok | 1 s
+
+### C container start while the rclone mount is missing
+- lowerdir is a subdirectory of the mount point
+  container start: FAILED: error while mounting volume '/var/lib/docker/volumes/pgf-c/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pgf-c/_data, data: lowerdir=/mnt/pglab/flC/failC,upperdir=/srv/pglab/local/ext4/rclone_5_failur
+- lowerdir is the mount point itself (an empty directory now)
+  container start: ok
+  files in the view: 0  <- the app would see an empty library
+
+### D systemd automount from fstab with an idle timeout
+  before the container starts: mount unit inactive, rclone processes: 0
+- lowerdir = the automount point itself
+  container start: FAILED: error while mounting volume '/var/lib/docker/volumes/pgf-d1/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pgf-d1/_data, data: lowerdir=/mnt/pglab/auto1,upperdir=/srv/pglab/local/ext4/rclone_5_failure-
+  after: mount unit inactive, rclone processes: 0
+  files in the view: 0
+  after an ls of the path by hand: mount unit active, rclone processes: 1
+  container start: ok
+  files in the view: 9
+- lowerdir = a subdirectory below the automount point
+  before: mount unit inactive, rclone processes: 0
+  container start: ok
+  files in the view: 9
+  after: mount unit active, rclone processes: 1
+- the view stays in use, nobody touches the automount path
+  5 s: mount unit active, rclone processes: 1
+    read: ok | ls: ok
+  20 s: mount unit inactive, rclone processes: 1
+    read: ok | ls: ok
+  35 s: mount unit inactive, rclone processes: 1
+    read: ok | ls: ok
+  50 s: mount unit inactive, rclone processes: 1
+    read: ok | ls: ok
+  path touched again: mount unit active, rclone processes: 2
+    read: ok | ls: ok
+  docker restart: ok
+    read: ok | ls: ok
+  fstab restored
