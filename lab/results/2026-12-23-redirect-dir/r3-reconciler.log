@@ -1,0 +1,829 @@
+
+### code under test
+  aabda5c7b5b2dd72e671f89ef367dfc3631dfb20e629854b8d5db0c84aa5c5cf  classify_upper.py
+  f906da9bb7b776932fde4aa7e6100a7fa043d900653d6467701775cde0f3e1e7  reconcile.py
+
+### 1 three cycles of the prototype on every write layer
+
+## rename [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-parent-then-nested [redirect_dir=on]
+  steps: mv 2023 2023-new -> ok; mv 2023-new/05 2023-new/05-new -> ok
+  write layer: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  classified: {"type": "rename_dir", "path": "2023-new", "from": "2023", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename_dir", "path": "2023-new/05-new", "from": "2023-new/05", "via": "redirect-xattr", "source_exists_in_lower": false}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-nested-then-parent [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023 2023-new -> ok
+  write layer: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  classified: {"type": "rename_dir", "path": "2023-new", "from": "2023", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename_dir", "path": "2023-new/05-new", "from": "2023-new/05", "via": "redirect-xattr", "source_exists_in_lower": false}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023-new/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-twice [redirect_dir=on]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05-c -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-c
+  classified: {"type": "rename_dir", "path": "2023/05-c", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05-c', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-c', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-c', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-c
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-back [redirect_dir=on]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05 -> ok
+  write layer: dir redirect=05 2023/05
+  classified: {"type": "rename_dir", "path": "2023/05", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-delete-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "delete", "path": "2023/05-new/a.jpg", "lower_path": "2023/05/a.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view after the cycles, against what the app had: DIFFERS: extra[2023/05-new/a.jpg=A]
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/05/a.jpg']; still in originals: ['2023/05/a.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-change-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "modified", "path": "2023/05-new/b.jpg", "lower_path": "2023/05/b.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  journal: derived 2023/05-new/b.jpg
+  journal: derived 2023/05-new/b.jpg
+  journal: derived 2023/05-new/b.jpg
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/05/b.jpg']; still in originals: ['2023/05/b.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-add-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/n.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "new_file", "path": "2023/05-new/n.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=1 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: ingest 2023/05-new/n.jpg
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E]
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## rename-deldir-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new/sub -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "delete_dir", "path": "2023/05-new/sub", "lower_path": "2023/05/sub"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view after the cycles, against what the app had: DIFFERS: extra[2023/05-new/sub/e.jpg=E]
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/05/sub/e.jpg']; still in originals: ['2023/05/sub/e.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## change-then-rename [redirect_dir=on]
+  steps: write 2023/05/b.jpg B2 -> ok; mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "modified", "path": "2023/05-new/b.jpg", "lower_path": "2023/05/b.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  journal: derived 2023/05-new/b.jpg
+  journal: derived 2023/05-new/b.jpg
+  journal: derived 2023/05-new/b.jpg
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/05/b.jpg']; still in originals: ['2023/05/b.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## delete-then-rename [redirect_dir=on]
+  steps: rm 2023/05/a.jpg -> ok; mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "delete", "path": "2023/05-new/a.jpg", "lower_path": "2023/05/a.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view after the cycles, against what the app had: DIFFERS: extra[2023/05-new/a.jpg=A]
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: ['2023/05/a.jpg']; still in originals: ['2023/05/a.jpg']; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-then-delete-dir [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new -> ok
+  write layer: whiteout 2023/05
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  cycle 1: applied=1 skipped=[]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/05/a.jpg', '2023/05/b.jpg', '2023/05/c.jpg', '2023/05/sub/e.jpg']; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-new-dir-at-old [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05/a.jpg A-other -> ok; write 2023/05/n.jpg N -> ok
+  write layer: dir OPAQUE 2023/05; dir redirect=05 2023/05-new; file 2023/05/a.jpg; file 2023/05/n.jpg
+  classified: {"type": "opaque_dir", "path": "2023/05"}
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "new_file", "path": "2023/05/a.jpg"}
+  classified: {"type": "new_file", "path": "2023/05/n.jpg"}
+  cycle 1: applied=2 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype'], ['new_file', '2023/05/a.jpg', 'name exists in master']]
+  cycle 2: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  journal: skip 2023/05/a.jpg
+  journal: ingest 2023/05/n.jpg
+  journal: derived 2023/05/a.jpg
+  journal: derived 2023/05/a.jpg
+  write layer after: dir redirect=05 2023/05-new; file 2023/05/a.jpg
+  app's view after the cycles, against what the app had: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Stale file handle 2023/05/sub/=(empty dir)]
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: ['<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## rename-across-parents [redirect_dir=on]
+  steps: mv 2023/05 2024/05 -> ok
+  write layer: whiteout 2023/05; dir redirect=/2023/05 2024/05
+  classified: {"type": "rename_dir", "path": "2024/05", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=/2023/05 2024/05
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-into-new-dir [redirect_dir=on]
+  steps: mkdir album -> ok; mv 2023/05 album/may -> ok
+  write layer: whiteout 2023/05; dir OPAQUE album; dir redirect=/2023/05 album/may
+  classified: {"type": "new_dir", "path": "album"}
+  classified: {"type": "rename_dir", "path": "album/may", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', 'album/may', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', 'album/may', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', 'album/may', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir OPAQUE album; dir redirect=/2023/05 album/may
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## swap-two-dirs [redirect_dir=on]
+  steps: mv 2023/05 2023/t -> ok; mv 2023/06 2023/05 -> ok; mv 2023/t 2023/06 -> ok
+  write layer: dir redirect=06 2023/05; dir redirect=05 2023/06
+  classified: {"type": "rename_dir", "path": "2023/05", "from": "2023/06", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename_dir", "path": "2023/06", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023/06', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: DIFFERS: missing[2023/05/d.jpg=D 2023/06/a.jpg=A 2023/06/b.jpg=B 2023/06/c.jpg=C 2023/06/sub/e.jpg=E] extra[2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D]
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-out-then-delete-parent [redirect_dir=on]
+  steps: mv 2023/05 2024/05 -> ok; rmtree 2023 -> ok
+  write layer: whiteout 2023; dir redirect=/2023/05 2024/05
+  classified: {"type": "delete_dir", "path": "2023"}
+  classified: {"type": "rename_dir", "path": "2024/05", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  cycle 1: applied=1 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2024/05', 'directory rename: not implemented in the prototype']]
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  journal: trash 2023/06/d.jpg
+  write layer after: dir redirect=/2023/05 2024/05
+  app's view after the cycles, against what the app had: DIFFERS: missing[2024/05/a.jpg=A 2024/05/b.jpg=B 2024/05/c.jpg=C 2024/05/sub/e.jpg=E] extra[2024/05/=(empty dir)]
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/06/d.jpg']; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg', '<cycle>/2023/06/d.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## rename-file-out [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2024/01/a-out.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg; file 2024/01/a-out.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename", "path": "2024/01/a-out.jpg", "from": "2023/05/a.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  journal: rename 2024/01/a-out.jpg <- 2023/05/a.jpg
+  journal: drop-stale-whiteout 2023/05-new/a.jpg
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## rename-file-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2023/05-new/a2.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg; file 2023/05-new/a2.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename", "path": "2023/05-new/a2.jpg", "from": "2023/05/a.jpg"}
+  cycle 1: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=1 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=1 skipped=[]
+  journal: rename 2023/05-new/a2.jpg <- 2023/05/a.jpg
+  journal: drop-stale-whiteout 2023/05-new/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: DIFFERS: missing[2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E]
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: ['<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## rename-subdir-inside [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/sub 2023/05-new/sub2 -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub; dir redirect=sub 2023/05-new/sub2
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "redirect-xattr", "source_exists_in_lower": true}
+  classified: {"type": "rename_dir", "path": "2023/05-new/sub2", "from": "2023/05-new/sub", "via": "redirect-xattr", "source_exists_in_lower": false}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023/05-new/sub2', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023/05-new/sub2', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype'], ['rename_dir', '2023/05-new/sub2', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub; dir redirect=sub 2023/05-new/sub2
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: MISMATCH, cycle.sh would leave the apps stopped
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## copy-mv [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "rename_dir", "path": "2023/05-new", "from": "2023/05", "via": "copy+whiteout (EXDEV fallback)"}
+  cycle 1: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 2: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  cycle 3: applied=0 skipped=[['rename_dir', '2023/05-new', 'directory rename: not implemented in the prototype']]
+  write layer after: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: none
+  shown by the app but trashed in the master: none
+  app content that did not reach the repo: none
+
+## copy-mv-add-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/n.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/a.jpg", "from": "2023/05/a.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/b.jpg", "from": "2023/05/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_file", "path": "2023/05-new/n.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=2 skipped=[['rename', '2023/05-new/a.jpg', 'target exists or source missing'], ['rename', '2023/05-new/b.jpg', 'target exists or source missing'], ['rename', '2023/05-new/c.jpg', 'target exists or source missing'], ['rename', '2023/05-new/sub/e.jpg', 'target exists or source missing']]
+  cycle 2: applied=4 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  journal: ingest 2023/05-new/n.jpg
+  journal: ingest 2023/05-new/a.jpg
+  journal: ingest 2023/05-new/b.jpg
+  journal: ingest 2023/05-new/c.jpg
+  journal: ingest 2023/05-new/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: nothing; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## copy-mv-delete-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/b.jpg", "from": "2023/05/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=1 skipped=[['rename', '2023/05-new/b.jpg', 'target exists or source missing'], ['rename', '2023/05-new/c.jpg', 'target exists or source missing'], ['rename', '2023/05-new/sub/e.jpg', 'target exists or source missing']]
+  cycle 2: applied=3 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  journal: ingest 2023/05-new/b.jpg
+  journal: ingest 2023/05-new/c.jpg
+  journal: ingest 2023/05-new/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/05/a.jpg']; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+## copy-mv-change-inside [redirect_dir=nofollow]
+  steps: cpmv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  write layer: whiteout 2023/05; file 2023/05-new/a.jpg; file 2023/05-new/b.jpg; file 2023/05-new/c.jpg; file 2023/05-new/sub/e.jpg
+  classified: {"type": "delete_dir", "path": "2023/05"}
+  classified: {"type": "new_dir", "path": "2023/05-new"}
+  classified: {"type": "rename", "path": "2023/05-new/a.jpg", "from": "2023/05/a.jpg"}
+  classified: {"type": "new_file", "path": "2023/05-new/b.jpg"}
+  classified: {"type": "rename", "path": "2023/05-new/c.jpg", "from": "2023/05/c.jpg"}
+  classified: {"type": "new_dir", "path": "2023/05-new/sub"}
+  classified: {"type": "rename", "path": "2023/05-new/sub/e.jpg", "from": "2023/05/sub/e.jpg"}
+  cycle 1: applied=2 skipped=[['rename', '2023/05-new/a.jpg', 'target exists or source missing'], ['rename', '2023/05-new/c.jpg', 'target exists or source missing'], ['rename', '2023/05-new/sub/e.jpg', 'target exists or source missing']]
+  cycle 2: applied=3 skipped=[]
+  cycle 3: applied=0 skipped=[]
+  journal: trash 2023/05/a.jpg
+  journal: trash 2023/05/b.jpg
+  journal: trash 2023/05/c.jpg
+  journal: trash 2023/05/sub/e.jpg
+  journal: ingest 2023/05-new/b.jpg
+  journal: ingest 2023/05-new/a.jpg
+  journal: ingest 2023/05-new/c.jpg
+  journal: ingest 2023/05-new/sub/e.jpg
+  write layer after: (empty)
+  app's view after the cycles, against what the app had: = plain
+  listing check of cycle.sh: ok
+  content lost for good: none
+  deleted by the app: ['2023/05/b.jpg']; still in originals: none; in trash: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/b.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  shown by the app but trashed in the master: ['<cycle>/2023/05/a.jpg', '<cycle>/2023/05/c.jpg', '<cycle>/2023/05/sub/e.jpg']
+  app content that did not reach the repo: none
+
+### 2 reference handling (rules in RESULTS.md): renames kept private to the app, or applied to the master
+
+## rename
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok
+  actions: rename 2023/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-parent-then-nested
+ [renames: keep]
+  steps: mv 2023 2023-new -> ok; mv 2023-new/05 2023-new/05-new -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023 2023-new -> ok; mv 2023-new/05 2023-new/05-new -> ok
+  actions: rename 2023-new <- 2023; rename 2023-new/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023-new/05-new/a.jpg=A 2023-new/05-new/b.jpg=B 2023-new/05-new/c.jpg=C 2023-new/05-new/sub/e.jpg=E 2023-new/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-nested-then-parent
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023 2023-new -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023 2023-new -> ok
+  actions: rename 2023-new <- 2023; rename 2023-new/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023-new/05-new/a.jpg=A 2023-new/05-new/b.jpg=B 2023-new/05-new/c.jpg=C 2023-new/05-new/sub/e.jpg=E 2023-new/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-twice
+ [renames: keep]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05-c -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-c
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05-c -> ok
+  actions: rename 2023/05-c <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-c/a.jpg=A 2023/05-c/b.jpg=B 2023/05-c/c.jpg=C 2023/05-c/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-back
+ [renames: keep]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05 -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: dir redirect=05 2023/05
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05 -> ok
+  actions: rename 2023/05 <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-delete-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  actions: trash 2023/05/a.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  actions: trash 2023/05/a.jpg; rename 2023/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-change-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  actions: changed copy stays, original untouched 2023/05-new/b.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  actions: rename 2023/05-new <- 2023/05; changed copy stays, original untouched 2023/05-new/b.jpg
+  second run: nothing to do
+  write layer after: file 2023/05-new/b.jpg
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-add-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  actions: ingest 2023/05-new/n.jpg as 2023/05/n.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/n.jpg=N 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  actions: rename 2023/05-new <- 2023/05; ingest 2023/05-new/n.jpg as 2023/05-new/n.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/n.jpg=N 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-deldir-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new/sub -> ok
+  actions: trash 2023/05/sub/e.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new/sub -> ok
+  actions: trash 2023/05/sub/e.jpg; rename 2023/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## change-then-rename
+ [renames: keep]
+  steps: write 2023/05/b.jpg B2 -> ok; mv 2023/05 2023/05-new -> ok
+  actions: changed copy stays, original untouched 2023/05-new/b.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: write 2023/05/b.jpg B2 -> ok; mv 2023/05 2023/05-new -> ok
+  actions: rename 2023/05-new <- 2023/05; changed copy stays, original untouched 2023/05-new/b.jpg
+  second run: nothing to do
+  write layer after: file 2023/05-new/b.jpg
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## delete-then-rename
+ [renames: keep]
+  steps: rm 2023/05/a.jpg -> ok; mv 2023/05 2023/05-new -> ok
+  actions: trash 2023/05/a.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: rm 2023/05/a.jpg -> ok; mv 2023/05 2023/05-new -> ok
+  actions: trash 2023/05/a.jpg; rename 2023/05-new <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-then-delete-dir
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new -> ok
+  actions: trash 2023/05/b.jpg; trash 2023/05/c.jpg; trash 2023/05/a.jpg; trash 2023/05/sub/e.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (on): = plain
+  master: 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new -> ok
+  actions: trash 2023/05/b.jpg; trash 2023/05/c.jpg; trash 2023/05/a.jpg; trash 2023/05/sub/e.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-new-dir-at-old
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05/a.jpg A-other -> ok; write 2023/05/n.jpg N -> ok
+  actions: stays in write layer (its master path is taken) 2023/05/a.jpg; stays in write layer (its master path is taken) 2023/05/n.jpg
+  second run: nothing to do
+  write layer after: dir OPAQUE 2023/05; dir redirect=05 2023/05-new; file 2023/05/a.jpg; file 2023/05/n.jpg
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05/a.jpg A-other -> ok; write 2023/05/n.jpg N -> ok
+  actions: rename 2023/05-new <- 2023/05; ingest 2023/05/a.jpg as 2023/05/a.jpg; ingest 2023/05/n.jpg as 2023/05/n.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/05/a.jpg=A-other 2023/05/n.jpg=N 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-across-parents
+ [renames: keep]
+  steps: mv 2023/05 2024/05 -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=/2023/05 2024/05
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2024/05 -> ok
+  actions: rename 2024/05 <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/06/d.jpg=D 2024/01/x.jpg=X 2024/05/a.jpg=A 2024/05/b.jpg=B 2024/05/c.jpg=C 2024/05/sub/e.jpg=E
+  lost: none; shown by the app but gone from originals: none
+
+## rename-into-new-dir
+ [renames: keep]
+  steps: mkdir album -> ok; mv 2023/05 album/may -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=/2023/05 album/may
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mkdir album -> ok; mv 2023/05 album/may -> ok
+  actions: rename album/may <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/06/d.jpg=D 2024/01/x.jpg=X album/may/a.jpg=A album/may/b.jpg=B album/may/c.jpg=C album/may/sub/e.jpg=E
+  lost: none; shown by the app but gone from originals: none
+
+## swap-two-dirs
+ [renames: keep]
+  steps: mv 2023/05 2023/t -> ok; mv 2023/06 2023/05 -> ok; mv 2023/t 2023/06 -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: dir redirect=06 2023/05; dir redirect=05 2023/06
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/t -> ok; mv 2023/06 2023/05 -> ok; mv 2023/t 2023/06 -> ok
+  actions: rename 2023/05 <- 2023/06; rename 2023/06 <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05/d.jpg=D 2023/06/a.jpg=A 2023/06/b.jpg=B 2023/06/c.jpg=C 2023/06/sub/e.jpg=E 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-out-then-delete-parent
+ [renames: keep]
+  steps: mv 2023/05 2024/05 -> ok; rmtree 2023 -> ok
+  actions: trash 2023/06/d.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023; dir redirect=/2023/05 2024/05
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2024/05 -> ok; rmtree 2023 -> ok
+  actions: trash 2023/06/d.jpg; rename 2024/05 <- 2023/05
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2024/01/x.jpg=X 2024/05/a.jpg=A 2024/05/b.jpg=B 2024/05/c.jpg=C 2024/05/sub/e.jpg=E
+  lost: none; shown by the app but gone from originals: none
+
+## rename-file-out
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2024/01/a-out.jpg -> ok
+  actions: trash 2023/05/a.jpg; ingest 2024/01/a-out.jpg as 2024/01/a-out.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/a-out.jpg=A 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2024/01/a-out.jpg -> ok
+  actions: trash 2023/05/a.jpg; rename 2023/05-new <- 2023/05; ingest 2024/01/a-out.jpg as 2024/01/a-out.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/a-out.jpg=A 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-file-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2023/05-new/a2.jpg -> ok
+  actions: trash 2023/05/a.jpg; ingest 2023/05-new/a2.jpg as 2023/05/a2.jpg
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new
+  app's view (on): = plain
+  master: 2023/05/a2.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2023/05-new/a2.jpg -> ok
+  actions: trash 2023/05/a.jpg; rename 2023/05-new <- 2023/05; ingest 2023/05-new/a2.jpg as 2023/05-new/a2.jpg
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a2.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+## rename-subdir-inside
+ [renames: keep]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/sub 2023/05-new/sub2 -> ok
+  actions: none
+  second run: nothing to do
+  write layer after: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub; dir redirect=sub 2023/05-new/sub2
+  app's view (on): = plain
+  master: 2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+ [renames: apply]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/sub 2023/05-new/sub2 -> ok
+  actions: rename 2023/05-new <- 2023/05; rename 2023/05-new/sub2 <- 2023/05/sub
+  second run: nothing to do
+  write layer after: (empty)
+  app's view (nofollow): = plain
+  master: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub2/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  lost: none; shown by the app but gone from originals: none
+
+### 3 what an applied directory rename does to the write layer of the other app
+
+## second app: sidecar for 2023/05/a.jpg, 2023/05/c.jpg deleted; then the master directory is renamed to 2023/05-new
+  steps: write 2023/05/a.jpg.xmp XMP -> ok; rm 2023/05/c.jpg -> ok
+  view before: 2023/05/a.jpg=A 2023/05/a.jpg.xmp=XMP 2023/05/b.jpg=B 2023/05/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/05/a.jpg.xmp=XMP 2023/06/d.jpg=D 2024/01/x.jpg=X
+  write layer: file 2023/05/a.jpg.xmp; whiteout 2023/05/c.jpg
