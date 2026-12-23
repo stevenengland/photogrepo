@@ -25,9 +25,9 @@ Zu prüfende Alternativen mindestens: overlayfs mit Kernel-Standardoptionen, ove
 
 Repo: https://github.com/stevenengland/photogrepo
 
-Fehlt der Ordner `lab/` im Repo, hat dir der Besitzer `photogrepo-lab.zip` gegeben. Entpacke es im Wurzelverzeichnis des Repos und committe es als ersten Schritt auf einen eigenen Branch.
+Alles Nötige liegt im Repo, auf dem Branch `lab/cloud-lab-2026-12-23`. Arbeite auf diesem Branch weiter oder zweige davon ab.
 
-1. Lies im Ordner `lab/` zuerst `HANDOFF.md`, falls vorhanden, dann die Dateien unter `lab/cloud-lab-2026-12-23/issues/`. `0-epic.md` enthält Anforderungen und Architektur, `4-vm-test-plan.md` die Testblöcke A bis I, `3-reconciler.md` die Abgleich-Regeln, `5-open-decisions.md` die offenen Entscheidungen. Existieren dieselben Texte schon als GitHub-Issues, arbeite mit den Issues. Wenn nicht und du Schreibzugriff hast, lege sie an.
+1. Lies zuerst `lab/HANDOFF.md`, dann `lab/KONZEPT.md` (das Konzeptpapier mit Core, Variante A, Variante B und den Laborergebnissen). Danach die Issues: #30 ist das Epic mit Anforderungen und Architektur, #28 der Testplan mit den Blöcken A bis I, #27 die Abgleich-Regeln, #29 die offenen Entscheidungen, #25 und #26 die Laborergebnisse. Dieselben Texte liegen als Dateien unter `lab/cloud-lab-2026-12-23/issues/`, falls du die Issues nicht lesen kannst.
 2. `lab/cloud-lab-2026-12-23/overlay/run_tests.sh` und `core/test_core.py` sind die Testskripte aus dem Cloud-Labor. `RESULTS.md` daneben zeigt, was dort herauskam. Wiederhole diese Ergebnisse nicht ungeprüft, sondern lass die Skripte auf den echten Dateisystemen dieser VM laufen.
 3. Der Core-Prototyp `core/photogrepo.py` ist Wegwerf-Code zum Lernen. Der alte Django-Pilot im Repo ist abgelöst. Für den Neuanfang bist du an keines von beiden gebunden.
 
