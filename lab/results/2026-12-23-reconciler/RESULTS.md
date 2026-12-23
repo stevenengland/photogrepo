@@ -86,3 +86,24 @@ stopped. Such files are reported and stay in the write layer.
 - A kill while `cycle.sh` itself runs. If `apply` crashes, `cycle.sh` goes on and starts the apps as long as the views match
   the expected listing.
 - `decide` or a second `apply` at the same time (no lock).
+
+## Later the same day: four fixes after the tests with the real apps
+
+Found in `../2026-12-23-live/`, each reproduced with a test that fails on aa2f49a.
+
+| Defect | Now |
+|---|---|
+| An open conflict disappeared when the app that had deleted the photo got another file with the same content | stays open, the file is taken in as new (`conflict-copy-after-fixes.log`) |
+| After a rename in the master, Immich's sidecar was dropped from the view, and with it description and rating | the sidecar moves along |
+| A new photo's sidecar overwrote the copy in `meta/` of an earlier photo with that name | the old copy goes to the trash |
+| `cycle.sh` ran PhotoPrism's `index --cleanup`, which empties the database if the library is unreachable | plain `index`; `PP_CLEANUP=1` for the old way |
+
+| Check | Result |
+|---|---|
+| `test_conflicts.py` (`conflicts-after-fixes.log`) | 706 checks, 0 failed |
+| `test_interrupt.py` (`interrupt-after-fixes.log`) | 40 checks, 0 failed |
+| soak against an independent model, seeds 301 to 305 and 311 to 315, NFS v4, v3, SMB, local (`soak-after-fixes.log`) | 800 rounds, 4,141 operations, 0 failures |
+| `cycle.sh` once with both real apps, nothing to do except the open conflict | both views as expected, originals, copies and trash unchanged, 14.9 s downtime |
+
+The moving sidecar was tested with files, not yet with Immich itself. Without `cleanup`, PhotoPrism keeps entries of deleted
+photos: a photo renamed to a name that a deleted one had takes over that entry and loses its own state.

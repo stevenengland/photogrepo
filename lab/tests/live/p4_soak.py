@@ -83,7 +83,7 @@ L = live.Live(RW, {a: "" for a in APPS}); mount_views(first=True)
 REC = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../reconciler/reconcile.py")
 def recon(rnd):
     """full refresh with the lab reconciler; the write layers stay the same directories. The model follows its README."""
-    global gen; old = gen; gen += 1; U = ["--upper=%s=%s/%s/u1" % (a, UP, a) for a in APPS]
+    global gen, listed; old = gen; gen += 1; U = ["--upper=%s=%s/%s/u1" % (a, UP, a) for a in APPS]
     [sh("umount", "%s/%s" % (V, a)) for a in APPS]
     r = subprocess.run([sys.executable, "-B", REC, "apply", "--repo", RW, "--confirm-deletes", "--on-conflict", POL] + U, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     global DUMP; DUMP = json.loads(r.stdout) if r.stdout.startswith("{") else r.stdout
@@ -102,8 +102,11 @@ def recon(rnd):
     for a in APPS:
         x = app[a]
         for p in [p for p in x["keep"] if p.endswith(".xmp")]:
-            if p[:-4] not in M and p[:-4] not in x["keep"]: x["keep"].pop(p)                   # orphan sidecar leaves the view, copy in meta/
+            if p[:-4] not in M and p[:-4] not in x["keep"]:                                    # orphan sidecar: goes with its photo or leaves the view
+                b = x["keep"].pop(p); c = seenside[a].get(p); q = [q for q in M if listed is not None and c and M[q] == c and q not in listed and q + ".xmp" not in x["keep"]]
+                if q: x["keep"][min(q, key=lambda f: (os.path.basename(f) != os.path.basename(p[:-4]), os.path.dirname(f) != os.path.dirname(p), f)) + ".xmp"] = b; stats["sidecar went along with its renamed photo"] += 1
         x["held"] &= set(M); x["base"] = dict(M); x["own"] = set()
+    listed = set(M); [seenside[a].update({p: M.get(p[:-4]) for p in app[a]["keep"] if p.endswith(".xmp")}) for a in APPS]
     for a in APPS:
         x = app[a]; x["base"] = dict(M); x["vis"] = {p: b for p, b in M.items() if p not in x["held"]}; x["vis"].update(x["keep"])
         swapview.swap("%s/%s" % (V, a), low, "%s/%s/u1" % (UP, a), "%s/%s/w1" % (UP, a))
@@ -121,8 +124,8 @@ def conflict_op(busy):
     if POL == "delete": M.pop(p); lostnames.add(p)
     else:
         app[b]["keep"][p] = c
-        if POL == "manual": app[a]["held"].add(p); frozen.add(p)
-frozen = set(); renamed = []; last = {}
+        if POL == "manual": app[a]["held"].add(p); frozen[p] = rnd
+frozen = {}; seenside = {a: {} for a in APPS}; listed = None; renamed = []; last = {}
 def tree_reg(root):
     for d, _, fs in os.walk(root):
         for n in fs:
@@ -173,7 +176,7 @@ def app_op(a, busy):
         if q in vis or q in M: return
         try: b = open(r + p, 'rb').read()
         except OSError as e: stats["app error rename " + e.strerror] += 1; return
-        if b in {M.get(p) for p in frozen}: stats["not done: second file with the content of an open conflict (p4d_conflict_copy.sh)"] += 1; return
+        if b in {M.get(p) for p, n in frozen.items() if n == rnd}: stats["not done: file with the content of a photo deleted in the same round (cannot be told from a rename)"] += 1; return
         try: os.makedirs(os.path.dirname(r + q), exist_ok=True); os.rename(r + p, r + q)
         except OSError as e: stats["app error rename " + e.strerror] += 1; return
         busy |= {p, q}
@@ -184,7 +187,7 @@ def app_op(a, busy):
         if q in vis or q in M: return
         try: b = open(r + p, 'rb').read()
         except OSError as e: stats["app error copy " + e.strerror] += 1; return
-        if b in {M.get(p) for p in frozen}: stats["not done: second file with the content of an open conflict (p4d_conflict_copy.sh)"] += 1; return
+        if b in {M.get(p) for p, n in frozen.items() if n == rnd}: stats["not done: file with the content of a photo deleted in the same round (cannot be told from a rename)"] += 1; return
         try: wr(r + q, b)
         except OSError as e: stats["app error copy " + e.strerror] += 1; return
         busy |= {p, q}; made.setdefault(b, a); lost_ok.discard(b); arrive(a, q, b)
@@ -202,7 +205,8 @@ def app_op(a, busy):
         try: wr(r + p, b)
         except OSError as e: stats["app error sidecar " + e.strerror] += 1; made.pop(b); return
         o_ = last.get((a, p)); last[(a, p)] = b                              # meta/<app>/<path> keeps only the latest sidecar of a path
-        if o_: lost_ok.add(o_); stats["older sidecar overwritten in meta/" + ("" if p in x["keep"] else " although it belonged to an earlier photo of that name")] += 1
+        if o_ and RECON and p not in x["keep"] and M.get(p[:-4]) != seenside[a].get(p): stats["sidecar of an earlier photo of that name: must be in the trash"] += 1
+        elif o_: lost_ok.add(o_); stats["older sidecar overwritten in meta/" + ("" if p in x["keep"] else " although it belonged to an earlier photo of that name")] += 1
         busy.add(p); x["keep"][p] = b; vis[p] = b
     elif o == "rmdir":
         d = R.choice(DIRS); fs = [p for p in vis if p.startswith(d + "/")]
@@ -222,7 +226,7 @@ def vanish(a, p):
     o = [b for b in APPS if b != a and p in app[b]["keep"] and not p.endswith(".xmp")]
     if RECON and o and M.get(p) == app[a]["base"].get(p):                       # the other app has changed this photo: a conflict
         x = app[a]; x["vis"].pop(p); x["keep"].pop(p, None); x["base"].pop(p, None); stats["conflict with an older change, " + POL] += 1
-        if POL == "manual": x["held"].add(p); frozen.add(p)
+        if POL == "manual": x["held"].add(p); frozen[p] = rnd
         elif POL == "delete": M.pop(p); app[o[0]]["keep"].pop(p); lostnames.add(p)
         return
     x = app[a]; x["vis"].pop(p); x["keep"].pop(p, None); x["own"].discard(p); b = x["base"].pop(p, None)

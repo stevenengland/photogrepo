@@ -63,7 +63,8 @@ Findings:
    In Immich the 13 files PhotoPrism deleted sit in Immich's trash until its retention ends.
 3. **A rename in one app is a new asset in the other.** Immich shows the old path as trashed and offline
    and the new path as a new asset with a new id (step 8 of the log). Album membership, favourite and
-   faces of that photo in Immich do not follow. PhotoPrism itself kept the uid and set a new generated
+   faces of that photo in Immich do not follow (corrected later: album and favourite are lost, the person is recognised
+   again, see `../2026-12-23-live/RESULTS.md`). PhotoPrism itself kept the uid and set a new generated
    title ("Moved / 2023").
 4. **The conflict stayed visible and unresolved**, as the rules in #27 ask: Immich keeps its whiteout,
    PhotoPrism keeps its modified copy, the master keeps the original, the journal has a `conflict` entry.
@@ -76,7 +77,8 @@ Findings:
 
 ## Not covered
 
-- `rename_dir` in the reconciler (the prototype skips it; it cannot occur with `redirect_dir` off).
+- `rename_dir` in the reconciler (the prototype skips it). Corrected later: it does occur with `redirect_dir` off, when a tool
+  copies and deletes as `mv` does; handled since aa2f49a.
 - PhotoPrism's own schedule for indexing; the lab ran `photoprism index --cleanup` through `docker exec`.
 - PhotoPrism in an LXC container, PhotoPrism with SQLite on the view, several users.
 - Several days of operation (block E) and failure injection (block H).

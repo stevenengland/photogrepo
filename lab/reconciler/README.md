@@ -8,7 +8,8 @@ Prototype of the refresh cycle. Lab code, not the product: tested with throwaway
   `docs/decision-app-integration.md`. Journal: `<repo>/state/journal.jsonl`.
 - `cycle.sh [app ...]`: stop the apps, check the views are unmounted, apply, clear the NFS client cache,
   compare each view with the expected listing, start the apps. On a mismatch the apps stay stopped.
-  `MAX_DELETES`, `CONFIRM_DELETES=1`, `RESCAN=0|1`, `CACHE_SYNC=drop|none`, `ON_CONFLICT=manual|keep|delete`.
+  `MAX_DELETES`, `CONFIRM_DELETES=1`, `RESCAN=0|1`, `CACHE_SYNC=drop|none`, `ON_CONFLICT=manual|keep|delete`,
+  `PP_CLEANUP=1` (PhotoPrism forgets missing photos; on a dead mount that is the whole library, so it is off by default).
 
 ## Renames
 
@@ -20,6 +21,9 @@ An app's rename is followed in the master (provisional rule, one function: `rena
 - What another app wrote for a renamed photo (a changed version, a sidecar) moves along in its write layer.
 - If the new name is taken in the master, the original stays at its old place and the app keeps its copy.
 - If two apps move the same directory to different names, the master ends up with both copies.
+- If somebody renames a photo **in the master**, the apps' sidecars for it move along in their write layers. The
+  reconciler finds the new name by content, among files that were not there after the last run. A sidecar written since the
+  last run cannot be followed; it leaves the view, its copy in `meta/` stays.
 
 **`redirect_dir=on` is not supported.** If any write layer contains a redirect, `apply` refuses the run for all apps,
 says so in the output and the journal, and changes nothing. The view check then normally fails too, so the
@@ -52,7 +56,8 @@ By hand (the apps can keep running, the next cycle carries it out):
 
 A recorded decision goes before the policy. It is bound to the state id (original, what each app did, changed
 content). If one of them changes, the decision is reported as outdated and the conflict stays open, whatever
-the policy says, until it is decided again or withdrawn. The mass-delete threshold counts the delete requests
+the policy says, until it is decided again or withdrawn. An open conflict also stays open if the app that deleted
+the photo adds a file with the same content later. If both happen between two runs, it counts as a rename. The mass-delete threshold counts the delete requests
 of conflicts under every policy.
 
 `cycle.sh immich` alone still reads PhotoPrism's write layer; a conflict with an app that keeps running stays open.

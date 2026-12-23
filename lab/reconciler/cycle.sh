@@ -8,7 +8,9 @@
 #              before the views come back: the place where new photos are ingested into the master),
 #              CACHE_SYNC=drop|none (how the NAS client cache is made coherent, default drop),
 #              ON_CONFLICT=manual|keep|delete (one app deleted what another changed; default manual),
-#              RESCAN=1 (trigger the apps' own scan instead of waiting for their schedule)
+#              RESCAN=1 (trigger the apps' own scan instead of waiting for their schedule),
+#              PP_CLEANUP=1 (PhotoPrism also forgets missing photos: on a dead mount that is the whole library,
+#              with favourites, albums and captions; default off)
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); . "$HERE/../setup/lab.env"
 REPO_RW=${REPO_RW:-$NAS/nfs4-ext4/master}          # the service's read-write path to the repo
@@ -74,8 +76,9 @@ T4=$(ts); log "apps answer again: downtime $(el $T0 $T4) s (stop $(el $T0 $T1), 
 if [ "${RESCAN:-1}" = 1 ]; then
   for a in $APPS; do
     case $a in
-      immich) python3 "$HERE/../tests/block-c/immich.py" call POST "/libraries/$(cat "$PGLAB/scratch/immich-lib.id")/scan" | head -1; python3 "$HERE/../tests/block-c/immich.py" wait 1800;;
-      photoprism) docker exec pg_photoprism photoprism index --cleanup 2>&1 | tail -2;;
+      immich) for _ in 1 2; do     # twice: a new picture under the name of an offline one is only read by the second scan
+          python3 "$HERE/../tests/block-c/immich.py" call POST "/libraries/$(cat "$PGLAB/scratch/immich-lib.id")/scan" | head -1; python3 "$HERE/../tests/block-c/immich.py" wait 1800; done;;
+      photoprism) docker exec pg_photoprism photoprism index ${PP_CLEANUP:+--cleanup} 2>&1 | tail -2;;
     esac
   done
   log "rescan finished $(el $T4 $(ts)) s after start"

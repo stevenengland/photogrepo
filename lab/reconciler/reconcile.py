@@ -17,7 +17,8 @@ Repo layout:   <repo>/originals   lower layer of every view; only this tool writ
                <repo>/trash       deleted originals, <date>/<relpath>
                <repo>/derived     working copies written by apps, <sha256>/<name>
                <repo>/meta        app sidecars, <app>/<relpath>
-               <repo>/state       journal.jsonl, landing index, decisions.json, held.json
+               <repo>/state       journal.jsonl, landing index, decisions.json, held.json, open.json (who deleted
+                                  what in open conflicts), seen-<app>.json (master listing, photos of sidecars)
 
 Provisional rules (see lab/HANDOFF.md, to be confirmed by the owner):
   delete            -> original moves to trash, whiteout removed
@@ -26,6 +27,7 @@ Provisional rules (see lab/HANDOFF.md, to be confirmed by the owner):
   no-op copy-up     -> removed from the write layer
   changed media     -> stays in the write layer, copy to derived/ with lineage in the journal
   rename            -> followed in the master
+  photo renamed in the master -> the app's sidecar moves along in its write layer (found by content)
   landing dir (app-internal uploads) -> copied to originals/eingang/<app>/..., source stays
 
 Conflict = one app deleted a file that another app changed or renamed:
@@ -192,10 +194,11 @@ def build_plan(repo, uppers, landings, watch=()):
     if plan["redirects"]:
         return plan
     touched = {}                                         # path -> {app: type}
+    opened = repo.load("open.json")
     for app, upper in uppers.items():
         cl = Classifier(repo.originals, upper)
         res = cl.run()
-        res["changes"] = split_rename_dirs(repo, cl, res["changes"])
+        res["changes"] = keep_deletes(split_rename_dirs(repo, cl, res["changes"]), {p for p, apps in opened.items() if app in apps})
         moved_away = {c["from"] for c in res["changes"] if c["type"] == "rename" and c["from"] != c["path"]}
         plan["apps"][app] = {"upper": upper, "summary": res["summary"], "warnings": res["warnings"], "changes": res["changes"], "watch": app in watch}
         for c in res["changes"]:
@@ -251,6 +254,19 @@ def split_rename_dirs(repo, cl, changes):
         out.append({"type": "delete_dir", "path": c["from"], "lower_files": files})
         out += [{"type": "rename", "path": os.path.join(c["path"], r), "from": os.path.join(c["from"], r), "sha256": h,
                  "size": os.path.getsize(os.path.join(cl.upper, c["path"], r))} for r, h in files.items()]
+    return sorted(out, key=lambda c: (c["path"], c["type"]))
+
+
+def keep_deletes(changes, deleted):
+    """`deleted`: files of open conflicts this app deleted earlier. If it adds a file with the same content later, that
+    looks like a rename of the deleted one. It is a new file, and the delete still waits for its decision."""
+    out = []
+    for c in changes:
+        if c["type"] != "rename" or c["from"] not in deleted or c["path"] == c["from"]:
+            out.append(c); continue
+        out.append({"type": "new_file", "path": c["path"], "sha256": c["sha256"], "size": c["size"]})
+        if not any(d["type"] in ("delete_dir", "opaque_dir") and under(c["from"], d["path"]) for d in changes):
+            out.append({"type": "delete", "path": c["from"], "lower_sha256": c["sha256"], "size": c["size"]})
     return sorted(out, key=lambda c: (c["path"], c["type"]))
 
 
@@ -343,6 +359,8 @@ def apply_plan(repo, plan, max_deletes, confirmed):
         elif os.path.lexists(os.path.join(repo.originals, p)):
             repo.trash(app, p, **kw, **why.get(p, {}))
 
+    repo.save("open.json", {c["path"]: sorted(a for a, kind in c["apps"].items() if kind == "delete") for c in plan["conflicts"] if c["waits"]})
+    sidecars = {app: Sidecars(repo, app, a["upper"]) for app, a in active.items()}
     held = repo.load("held.json")
     todo = []                                            # (app, upper, change) without what has to wait
     for app, a in active.items():
@@ -435,9 +453,7 @@ def apply_plan(repo, plan, max_deletes, confirmed):
         elif t == "rename" and c["path"] == c["from"]:   # directory re-created with the same file in it
             repo.journal(app, "drop-noop-copy", path, sha256=c["sha256"]); rm_upper(upper, path)
         elif t in ("new_file", "modified") and is_sidecar(path):
-            dst = os.path.join(repo.root, "meta", app, path)
-            os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(up, dst)
-            repo.journal(app, "sidecar-to-meta", path, sha256=sha256(up), kept_in_write_layer=True, replaces_master_sidecar=(t == "modified"), **note(c))
+            sidecars[app].to_meta(path, replaces_master_sidecar=(t == "modified"), **note(c))
         elif t in ("new_file", "rename"):                # rename: the source is gone, another app moved it first
             if os.path.lexists(orig):
                 out["skipped"].append((app, t, path, "name exists in master")); repo.journal(app, "skip", path, reason="name exists in master"); continue
@@ -458,7 +474,8 @@ def apply_plan(repo, plan, max_deletes, confirmed):
             out["skipped"].append((app, t, path, "unhandled")); continue
         out["applied"] += 1
 
-    # 6. Sidecars in the write layer whose photo is gone from the master: move them out of the view.
+    # 6. Sidecars in the write layer whose photo is gone from the master: if somebody renamed the photo there, they
+    #    move along, otherwise they leave the view (the copy in meta/ stays).
     for app, a in active.items():
         upper = a["upper"]
         for d, _, files in os.walk(upper):
@@ -468,8 +485,10 @@ def apply_plan(repo, plan, max_deletes, confirmed):
                     base = os.path.splitext(rel)[0]
                     if not os.path.lexists(os.path.join(repo.originals, base)) and not os.path.lexists(os.path.join(upper, base)) \
                             and os.path.splitext(base)[1] and not os.path.lexists(os.path.join(repo.originals, rel)):
-                        repo.journal(app, "drop-orphan-sidecar", rel); os.unlink(os.path.join(d, n))
+                        if not sidecars[app].follow(rel, follow, lambda new: is_held(app, new)):
+                            repo.journal(app, "drop-orphan-sidecar", rel); os.unlink(os.path.join(d, n))
         prune_empty_dirs(upper, repo.originals)
+        sidecars[app].remember()
     for app, l in plan["landing"].items():
         idx = repo.load("landing-%s.json" % app)
         for rel in l["gone"]:
@@ -497,6 +516,65 @@ def apply_plan(repo, plan, max_deletes, confirmed):
         repo.save("decisions.json", left)
     repo.journal("-", "apply-end", "-")
     return out
+
+
+class Sidecars:
+    """An app's sidecars and the photos they belong to, remembered by content. Without that memory a photo renamed
+    in the master cannot be told from a deleted one, nor a new photo from an earlier one under the same name."""
+    def __init__(self, repo, app, upper):
+        self.repo, self.app, self.upper, self.name = repo, app, upper, "seen-%s.json" % app
+        m = repo.load(self.name); self.photos, self.known = m.get("photos", {}), set(m["master"]) if "master" in m else None
+        self.added = None                                # size -> files that were not in the master last time
+
+    def photo(self, rel):
+        """Facts about the photo a sidecar belongs to; hashed again only if size or time changed."""
+        base = os.path.splitext(rel)[0]
+        for root in (self.repo.originals, self.upper):
+            p = os.path.join(root, base)
+            if os.path.isfile(p):
+                st = os.stat(p); old = self.photos.get(rel)
+                if old and (old["size"], old["mtime"]) == (st.st_size, st.st_mtime_ns): return old
+                return {"sha256": sha256(p), "size": st.st_size, "mtime": st.st_mtime_ns}
+        return None
+
+    def to_meta(self, rel, **kw):
+        up = os.path.join(self.upper, rel); dst = os.path.join(self.repo.root, "meta", self.app, rel); h = sha256(up)
+        now, old = self.photo(rel), self.photos.get(rel)
+        if os.path.exists(dst) and sha256(dst) != h and (now or {}).get("sha256") != (old or {}).get("sha256"):
+            t = self.repo.trash_path(os.path.join("meta", self.app, rel)); os.makedirs(os.path.dirname(t), exist_ok=True)
+            self.repo.journal(self.app, "trash-old-sidecar", rel, to=os.path.relpath(t, self.repo.root), reason="belongs to an earlier photo of that name")
+            os.rename(dst, t)
+        os.makedirs(os.path.dirname(dst), exist_ok=True); shutil.copy2(up, dst + ".pg-tmp"); os.replace(dst + ".pg-tmp", dst)
+        self.repo.journal(self.app, "sidecar-to-meta", rel, sha256=h, kept_in_write_layer=True, **kw)
+        if now: self.photos[rel] = now
+
+    def follow(self, rel, follower, blocked):
+        """The photo of this sidecar is gone. True if it is in the master under a name that is new since the last run
+        and the sidecar was moved there."""
+        old = self.photos.get(rel)
+        if not old or self.known is None: return False
+        if self.added is None:
+            self.added = {}
+            for f in self.listing():
+                if f not in self.known: self.added.setdefault(os.path.getsize(os.path.join(self.repo.originals, f)), []).append(f)
+        base, ext = os.path.splitext(rel)
+        same = [f for f in self.added.get(old["size"], []) if not blocked(f + ext) and not os.path.lexists(os.path.join(self.upper, f + ext))
+                and sha256(os.path.join(self.repo.originals, f)) == old["sha256"]]
+        if not same: return False
+        new = min(same, key=lambda f: (os.path.basename(f) != os.path.basename(base), os.path.dirname(f) != os.path.dirname(base), f)) + ext
+        try:
+            follower.parents(self.upper, os.path.dirname(new))
+            self.repo.journal(self.app, "follow-master-rename", new, **{"from": rel})
+            os.rename(os.path.join(self.upper, rel), os.path.join(self.upper, new))
+        except OSError as e:
+            self.repo.journal(self.app, "not-followed", rel, renamed_to=new, reason=e.strerror); return False
+        self.to_meta(new); return True
+
+    def listing(self):
+        return [os.path.relpath(os.path.join(d, n), self.repo.originals) for d, _, files in os.walk(self.repo.originals) for n in files if not is_sidecar(n)]
+
+    def remember(self):
+        self.repo.save(self.name, {"photos": self.photos, "master": sorted(self.listing())})
 
 
 class Follower:

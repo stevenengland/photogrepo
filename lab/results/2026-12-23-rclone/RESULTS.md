@@ -1,7 +1,8 @@
 # rclone (SFTP) as the master mount
 
 23 December 2026, kernel 7.0.0-56, rclone 1.76.1, own SFTP server on loopback, synthetic files.
-Setup: `lab/setup/21-rclone.sh`. Scripts: `lab/tests/block-a/rclone_*`. Not run with Immich or PhotoPrism.
+Setup: `lab/setup/21-rclone.sh`. Scripts: `lab/tests/block-a/rclone_*`. Not run with Immich or PhotoPrism here; that
+followed the same day, with the complete option set: `../2026-12-23-live/RESULTS.md` section 7.
 
 **Verdict:** an overlay view on an rclone mount works, but not with rclone's default options: they break the view
 after ten minutes. With the options below it works, and changes reach a running container in about 0.2 to 0.4 s
@@ -13,7 +14,7 @@ off until the refresh, and the rw mount needs one specific mode.
 | Side | Options | Why |
 |---|---|---|
 | read (lower of the views) | `--read-only --allow-other --default-permissions --dir-cache-time 87600h --attr-timeout 0s --uid U --gid G --umask 022 --contimeout 5s --timeout 10s --low-level-retries 2 --rc --rc-addr unix://<socket> --rc-no-auth` | never forget the directory cache by itself; no old file sizes after a refresh; ownership the app needs; errors instead of hanging; refresh by `rc`. The socket must sit in a directory only root can enter |
-| write (service only) | `--allow-other --default-permissions --vfs-cache-mode off --dir-cache-time 0s` | errors reach the writer; name checks see the NAS |
+| write (service only) | `--allow-other --default-permissions --vfs-cache-mode off --dir-cache-time 100ms` | errors reach the writer; name checks see the NAS. **Corrected: this said `0s`, which hangs** as soon as two programs use the mount (`../2026-12-23-live/p6b-rw-hang.log`) |
 
 The parts were tested in different scripts, not all in one mount. U is the app's uid on the host (container uid
 plus the start of the container's range in an unprivileged LXC, for example 1001000).
@@ -123,7 +124,7 @@ connection per step. Reading back through the mount does reach the NAS: damage m
 write was noticed (`4d-checks.log`).
 
 **Name check:** with the default directory cache the rw mount did not see a file somebody else had just put under
-the same name, and the rename overwrote it. With `--dir-cache-time 0s` the check sees it. A small gap between
+the same name, and the rename overwrote it. With `--dir-cache-time 0s` the check sees it (use `100ms`, see the correction above). A small gap between
 check and rename remains; only `sftp rename -l` refuses to overwrite by itself.
 
 Smallest change to the reconciler: none in the logic. It needs the layout above, better as a `--state DIR` option

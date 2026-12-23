@@ -378,6 +378,47 @@ def one_app_only_rename():
     l.apply(); l.check("carried out once both take part", l.has("d-new/1.jpg") and l.has("d-new/2.jpg") and not l.has("d/1.jpg")); l.standard("settled"); l.done()
 
 
+@case
+def conflict_survives_a_copy():
+    for deleted, name in (("rm p/one.jpg", "file"), ("rm -r p", "directory")):
+        l = Lab("conflict-and-copy-" + name); l.master("keep/twin.jpg", "original p/one.jpg")
+        l.act("b", deleted); l.act("a", "w p/one.jpg changed"); l.apply(); st = l.state_of("p/one.jpg")
+        l.act("b", "cp keep/twin.jpg keep/copy.jpg"); r = l.apply()
+        l.check("still open after the app copied a file with the same content", [c["path"] for c in r["plan"]["conflicts"] if c["waits"]] == ["p/one.jpg"], r["plan"]["conflicts"])
+        l.check("original stays, copy is taken in, same state id", l.has("p/one.jpg") and l.has("keep/copy.jpg") and l.state_of("p/one.jpg") == st); l.standard("open")
+        l.act("b", "mv keep/copy.jpg keep/copy2.jpg"); l.apply(); l.check("a later rename of the copy is followed", l.has("keep/copy2.jpg") and not l.has("keep/copy.jpg") and l.has("p/one.jpg"))
+        l.decide("p/one.jpg", "delete"); l.apply(); l.check("decision is carried out", not l.has("p/one.jpg") and l.has("keep/copy2.jpg") and any("changed-by-a" in t for t in l.trash())); l.standard("settled"); l.done()
+
+
+@case
+def sidecar_follows_master_rename():
+    l = Lab("sidecar-master-rename"); o = l.repo + "/originals/"
+    l.act("a", "w p/one.jpg.xmp stars5; w p/two.jpg.xmp stars2; w d/1.jpg.xmp dir; w p/three.jpg.xmp gone"); l.apply()
+    os.rename(o + "p/one.jpg", o + "p/renamed.jpg"); os.makedirs(o + "new/sub"); os.rename(o + "p/two.jpg", o + "new/sub/two.jpg"); os.rename(o + "d", o + "d2")
+    shutil.copy2(o + "p/three.jpg", l.dir + "/three.jpg"); os.unlink(o + "p/three.jpg"); l.apply(apps=["b"])      # a cycle without app a in between
+    l.apply(); s = l.seen("a")
+    l.check("sidecars moved along", all(x in s for x in ("p/renamed.jpg.xmp", "new/sub/two.jpg.xmp", "d2/1.jpg.xmp")) and "p/one.jpg.xmp" not in s and "d/1.jpg.xmp" not in s, s)
+    l.check("sidecar of a deleted photo left the view, copy stays", "p/three.jpg.xmp" not in s and os.path.exists(l.repo + "/meta/a/p/three.jpg.xmp"))
+    l.check("copy under the new name", open(l.repo + "/meta/a/p/renamed.jpg.xmp").read() == "stars5"); shutil.copy2(l.dir + "/three.jpg", o + "p/three.jpg"); l.standard("settled")
+    n = len(l.journal()); l.apply(); l.check("second run moves nothing", not any(j["action"] == "follow-master-rename" for j in l.journal()[n:])); l.done()
+
+
+@case
+def sidecar_not_given_to_a_twin():
+    l = Lab("sidecar-twin"); l.master("keep/twin.jpg", "original p/one.jpg"); l.act("a", "w p/one.jpg.xmp stars5"); l.apply()
+    os.unlink(l.repo + "/originals/p/one.jpg"); l.apply(); s = l.seen("a")
+    l.check("photo that was there before gets no foreign sidecar", "keep/twin.jpg.xmp" not in s and "p/one.jpg.xmp" not in s, s); l.done()
+
+
+@case
+def sidecar_versions_in_meta():
+    l = Lab("sidecar-name-reused"); l.act("a", "w p/one.jpg.xmp first-photo"); l.apply()
+    l.act("a", "echo second-edit > p/one.jpg.xmp"); l.apply(); l.check("an edit of the same photo replaces the copy", l.trash() == [])
+    l.act("a", "w p/one.jpg.xmp first-photo"); l.apply(); l.act("a", "rm p/one.jpg p/one.jpg.xmp"); l.apply()
+    l.act("a", "w p/one.jpg another-photo; w p/one.jpg.xmp second-photo"); l.apply()
+    l.check("sidecar of the earlier photo is in the trash", "meta/a/p/one.jpg.xmp" in l.trash() and open(l.repo + "/meta/a/p/one.jpg.xmp").read() == "second-photo", l.trash()); l.standard("settled"); l.done()
+
+
 if __name__ == "__main__":
     flt = sys.argv[1] if len(sys.argv) > 1 else ""
     for f in CASES:

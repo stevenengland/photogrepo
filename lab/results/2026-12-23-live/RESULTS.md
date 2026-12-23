@@ -119,6 +119,9 @@ can be incomplete without an error (1 of 7,118 lists). Now a list counts only if
 | both real apps, rclone, seed 21 (`p6-rclone-soak.log`) | 131 | 522 | 0; median 5.4 s, 18.5 s at most |
 | `reconcile.py` of aa2f49a, seeds 301 to 305 (`p4-soak-recon.log`) | 240 | 1,254 | 0, with two cases left out, see below |
 
+**Fixed afterwards:** the defect below, the overwritten sidecar in `meta/`, the lost sidecar after a rename in the master (section 6) and
+the `--cleanup` call in `cycle.sh`. See `../2026-12-23-reconciler/RESULTS.md`, last section.
+
 **`reconcile.py`, one defect:** an open conflict (one app deleted p, another changed it) disappears when the app that deleted p gets any
 other file with the same content, for example a copy that was in the library all along. The reconciler takes that for a rename: p leaves
 the master under its name, although nobody decided. No content is lost. Smallest case: `p4d-conflict-copy.log`. The other
