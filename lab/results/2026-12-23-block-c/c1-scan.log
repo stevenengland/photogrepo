@@ -1,0 +1,63 @@
+
+### state before: master digest (taken on the NAS disk), empty write layer
+  master digest: f4541218118d24dd 5b9981681ab5f797   files: 277
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+$ docker exec pg_immich_server sh -c 'id -u; grep " /mnt/view " /proc/mounts | cut -c1-90; ls /mnt/view | tr "\n" " "'
+  0
+  overlay /mnt/view overlay rw,relatime,lowerdir=/srv/pglab/nas/nfs4ro-ext4/master,upperdir=
+  2022 2023 2024 2025   [rc=0]
+
+### create the external library with import path /mnt/view and scan it
+  library id: 30af4ff0-d8e8-4113-953d-f9c834cee18f
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/validate {"importPaths":["/mnt/view"]}
+  HTTP 200
+  {
+   "importPaths": [
+    {
+     "importPath": "/mnt/view",
+     "isValid": true
+    }
+   ]
+  }
+  [rc=0]
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/scan
+  HTTP 204
+  
+  [rc=0]
+$ im wait 3600
+  queues idle after 332 s
+  [rc=0]
+  scan + all jobs took 332 s
+$ im call GET /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/statistics
+  HTTP 200
+  {
+   "photos": 268,
+   "videos": 3,
+   "usage": 69571071,
+   "total": 271
+  }
+  [rc=0]
+$ python3 ./immich.py call GET /queues | tail -n +2 | python3 -c "import json,sys; [print('  %-22s completed=%-5d failed=%d' % (q['name'], q['statistics']['completed'], q['statistics']['failed'])) for q in json.load(sys.stdin) if q['statistics']['completed'] or q['statistics']['failed']]"
+  [rc=0]
+
+### write layer after scan, thumbnails, metadata extraction, face detection, smart search, OCR
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+  MASTER UNCHANGED (content + metadata digest f4541218118d24dd 5b9981681ab5f797 )
+
+### people found by face clustering
+$ python3 ./immich.py call GET '/people?withHidden=true' | tail -n +2 | python3 -c "import json,sys; d=json.load(sys.stdin); print('  people:', d.get('total'), [p['id'][:8] for p in d['people']])"
+    people: 4 ['559e5d17', 'cdf2c8bd', '0fd82419', 'a0647229']
+  [rc=0]
+$ sudo du -sh /srv/pglab/apps/immich/library/thumbs 2>/dev/null; sudo find /srv/pglab/apps/immich/library -type f | sed 's#/srv/pglab/apps/immich/library/##; s#/.*##' | sort | uniq -c
+  67M	/srv/pglab/apps/immich/library/thumbs
+        1 backups
+        1 encoded-video
+        1 library
+        1 profile
+      547 thumbs
+        1 upload
+  [rc=0]

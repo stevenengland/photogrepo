@@ -1,0 +1,95 @@
+
+### 1 stop the apps, unmount the NAS (as after a reboot with the NAS down)
+$ docker compose -f ../../apps/photoprism/compose.yml --env-file ../../apps/photoprism/.env stop -t 20 2>&1 | tail -1; docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env stop -t 20 2>&1 | tail -1
+   Container pg_photoprism_mariadb Stopped 
+   Container pg_immich_redis Stopped 
+  [rc=0]
+$ sudo umount /srv/pglab/nas/nfs4ro-ext4 && ls -A /srv/pglab/nas/nfs4ro-ext4 | wc -l
+  0
+  [rc=0]
+
+### 2 start Immich: lowerdir is <mount>/master/originals, which does not exist on the bare mount point
+$ docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env up -d 2>&1 | grep -iE 'error|failed' | cut -c1-330; docker ps --filter name=pg_immich_server --format '{{.Names}} {{.Status}}'; docker inspect pg_immich_server --format 'state={{.State.Status}} restarts={{.RestartCount}}'
+   Container pg_immich_server Error response from daemon: error while mounting volume '/var/lib/docker/volumes/pg-immich_view/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pg-immich_view/_data, data: lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/originals,upperdir=/srv/pglab/local/ext4/views/immich/upper
+  Error response from daemon: error while mounting volume '/var/lib/docker/volumes/pg-immich_view/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pg-immich_view/_data, data: lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/originals,upperdir=/srv/pglab/local/ext4/views/immich/upper,workdir=/srv/pglab/local/ex
+  state=exited restarts=0
+  [rc=0]
+$ docker inspect pg_immich_server --format 'after 20 s: state={{.State.Status}} restarts={{.RestartCount}} error={{.State.Error}}' | cut -c1-260
+  after 20 s: state=exited restarts=0 error=error while mounting volume '/var/lib/docker/volumes/pg-immich_view/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pg-immich_view/_data, data: lowerdir=/srv/pglab/nas/nfs4ro-ext4/master/ori
+  [rc=0]
+
+### 3 the NAS comes back: no manual step besides starting the stack (restart policy alone does not retry a failed create)
+$ sudo mount /srv/pglab/nas/nfs4ro-ext4 && ls /srv/pglab/nas/nfs4ro-ext4/master | tr '\n' ' '
+  derived meta originals state trash   [rc=0]
+$ docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env up -d 2>&1 | tail -1; sleep 25; docker ps --filter name=pg_immich_server --format '{{.Names}} {{.Status}}'
+   Container pg_immich_server Started 
+  pg_immich_server Up 25 seconds (health: starting)
+  [rc=0]
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/scan
+  HTTP 204
+  
+  [rc=0]
+$ diff /srv/pglab/scratch/im.guard.before /srv/pglab/scratch/im.guard.after && echo 'Immich state identical: it never saw the empty directory'
+  Immich state identical: it never saw the empty directory
+  [rc=0]
+
+### 4 the failure mode WITHOUT that guard: the lowerdir path exists as an empty directory on the bare mount point
+$ sudo umount /srv/pglab/nas/nfs4ro-ext4 && sudo mkdir -p /srv/pglab/nas/nfs4ro-ext4/master/originals && docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env up -d 2>&1 | tail -1
+   Container pg_immich_server Started 
+  [rc=0]
+$ docker exec pg_immich_server sh -c 'find /mnt/view -type f | wc -l'
+  2
+  [rc=0]
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/scan
+  HTTP 204
+  
+  [rc=0]
+$ diff /srv/pglab/scratch/im.guard.before /srv/pglab/scratch/im.guard.empty | cut -c1-200 | head -24
+  1,11c1,7
+  < assets total=268 images=267 videos=1
+  < trashed total=13
+  < album 'Lab album' id=5e2c63ff assets=4
+  < person id=0fd82419 assets=6
+  < person id=559e5d17 assets=6
+  < person id=a0647229 assets=6
+  < person id=cdf2c8bd assets=6
+  < asset IMG_0020.jpg id=2c70bf2d path=/mnt/view/2022/03/IMG_0020.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='edited in Immich' rating=4 date=2021-05-05 tags=['holiday'] p
+  < asset IMG_0030.jpg id=5fdaeec3 path=/mnt/view/2022/05/IMG_0030.jpg trashed=False offline=False fav=True vis=timeline edited=False desc='' rating=None date=2022-05-05 tags=[] people=0
+  < asset IMG_0050.jpg id=137f414b path=/mnt/view/2022/07/IMG_0050.jpg trashed=False offline=False fav=False vis=timeline edited=True desc='' rating=None date=2022-07-24 tags=[] people=0
+  < asset PORTRAIT_01_1.jpg id=0e504a94 path=/mnt/view/2025/06/PORTRAIT_01_1.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2025-06-01 tags=[] people=1
+  ---
+  > assets total=2 images=2 videos=0
+  > trashed total=279
+  > album 'Lab album' id=5e2c63ff assets=1
+  > asset IMG_0020.jpg id=2c70bf2d path=/mnt/view/2022/03/IMG_0020.jpg trashed=True offline=True fav=False vis=timeline edited=False desc='edited in Immich' rating=4 date=2021-05-05 tags=['holiday'] peo
+  > asset IMG_0030.jpg id=5fdaeec3 path=/mnt/view/2022/05/IMG_0030.jpg trashed=True offline=True fav=True vis=timeline edited=False desc='' rating=None date=2022-05-05 tags=[] people=0
+  > asset IMG_0050.jpg id=137f414b path=/mnt/view/2022/07/IMG_0050.jpg trashed=True offline=True fav=False vis=timeline edited=True desc='' rating=None date=2022-07-24 tags=[] people=0
+  > asset PORTRAIT_01_1.jpg id=0e504a94 path=/mnt/view/2025/06/PORTRAIT_01_1.jpg trashed=True offline=True fav=False vis=timeline edited=False desc='' rating=None date=2025-06-01 tags=[] people=1
+  [rc=0]
+
+### 5 recovery: NAS mounted again, restart, rescan. Does Immich bring the assets back with their state?
+$ sudo rm -r /srv/pglab/nas/nfs4ro-ext4/master && sudo mount /srv/pglab/nas/nfs4ro-ext4 && docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env up -d 2>&1 | tail -1
+   Container pg_immich_server Started 
+  [rc=0]
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/scan
+  HTTP 204
+  
+  [rc=0]
+$ diff /srv/pglab/scratch/im.guard.before /srv/pglab/scratch/im.guard.recovered && echo 'Immich state identical after recovery'
+  Immich state identical after recovery
+  [rc=0]
+
+### 6 PhotoPrism back up; write layers and master
+$ docker compose -f ../../apps/photoprism/compose.yml --env-file ../../apps/photoprism/.env up -d 2>&1 | tail -1
+   Container pg_photoprism Started 
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/03
+  FILE                   1475  0:0       0o644  2022/03/IMG_0020.jpg.xmp
+  DIR                       -  1000:1000 0o775  2022/11
+  FILE                    713  1000:1000 0o664  2022/11/IMG_0080.jpg.xmp
+  DIR                       -  1000:1000 0o775  2023
+  DIR                       -  1000:1000 0o775  2023/07
+  WHITEOUT                  -  0:0       0o0    2023/07/IMG_0140.jpg
+  -- write layer now: 8 entries, 2 files, 1 whiteouts, 2.1 KiB in files
