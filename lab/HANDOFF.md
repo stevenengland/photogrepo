@@ -2,7 +2,7 @@
 
 Jede Session liest diese Datei zuerst und schreibt sie am Ende fort. Neueste Einträge oben.
 
-## Stand 23.12.2026 (erste VM-Session: Umgebung, Blöcke A bis D, Entscheidungsvorlage)
+## Stand 23.12.2026 (erste VM-Session: Umgebung, Blöcke A bis D, Live-Betrieb, rclone, Entscheidungsvorlage)
 
 Branch: `lab/vm-lab-2026-12-23` (von `lab/cloud-lab-2026-12-23` abgezweigt), Pull Request #31 gegen `lab/cloud-lab-2026-12-23`.
 Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
@@ -21,17 +21,17 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 - Abgleich-Prototyp: `lab/reconciler/`. Ein voller Zyklus für beide Apps lief ohne Änderung an einem
   Original und ohne dass die Apps Alben, Personen oder Bearbeitungen verloren.
 
-**Nachtrag, gleicher Tag** (zweite Runde nach Rückfragen des Besitzers, läuft noch)
+**Zweite Runde, gleicher Tag** (nach Rückfragen des Besitzers, abgeschlossen)
 
-- **Korrektur:** Der Abgleich-Prototyp aus Block C und D (b546818) konnte in zwei Fällen, die in den Läufen
-  nicht vorkamen, eine Datei endgültig verlieren. Behoben und getestet in aa2f49a:
-  `lab/results/2026-12-23-reconciler/RESULTS.md`.
-- Konflikte: Schalter `ON_CONFLICT=manual|keep|delete`, Standard `manual` (Entscheidung des Besitzers).
-  `cycle.sh conflicts` listet, `cycle.sh decide` hält eine Entscheidung fest.
-- `redirect_dir` bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`. Nach dem
-  Zurückschalten fielen 124 Fotos aus PhotoPrisms Index; sie kamen mit neuen uids wieder, Album, Favorit und
-  Bearbeitungen waren weg (Stand danach aus der Sicherung wiederhergestellt).
-- Laufend: rclone (SFTP) als Master-Mount und Änderungen live in beide Richtungen.
+- **Live-Betrieb** mit beiden echten Apps, beide Richtungen, NFS und rclone: `lab/results/2026-12-23-live/RESULTS.md`.
+  Änderungen sind meist nach 1 bis 5 s auf der anderen Seite, ohne Neustart. Testcode: `lab/tests/live/live.py`.
+- **rclone (SFTP) als Master-Mount** geht, aber nur mit eigenen Optionen: `lab/results/2026-12-23-rclone/RESULTS.md`.
+  Schreib-Mount mit `--dir-cache-time 100ms`; das früher empfohlene `0s` hängt.
+- **Abgleich-Prototyp:** b546818 (Block C und D) konnte in zwei Fällen eine Datei endgültig verlieren, behoben in aa2f49a. Danach
+  vier weitere Fehler aus den Live-Tests behoben (offener Konflikt verschwand, Sidecar ging beim Umbenennen im Master
+  verloren, alte Sidecar-Kopie überschrieben, `index --cleanup`): `lab/results/2026-12-23-reconciler/RESULTS.md`.
+- **Konflikte:** Schalter `ON_CONFLICT=manual|keep|delete`, Standard `manual` (Entscheidung des Besitzers).
+- **`redirect_dir`** bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`.
 
 **Die wichtigsten Befunde**
 
@@ -42,19 +42,24 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
    **dauerhaft nicht** (gelöschte Datei sichtbar, alter Inhalt). `actimeo=0` und `noac` helfen nicht.
    Es helfen `drop_caches=2`, ein Remount, `lookupcache=none` oder NFS v3. Der Zyklus muss das tun und
    die Sicht danach prüfen. Ursache vermutlich NFS-v4-Delegationen (Schluss aus drei Beobachtungen).
-3. SMB als Lower: Nur ein vollständiges Aushängen der Freigabe machte die Sicht frisch. Der Prototyp kann
-   das noch nicht.
+3. Live-Auffrischung: frischer Master-Mount und neues Overlay unter das alte schieben (Kernel ab 6.5). 48 von 48 Fällen richtig auf
+   NFS, 46 bis 48 auf SMB. Apps dabei kurz einfrieren und nie auffrischen, solange eine Datei zum Schreiben offen ist.
 4. Unprivilegierter LXC-Container: geht mit `userxattr`, aber nur wenn die Dateien auf der NAS einer uid
-   im uid-Bereich des Containers gehören. NFS lässt sich nicht per idmap umbiegen.
+   im uid-Bereich des Containers gehören. NFS lässt sich nicht per idmap umbiegen. Bei rclone
+   entscheiden `--uid/--gid`, der Besitzer auf der NAS ist egal.
 5. PhotoPrism: Umbenennen eines Master-Verzeichnisses per WebDAV scheitert (HTTP 403, EXDEV). Alles andere geht.
-6. Umbenennen in einer App ist in der anderen App ein neues Asset (Album, Favorit, Gesichter dort weg).
+6. Umbenennen ist für Immich ein neues Asset: Album und Favorit weg, Beschreibung, Bewertung und Personen kommen zurück. PhotoPrism behält alles.
    Löschen in einer App erscheint in der anderen als „offline, im Papierkorb".
 7. Leeres Verzeichnis als `lowerdir` (NAS nicht eingehängt, Pfad existiert trotzdem): Immich startet,
    verschiebt nach dem Scan alle Assets in den Papierkorb. Nach Wiederherstellen und Rescan war der Stand
    wieder identisch.
 8. Read-only ohne Overlay: Immich nimmt eine Metadaten-Änderung an und macht sie 2 s später stillschweigend
    rückgängig; gelöschte Fotos kommen beim nächsten Scan zurück.
-9. Der Test „lower layer CHANGED" aus dem Cloud-Kit schlägt auf NFS v4 und SMB an, ist aber ein
+9. Toter Master-Mount: Ein Scan markiert die ganze Bibliothek als fehlend. Beide Apps erholen sich, PhotoPrism nach
+   `index --cleanup` aber ohne Favoriten, Alben und Bildtexte. Vor jedem Scan die Sicht prüfen, nie automatisch `--cleanup`.
+10. Immichs Papierkorb löscht nach 30 Tagen nach Pfad: Liegt dort inzwischen ein anderes Bild, trifft es dieses. Es landet
+    in photogrepos `trash/`, der deshalb länger halten muss.
+11. Der Test „lower layer CHANGED" aus dem Cloud-Kit schlägt auf NFS v4 und SMB an, ist aber ein
    Cache-Artefakt des Tests (mtime des Verzeichnisses), keine Änderung am Master.
 
 **Laufende Dienste** (alle nur auf Loopback, Compose mit `restart: always`)
@@ -64,6 +69,8 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 - PhotoPrism: `http://127.0.0.1:2342`, Projekt `pg-photoprism` (`lab/apps/photoprism/`). Passwort in der
   nicht eingecheckten `lab/apps/photoprism/.env`.
 - NAS-Simulation: nfsd und smbd auf Loopback, Mounts unter `/srv/pglab/nas/` (systemd-Unit `pglab-mounts`).
+- SFTP-Testserver auf `127.0.0.1:2022` (Unit `pglab-sftp`) und rclone-Mounts `/mnt/pglab/rclone-{ro,rw}` (Unit `pglab-rclone`).
+  Sie laufen mit rclones Standardoptionen und taugen nicht als Unterlage einer Sicht.
 - Incus-Container `pgb-lxc` (unprivilegiert, mit Docker darin).
 - Master-Repo der Tests: `/srv/pglab/nasdisk/ext4/master/` (273 Originale, 17 Dateien im Papierkorb).
 - Status: `lab/setup/90-status.sh`. Zurücksetzen: `lab/setup/reset.sh scratch|apps|nas|all`.
@@ -71,30 +78,28 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 Offener Zustand in den Apps, absichtlich stehen gelassen: ein ungelöster Konflikt um `2023/07/IMG_0140.jpg`
 (Immich hat gelöscht, in PhotoPrisms Sicht liegt eine geänderte Kopie). Jeder weitere Zyklus meldet ihn.
 
+Beide Apps laufen auf den normalen Sichten des Labors (NFS, Zyklus), nicht im Live-Betrieb.
+
 **Nächste Schritte**
 
-1. Besitzer: Entscheidungsvorlage lesen, vorläufige Entscheidungen bestätigen oder ändern.
-2. Block E: Zyklus per Timer über mehrere Tage, täglich Aktionen in beiden Apps, Stand vergleichen.
-3. Block F: Copy-up-Kosten großer Dateien (Video) über NFS.
-4. Block G: Core-Prototyp aus dem Cloud-Labor auf NFS und SMB.
-5. Block H: Fehler einspielen (NAS weg im Betrieb, Abbruch mitten im Abgleich, volle Schreibschicht).
+1. Besitzer: offene Fragen unten beantworten.
+2. Aus `live.py` einen Dienst bauen: gemeinsames Gedächtnis mit `reconcile.py` (sonst werden Uploads doppelt übernommen), Prüfung
+   und Erneuerung einer toten Sicht, rclone-Modus, Erkennen fremder Änderungen auf der NAS.
+3. Große Bibliothek: Jeder Durchlauf listet den ganzen Master. Mit 50.000 bis 100.000 Dateien messen.
+4. Block F: Copy-up-Kosten großer Dateien (Video). Block G: Core-Prototyp auf NFS und SMB.
+5. Block H: volle Schreibschicht, Stromausfall, NFS/SMB weg während eines Scans.
    **Vorher den Besitzer um einen Proxmox-Snapshot bitten.**
-6. Prototyp: SMB-Remount im Zyklus, Inhaltsprüfung statt nur Listing, Werkzeug zum Auflösen von
-   Konflikten, Tests.
-7. Block I braucht den Besitzer (echte NAS, Proxmox).
+6. Block I braucht den Besitzer (echte NAS, Proxmox).
 
 **Offene Fragen an den Besitzer**
 
-1. Reicht „neue Fotos nach der nächsten Auffrischung" (17 bis 37 s Stillstand je Zyklus im Labor), oder
-   sollen Neuzugänge live erscheinen? Zugänge unter einer eingehängten Sicht wurden im Test sichtbar, die
-   Kernel-Dokumentation garantiert das aber nicht.
-2. NFS v3 oder v4 für den Lower? v3 hatte das Cache-Problem nicht.
-3. Darf `redirect_dir` an, damit Verzeichnisse umbenannt werden können? Das macht die Schreibschicht
-   komplizierter.
-4. Wem gehören die Dateien auf der NAS (uid)? Davon hängt ab, ob ein unprivilegierter LXC-Container geht.
-5. Wie soll ein Konflikt aufgelöst werden, und wer entscheidet?
-6. Sollen Umbenennungen einer App überhaupt in den Master übernommen werden, wenn die andere App das Foto
-   dadurch als neu ansieht?
+1. Sollen Umbenennungen einer App in den Master übernommen werden? Heute ja. Vorschlag: nein, nur melden.
+2. Der Konflikt um `2023/07/IMG_0140.jpg`: behalten oder löschen?
+3. Soll photogrepo Favorit und Alben in Immich nach einer Umbenennung per API nachziehen? Ging in 3 von 3 Fällen, wäre der
+   einzige app-spezifische Code.
+
+Beantwortet: so schnell wie möglich statt nur bei der nächsten Auffrischung; Mount-Typ offen, im Heimlabor rclone; Konflikte per Schalter,
+Standard von Hand.
 
 **Vorläufige Entscheidungen**
 
@@ -109,12 +114,11 @@ Konflikte, Cache-Schritt, Rescan-Auslöser, `redirect_dir` aus). Dazu:
 
 **Nicht gelaufen, mit Grund**
 
-- Blöcke E bis I: noch nicht begonnen.
+- Block E nur als verdichtete Dauerläufe statt über echte Tage. F, G, I nicht begonnen, H nur abgeschossene Prozesse und rclone.
 - `40-apps.sh` lief nur auf dem bestehenden Stand (idempotenter Pfad), nicht auf einer leeren VM.
 - Wo Immich das Ergebnis eines Bildzuschnitts ablegt: Die Prüfung dafür war fehlerhaft.
-- NAS verschwindet im laufenden Betrieb: gehört zu Block H.
-- Regel „geänderte Medien nach `derived/`": umgesetzt, aber im Lauf nicht ausgelöst (die eine geänderte
-  Datei war Teil des Konflikts).
+- NFS oder SMB verschwindet während eines Scans: gehört zu Block H.
+- Bild mit PhotoPrisms eigenen Funktionen bearbeiten; mitwandernde Sidecars nach der Korrektur mit Immich selbst.
 - Podman, rootless Docker, Proxmox-LXC selbst.
 
 **Änderungen an der VM außerhalb des Repos**
@@ -122,7 +126,9 @@ Konflikte, Cache-Schritt, Rescan-Auslöser, `redirect_dir` aus). Dazu:
 Pakete laut `lab/setup/00-packages.sh`; `/etc/fstab` (Zeilen mit `# pglab`), `/etc/exports.d/pglab.exports`,
 `/etc/nfs.conf.d/pglab.conf`, `/etc/samba/smb.conf` (Original als `smb.conf.pglab-orig`), nftables-Tabelle
 `inet pglab`, systemd-Units `pglab-firewall`, `pglab-mounts`, `pglab-incus-forward`, Swap-Datei
-`/swapfile-pglab`, Systembenutzer `pglab`, Incus initialisiert.
+`/swapfile-pglab`, Systembenutzer `pglab`, Incus initialisiert. Für rclone: `/usr/local/bin/rclone`,
+`/sbin/mount.rclone`, `/etc/pglab/rclone.conf`, `/etc/pglab/sftp/`, zwei Zeilen in `/etc/fstab`, Units `pglab-sftp` und `pglab-rclone`,
+`/srv/pglab/nasdisk/ext4/rclone-lab`, Docker-Image `python:3-alpine`.
 
 ## Stand 23.12.2026 (Cloud-Labor, vor der ersten VM-Session)
 

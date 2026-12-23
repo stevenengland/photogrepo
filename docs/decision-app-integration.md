@@ -1,6 +1,7 @@
 # Decision: how apps get the master repo
 
-Status: **provisional recommendation after VM lab blocks A to D (23.12.2026).** Blocks E to I are open.
+Status: **provisional recommendation after VM lab blocks A to D and the tests of live operation and rclone (23.12.2026).**
+Blocks F to I are open, block E ran only as compressed soaks.
 The owner decides. Everything cited here was run on the lab VM; the evidence is under `lab/results/`.
 
 > **Correction, 23.12.2026, later the same day.** The reconciler version used for blocks C and D (commit
@@ -8,14 +9,13 @@ The owner decides. Everything cited here was run on the lab VM; the evidence is 
 > twice in one cycle (the second file overwrote the first), and a new photo saved under the name of a photo
 > that had been moved out of a re-created directory. Both are reproduced, fixed in aa2f49a and tested
 > (`lab/results/2026-12-23-conflicts/`, `lab/results/2026-12-23-reconciler/`). The view itself was not
-> involved: no app could reach an original. Tests of live operation and of an rclone master are running;
-> freshness, SMB and the rename rules below will be revised with their results.
+> involved: no app could reach an original.
 
 ## Recommendation
 
 Give each app its own **kernel overlayfs view, mounted by Docker as a volume of type `overlay`**: the
-master read-only below, a local write layer per app above, and a reconciler that applies the write layers
-to the master while the apps are stopped.
+master read-only below, a local write layer per app above, and a service that carries the write layers into the master
+and renews the views. The mount type of the master does not matter much: NFS and rclone (SFTP) both work, SMB with limits.
 
 ```yaml
 volumes:
@@ -31,6 +31,36 @@ In an unprivileged LXC container the same view works with `userxattr` added, mou
 or by Docker inside it. For an app whose view cannot be mounted at all, the fallback is a read-only mount
 with an adapter; that loses functions (see the table).
 
+### Two ways to run it
+
+| | Refresh cycle (`lab/reconciler/`) | Live (`lab/tests/live/live.py`, test code) |
+|---|---|---|
+| Apps | stopped for about 15 to 40 s per run | frozen for 0.12 to 0.57 s per change |
+| A change reaches the other side after | the next run | 1 to 5 s in most cases, about 7 s at most in the single measurements |
+| Needs | nothing special | kernel 6.5 or newer, mount propagation into the container, a memory of what was handled |
+| Tested | conflict and kill tests, soaks, runs with both apps | soaks and race test, 236 rounds with both apps, no failure in the final version |
+
+The owner wants changes to show as soon as possible, so **live is the target**; the cycle stays as the thorough repair run.
+How live works: read the write layer, change only the master, then put a new overlay with a clean write layer under
+the running container, on a fresh master mount (NFS, SMB) or after `rc vfs/refresh` (rclone). Evidence for this section and the next:
+`lab/results/2026-12-23-live/RESULTS.md`.
+
+### One workflow for all apps
+
+| What happens | In the master | In the other apps |
+|---|---|---|
+| photo added in an app or in the master | copied in | appears |
+| deleted in an app | moved to `trash/` | disappears |
+| edited in an app | original untouched, new version in `derived/` | keep the original |
+| sidecar written by an app | copy in `meta/<app>/` | nothing |
+| renamed or moved in an app | followed today; **open question**, see decision 7 | new name; Immich loses favourite and albums |
+| renamed or moved in the master | – | same |
+| one app deletes, another edits | nothing until somebody decides | nothing |
+
+This needs no code per app, only a profile: where the library is mounted, which containers to freeze, a separate upload folder if
+there is one, and how to start a scan. An adapter is needed only for what an app keeps in its database. The one case worth it
+so far is Immich's favourite and albums after a rename (`PUT /api/assets/copy`, 3 of 3 cases, not built in).
+
 Conditions that belong to the recommendation. Each one comes from a failure seen in the lab:
 
 1. **Read-only at the source.** The view's lower is a mount the NAS exports read-only and root-squashed.
@@ -39,12 +69,21 @@ Conditions that belong to the recommendation. Each one comes from a failure seen
    container then fails to start. With the bare mount point it starts on an empty library.
 3. **Write layer on a local filesystem.** NFS and SMB are refused as upper.
 4. **Explicit mount options**, as above. Distribution defaults differ between kernels.
-5. **A refresh ends with a cache step and a check.** After the master changed, the NFS client must be made
-   to forget the lower (`drop_caches=2`, a remount, `lookupcache=none` or NFS v3), and the view's listing
-   is compared with the listing computed from the master before the app starts. Without the cache step an
-   NFS v4 client showed deleted files and old content for as long as the test watched.
-6. **NFS for the lower.** On SMB only a complete unmount of the share gave a fresh view.
+5. **Every renewal gets the master fresh and is checked.** NFS and SMB: a new mount of the master. rclone: `rc vfs/refresh`. Without that,
+   16 to 24 of 48 test cases showed old data for good, on every file system. The view's listing is compared with the listing
+   computed from the master.
+6. **No scan on a view that is empty or cannot be read.** With the mount dead, one scan put all 325 photos in Immich offline and
+   marked all 494 files in PhotoPrism missing. Both recovered, but PhotoPrism with `index --cleanup` had dropped its favourites,
+   albums and captions. So never `--cleanup` automatically. The apps also scan on their own, so a dead view must be noticed at once.
 7. **Nothing identifies files by inode number.** Copied-up files change it on every network lower.
+8. **No renewal while an app is writing.** Otherwise uploads are cut off. Without a break in writing, renewal waited up to 40 s.
+9. **rclone needs its own options**, its defaults break a view after about ten minutes. Read mount: `--read-only --allow-other
+   --default-permissions --uid U --gid G --umask 022 --dir-cache-time 87600h --attr-timeout 0s --contimeout 5s --timeout 10s
+   --low-level-retries 2 --rc`. Write mount, for the service only: `--allow-other --default-permissions --vfs-cache-mode off
+   --dir-cache-time 100ms` (`0s` hangs), with photogrepo's `state/` on a local disk. No idle timeout on an automount that carries a view.
+10. **A new picture gets a new name**, in the master too. Both apps confuse a reused name with the earlier photo, and Immich's trash
+    expiry deletes by path: it can delete a new picture that took the place of a trashed one. photogrepo's `trash/` must
+    therefore keep files longer than Immich's 30 days.
 
 ## Comparison
 
@@ -52,9 +91,9 @@ Criteria in the order of the brief. "yes" and "no" are what the lab showed; "not
 
 | | 1. No path to change or finally delete an original | 2. Full app function | 3. No app API in the critical path | 4. Any filesystem, Docker and LXC | 5. Simple, clear failure modes | 6. New photos appear quickly |
 |---|---|---|---|---|---|---|
-| **A. Kernel overlay as Docker volume, explicit options** (recommended) | yes for the view: master digest unchanged through every action of both apps; lower is exported read-only. The reconciler, which any overlay option needs, had two loss bugs, now fixed (see the correction above) | Immich: all tested functions. PhotoPrism: all except renaming a master directory by WebDAV (HTTP 403) | yes: everything is read from the write layer | lower ext4, xfs, btrfs, NFS v3 and v4.2, SMB; upper ext4, xfs, btrfs; Docker without privileges | start fails when the NAS is missing; stale cache and empty-volume traps need the checks above | after a refresh: 17 to 37 s downtime in three cycles in the lab. Additions showed up in a mounted view within 45 s in a probe, which the kernel documentation does not guarantee |
+| **A. Kernel overlay as Docker volume, explicit options** (recommended) | yes for the view: master digest unchanged through every action of both apps; lower is exported read-only. The reconciler, which any overlay option needs, had two loss bugs, now fixed (see the correction above) | Immich: all tested functions. PhotoPrism: all except renaming a master directory by WebDAV (HTTP 403) | yes: everything is read from the write layer | lower ext4, xfs, btrfs, NFS v3 and v4.2, rclone (SFTP), SMB; upper ext4, xfs, btrfs; Docker without privileges | start fails when the NAS is missing; stale cache and empty-volume traps need the checks above | live: 1 to 5 s in most cases, both directions. With the cycle: at the next run, 15 to 37 s downtime |
 | B. Kernel overlay with kernel defaults | yes | as A | yes | as A | behaviour depends on the distribution (`xino_auto` on here, off in the cloud lab); in a user namespace kernel 7.0 switches to `userxattr` by itself, 6.18 gave EIO | as A |
-| C. Kernel overlay with `userxattr` in an unprivileged LXC container | yes | as A; 54 of 55 checks pass, the failing one is the inode number | yes; the reconciler must read `user.overlay.*` too | works only if the files on the NAS belong to a uid inside the container's range; NFS cannot be idmapped | permission errors when ownership does not map | as A |
+| C. Kernel overlay with `userxattr` in an unprivileged LXC container | yes | as A; 54 of 55 checks pass, the failing one is the inode number | yes; the reconciler must read `user.overlay.*` too | NFS: only if the files on the NAS belong to a uid inside the container's range, it cannot be idmapped. rclone: works with `--uid/--gid` | permission errors when ownership does not map | as A |
 | D. A service container mounts, apps receive the view by mount propagation | yes | as A | yes | Docker only | **no**: wrong start order gives an empty library, a plain bind pins the old view during a refresh, a second mount on the same upper is accepted with only a kernel log line | as A |
 | E. The app container mounts the overlay itself | **no**: needs `CAP_SYS_ADMIN` without AppArmor, which lets the app mount the master read-write | as A | yes | Docker with privileges | every app image needs an entrypoint wrapper | as A |
 | F. fuse-overlayfs | yes | as A, including the failing directory rename | yes; same whiteout format | needs `/dev/fuse`; unprivileged mount was denied by AppArmor here | a user-space process serves every read (245 against 971 MB/s here) | as A |
@@ -78,14 +117,12 @@ For A:
 
 Against A, as found:
 
-- **Freshness costs a short stop of the app.** New photos appear after a refresh (17, 21 and 37 s in the
-  lab's three cycles, almost all of it app start). The probe with additions under a mounted view worked but rests on
-  behaviour the kernel documentation calls undefined.
-- **The NFS client cache is a trap** (condition 5). It is handled in the cycle, but it is a place where a
-  mistake shows wrong data without an error.
+- **Live operation is more machinery**: a service that must keep a memory, freeze the apps and renew mounts. The race test found cut-off
+  uploads in my first version. The cycle is simpler but stops the apps.
+- **Stale data shows no error** (condition 5). A mistake in the renewal is visible only because the listing is checked.
 - **One function is lost in PhotoPrism**: renaming a master directory by WebDAV.
-- **A rename in one app is a new asset in the other app.** Immich shows the old path in its trash and the
-  new path as a new asset, so that photo loses its album, favourite and faces in Immich.
+- **A rename is a new asset in Immich**, whether it comes from another app or from the master. Favourite and albums are lost;
+  description, rating and recognised persons come back. PhotoPrism recognises the photo by content and keeps everything.
 - **A delete in one app shows up in the other as "offline, in trash"**, not as a clean removal.
 - **Conflicts stay until someone decides.** One app deleted a photo, the other modified it: both write
   layers keep their entry and the apps disagree about that photo.
@@ -103,34 +140,34 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 | 3 | Uploads keep the path the app chose | PhotoPrism writes into the view; moving the file would make it a new asset there |
 | 4 | Immich's internal upload folder is ingested to `originals/eingang/immich/`, excluded from Immich's external library | Immich keeps its own copy; without the exclusion it would hold each upload twice |
 | 5 | Sidecars written by an app stay in its write layer; a copy goes to `meta/<app>/` | the app keeps working on its own sidecar; other apps do not get foreign sidecars |
-| 6 | Modified media stays in the write layer; a copy goes to `derived/<hash>/`; the original is untouched. Implemented but not exercised: the one modified photo in the lab was part of the conflict | criterion 1 |
-| 7 | A rename in an app is followed in the master | otherwise the app's view and the master drift apart |
+| 6 | Modified media stays in the write layer; a copy goes to `derived/<hash>/`; the original is untouched. Exercised in the live tests by writing files, not with an app's own editor | criterion 1 |
+| 7 | A rename in an app is followed in the master. **Open, the owner decides.** Proposal: do not follow; the new name stays in that app, photogrepo reports it | following keeps app and master alike, but one app then reorganises the archive for all, and Immich loses favourite and albums of the photo |
 | 8 | A delete in one app moves the file to `trash/<cycle>/` for all apps | rules in #27 |
 | 9 | More than 50 delete requests in one cycle need confirmation | guards against an app that lost its library |
 | 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry. `ON_CONFLICT=manual\|keep\|delete`, default `manual`, with commands to list and decide | rules in #27; **toggle and default confirmed by the owner** |
-| 11 | The cycle clears the NFS client cache with `drop_caches=2` and verifies the listing | block A section 2 |
-| 12 | Rescans were triggered by API (Immich) and CLI (PhotoPrism) in the lab | fastest for tests; the apps' own schedules would keep the API out of the path |
+| 11 | The cycle clears the NFS client cache with `drop_caches=2` and verifies the listing; live operation uses a fresh mount instead, which also works on SMB (46 to 48 of 48) | block A section 2, live section 2 |
+| 12 | Rescans were triggered by API (Immich) and CLI (PhotoPrism) in the lab | fastest for tests; the apps' own schedules would keep the API out of the path. Immich is scanned twice, PhotoPrism without `--cleanup` |
 | 13 | `redirect_dir` stays off, so directory renames of master directories fail in the app | tested on both apps' side in `lab/results/2026-12-23-redirect-dir/`: it works, but switching it off again removed 124 photos from PhotoPrism's index, which later came back with new uids and without the album, favourite and edits they had, it cannot be mounted in an unprivileged container, and the reconciler does not support it (it refuses such a write layer) |
 
 ## Open risks
 
-1. NFS v4 client cache after a refresh (handled, but a silent failure if the step is ever skipped). The
-   listing check does not notice a file replaced under the same name.
-2. SMB as the lower needs a full unmount of the share per refresh; the prototype does not do it.
-3. Unprivileged LXC needs NAS file ownership inside the container's uid range.
+1. **A dead master mount** (condition 6). rclone was killed while the apps ran; NFS and SMB failing during a scan were not tested.
+2. SMB as the lower: 46 to 48 of 48 cases right after a renewal, so not fully reliable.
+3. Unprivileged LXC on NFS needs file ownership inside the container's uid range.
 4. `docker run -v <name>` on a missing volume creates an empty plain volume without a word.
-5. Renames and deletes across apps lose per-photo state in the other app (see above).
+5. Renames lose favourite and albums in Immich (see above).
 6. Unresolved conflicts accumulate until someone decides them (`cycle.sh conflicts`, `cycle.sh decide`).
-7. All numbers come from one VM with a loopback NAS and 280 files. Nothing is known yet about a library of
-   real size, a real Synology, a NAS that disappears while apps run, or several days of operation.
-8. The reconciler is a prototype. It now has tests (673 checks, 401 kill points during `apply`, all passed on
-   local ext4), and they found two final-loss bugs in the version used for blocks C and D. Not covered:
-   power loss, two reconcilers at once, the new version with the real apps or with a network master.
+7. All numbers come from one VM with a loopback NAS and at most 500 files. Each live pass lists the whole master, so it gets slower
+   with the library. Real size and real network latency are unknown.
+8. Nothing reports changes that others make on the NAS. They need a timer that compares listings, or a watcher on the NAS.
+9. The reconciler and the live service are prototypes with separate memories; switching between them ingested uploads twice. Reconciler tests:
+   706 conflict checks, 462 kill points, 800 soak rounds, all passed. Not covered: power loss, two reconcilers at once.
 
 ## Not tested
 
-- Blocks E (several days), F (copy-up cost of large files), G (core on NFS and SMB), H (failure
-  injection), I (real NAS and Proxmox, needs the owner).
+- Blocks E over real days (only compressed soaks), F (copy-up cost of large files), G (core on NFS and SMB), H (failure
+  injection, except killed processes and a killed rclone), I (real NAS and Proxmox, needs the owner).
 - Podman, rootless Docker, Proxmox LXC itself, privileged LXC.
 - App upgrades, mobile clients, several users per app.
-- The apps' reaction to additions under a mounted view.
+- Editing a picture with PhotoPrism's own functions.
+- Live operation in an LXC container without Docker inside.
