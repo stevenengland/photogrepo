@@ -1,13 +1,13 @@
 # Architecture
 
-Status: **the design for now** (owner, 24.12.2026). Software structure and defaults marked "provisional" may still change.
+Status: **the design for now** (owner, 24.12.2026). How it gets built: [implementation-plan.md](implementation-plan.md). Software structure and defaults marked "provisional" may still change.
 Why this way: [decision-app-integration.md](decision-app-integration.md). Evidence: `lab/results/` on the lab branch.
 
 ## 1 What it does
 
 ![Repository design](repo-design.svg)
 
-- The master holds every original once, under its own name. Only photogrepo writes there.
+- The master holds the originals, each under its own name. Only photogrepo should write there: what others change or delete directly on the NAS, only a backup brings back.
 - Every photo has a permanent ID. Every app has its own table of names for these IDs.
 - An app sees a view of three layers: its **write layer** (what it changed), its **names layer** (its names, no data), and the master as a data-only layer.
 - The **reconciler** reads the write layers, applies uploads and deletes to the master, and gives every app a fresh view.
@@ -15,7 +15,7 @@ Why this way: [decision-app-integration.md](decision-app-integration.md). Eviden
 | Event | Result |
 |---|---|
 | upload in an app, or new file in the landing directory | goes into the master and appears in all apps |
-| delete in an app | the original moves to `trash/`, disappears everywhere |
+| delete in an app | the original moves to `trash/`, disappears everywhere. Exception: a photo uploaded in Immich and deleted elsewhere stays in Immich, which keeps its own copy |
 | edit in an app | the original stays, the edited version goes to `derived/`, only that app shows it |
 | rename in an app | stays in that app; `adopt` takes the name into the master on request |
 | rename in the master | app policy `stable` (Immich): nothing changes. `follow` (PhotoPrism): the app gets the new name, unless it chose its own |
@@ -44,7 +44,7 @@ Everything that belongs to a view must be on **one kernel**: photogrepo, the wri
 
 | | One VM with Docker (recommended) | One unprivileged LXC container with Docker | Apps in separate LXC containers |
 |---|---|---|---|
-| Kernel | its own, chosen and updated for this purpose | the Proxmox node's, **6.16 or newer** | the node's |
+| Kernel, **6.16 or newer** | its own, chosen for this purpose. The lab ran Ubuntu 26.04 with 7.0 | the Proxmox node's | the node's |
 | Master | mounts it itself (rclone, NFS, SMB) | the node mounts it with rclone and passes it in, with the rclone control socket | the node mounts it |
 | photogrepo runs | as a container beside the apps | as a container beside the apps | on the Proxmox node itself, as root |
 | Tested | both real apps, service on the host; service in a container with stand-in apps | service in a container with stand-in apps | stand-in apps, no freezing |
@@ -66,13 +66,17 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock   # freeze and start the apps
       - /srv/photogrepo/local:/local                # database, names layers, write layers
       - {type: bind, source: /srv/photogrepo/views, target: /views, bind: {propagation: rshared}}
-      - /mnt/photos/rw:/repo                        # master, writable, only here
-      - /mnt/photos/ro:/master:ro                   # master for the views
+      # the directory above the two rclone mounts (rw/, ro/), so that a new mount after an rclone restart arrives too.
+      # With NFS photogrepo makes the read-only mount itself and needs the server's address instead.
+      - {type: bind, source: /mnt/photos, target: /master, bind: {propagation: rslave}}
   immich-server:                               # every app the same way
     restart: "no"                              # photogrepo starts it, after checking the view
     volumes:
       - {type: bind, source: /srv/photogrepo/views/immich, target: /mnt, bind: {propagation: rslave}}
 ```
+
+`/srv/photogrepo/views` must be a shared mount on the machine (`mount --bind` onto itself, then `mount --make-shared`, at every boot).
+The example was not run in exactly this form; the tested one is in `lab/tests/deploy/`.
 
 These rights make photogrepo equal to root on its VM. Therefore: **no network port**, operated by command line (`docker exec`), and nothing else on that VM.
 
@@ -98,9 +102,11 @@ changed since, swap, unfreeze). Every step is written to the database before it 
 ## 4 Rules that must hold
 
 1. No app container gets a path to the master, only its view.
-2. The service starts the apps, and only after the listing of the view matches the photo index. Never a scan on a view that is empty or unreadable.
+2. The service starts the apps, and only after the view was checked: its listing matches the photo index, **and** the master can be listed and some files read
+   through the view. The listing alone proves nothing, it comes from the names layer. Never a scan on a view that is empty or unreadable.
 3. The view source in the apps is the directory **above** the mount, with `rslave`. The service checks that before it swaps.
-4. No renewal while a file in a write layer is open for writing.
+4. No renewal while a file in a write layer is open for writing. The check (a file lease) has to be made as the file's owner; as root in a container it always fails.
+   If photogrepo dies while the apps are frozen, its next start unfreezes them.
 5. Mount options: `xino=off,index=off,metacopy=off` and `redirect_dir=off`, or `userxattr` instead of the last one in an unprivileged container.
    Not `redirect_dir=nofollow`: new kernels refuse it with this design.
 6. Every renewal gets a fresh view of the master: new mount for NFS and SMB, `rc vfs/refresh` for rclone. rclone options: `decision-app-integration.md`, condition 9.
@@ -113,6 +119,7 @@ None of this blocks building. All of it has to be settled before real photos.
 
 | Unknown | Settled by |
 |---|---|
+| known defects of the prototype `names.py` (`implementation-plan.md` section 7, no. 6, 8, 9, 10) | the new code, steps 4, 9 and 15 of the plan |
 | a pass killed or a power cut in the middle, with names layers | tests of the new code (kill points as in `lab/tests/reconciler/test_interrupt.py`) |
 | the merged service with both real apps | the lab VM |
 | 100,000 files with a short freeze (today 8 to 11 s) | the lab VM |

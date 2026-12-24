@@ -1,0 +1,23 @@
+Docker, rights of the design (SYS_ADMIN)
+  nobody writes:  as root EACCES  as the file's owner free
+  open for write: as root EACCES  as the file's owner EAGAIN
+Docker, plus CAP_LEASE
+  nobody writes:  as root free    as the file's owner free
+  open for write: as root EAGAIN  as the file's owner EAGAIN
+unprivileged LXC, Docker inside, SYS_ADMIN 
+  nobody writes:  as root EACCES  as the file's owner free
+  open for write: as root EACCES  as the file's owner EAGAIN
+unprivileged LXC, Docker inside, SYS_ADMIN --cap-add LEASE
+  nobody writes:  as root EACCES  as the file's owner free
+  open for write: as root EACCES  as the file's owner EAGAIN
+
+redirect_dir with names::master, kernel 7.0.0-56-generic
+  always_follow=Y redirect_dir=off: data
+  always_follow=Y redirect_dir=follow: data
+  always_follow=Y redirect_dir=nofollow: data
+  always_follow=Y redirect_dir=followdata: mount refused
+  always_follow=N redirect_dir=off: data
+  always_follow=N redirect_dir=follow: data
+  always_follow=N redirect_dir=nofollow: data
+  always_follow=N redirect_dir=followdata: mount refused
+  setting restored: Y

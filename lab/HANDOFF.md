@@ -9,6 +9,10 @@ Jede Session liest diese Datei zuerst und schreibt sie am Ende fort. Neueste Ein
 - **Betrieb getestet** (`lab/results/2026-12-24-deploy/RESULTS.md`): photogrepo läuft als Container neben den Apps, auf einem Docker-Host und in einem
   unprivilegierten LXC-Container mit rclone vom Host. Die Eigentümer der Dateien auf der NAS spielen mit der Namensschicht keine Rolle mehr.
 - **Mindest-Kernel:** 6.16 für unprivilegierte Container (laut Quellen; gelaufen ist nur 7.0). `redirect_dir=nofollow` lehnen neue Kernel mit der Namensschicht ab.
+- **Bekannte Fehler im Prototyp `names.py`**, bewusst nicht behoben, weil er neu geschrieben wird (`lab/results/2026-12-24-names/RESULTS.md`): einer davon
+  überschreibt eine Datei im Papierkorb. Die Prüfung auf offene Dateien klappt im Container nur als Besitzer der Datei.
+- **Nächster Schritt:** Plan vom Besitzer bestätigen lassen (Abschnitt 5: acht Entscheidungen mit Vorschlag), dann Schritt 1 und 2. Schritt 2 (`photogrepo check`)
+  prüft, ob eine Maschine den Entwurf trägt.
 - Weitere Labor-Sessions sind keine Voraussetzung für den Bau. Die VM bleibt als Testumgebung für den neuen Code.
 - Offen für den Besitzer: `uname -r` eines Proxmox-Knotens, VM oder LXC, der Konflikt um `2023/07/IMG_0140.jpg`.
 

@@ -29,6 +29,11 @@ extra rights in any setup. The setup with the apps in a separate LXC container w
    a data-only layer. `e1` and `e2` ran with `redirect_dir=off` (trusted) and with no such option (`userxattr`). By the current source (7.4.0) both
    are accepted there; not run on such a kernel.
 
+6. **The open-file check of `live.py` does not work as root in a container** (`e5-lease.log`): the kernel refuses the lease on another user's file, which looks like
+   "open for writing" and would put off every renewal. Done as the file's owner it works, on a Docker host and in the LXC container. `CAP_LEASE` helps only
+   on the Docker host.
+7. `redirect_dir=off` works with both values of the kernel setting `redirect_always_follow` (`e5-lease.log`).
+
 ## Kernel versions (from documentation and source, only 7.0 was run)
 
 | Needed for | Since |

@@ -63,6 +63,16 @@ Afterwards both apps were restored, state identical (`apps-restore.log`).
 396 MB for one names layer, 35 MB state file, 186 MB memory. The prototype does the whole pass while the apps are frozen, which is too long at this
 size. Reading the master and building the layer can happen before the freeze; not built.
 
+## Defects found later by a review (`defects.log`, `lab/tests/deploy/names_defects.py`)
+
+Not fixed in the prototype; the new code has to do better (`docs/implementation-plan.md`).
+
+- A photo is renamed in the master and another picture takes its old name before the next pass: an app with policy `stable` gets the other picture under the
+  old name, so Immich would show it with the old favourite and albums. The random test accepted this.
+- The app that deleted a photo in an open conflict saves a file under that name: the pass fails with `FileExistsError`.
+- An upload written as `x.jpg.part`, taken in, then renamed: the master keeps `x.jpg.part`.
+- If the pass counter goes back (restored state), a second file trashed under the same path overwrites the first. **That is a final loss.**
+
 ## Open
 
 - **A pass killed in the middle.** `reconcile.py` survives that, `names.py` was not built for it and not tested.
