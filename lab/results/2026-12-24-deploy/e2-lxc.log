@@ -1,0 +1,44 @@
+
+== what the container sees: 7.0.0-56-generic, uid map  0 1000000 1000000000
+-rw-r--r-- 1 65534 65534 18 Dec 24 20:50 p1.jpg
+generation 1, views mounted, 0.45 s: nothing from the apps
+
+== apps, uid 1000 in the container
+-rw-r--r--    1 1000     1000            18 Dec 24 20:50 p1.
+-rw-r--r--    1 1000     1000            18 Dec 24 20:50 p2.
+4383d794
+delete ok
+upload ok
+edit ok
+rename ok
+move ok
+chmod ok
+
+== renewal by the service, apps running
+generation 2, views swapped, 0.14 s: {'trash': [('a', '2024/p1.jpg')], 'ingest': [('a', '2024/up.jpg')], 'version': [('a', '2024/p2.jpg')]}
+dep-a: ./2024/p2.jpg ./2024/p3.jpg ./2024/p4.jpg ./2024/p5.jpg ./2024/p6.jpg ./2024/up.jpg new
+dep-b: ./2024/mine.jpg ./2024/p2.jpg ./2024/p5.jpg ./2024/p6.jpg ./2024/up.jpg ./neu/p4.jpg new
+a, edited p2: more   b, original p2: original   b, renamed: photo 3
+
+== master on the NAS
+./derived/f10dc9ba1b9749b7dc9ef2c5c6c4b6e0279669432d6e85b25c95f48a88dba0e6/p2.jpg ./originals/2024/p2.jpg ./originals/2024/p3.jpg ./originals/2024/p4.jpg ./originals/2024/p5.jpg ./originals/2024/p6.jpg ./originals/2024/up.jpg ./trash/000002/2024/p1.jpg photo 2, original
+-rw-r--r-- 1 997 970  4 Dec 24 20:50 up.jpg
+
+== somebody adds and renames files on the NAS itself
+generation 3, views swapped, 0.11 s: {'version': [('a', '2024/p2.jpg')]}
+dep-a: ./2024/p2.jpg ./2024/p3.jpg ./2024/p4.jpg ./2024/p5.jpg ./2024/p6.jpg ./2024/p9.jpg ./2024/up.jpg new
+dep-b: ./2024/five.jpg ./2024/mine.jpg ./2024/p2.jpg ./2024/p6.jpg ./2024/p9.jpg ./2024/up.jpg ./neu/p4.jpg new
+photo 9, original
+photo 5, original
+
+== Docker daemon restarted inside the LXC container
+dep-b Exited (137) 3 seconds ago
+dep-a Exited (137) 3 seconds ago
+dep-svc Exited (137) 3 seconds ago
+dep-a: ./2024/p2.jpg ./2024/p3.jpg ./2024/p4.jpg ./2024/p5.jpg ./2024/p6.jpg ./2024/p9.jpg ./2024/up.jpg new
+
+== LXC container restarted: what an app sees before the service has run
+app started first, sees: []
+generation 4, views mounted, 0.02 s: {'version': [('a', '2024/p2.jpg')]}
+dep-a: ./2024/p2.jpg ./2024/p3.jpg ./2024/p4.jpg ./2024/p5.jpg ./2024/p6.jpg ./2024/p9.jpg ./2024/up.jpg new
+dep-b: ./2024/five.jpg ./2024/mine.jpg ./2024/p2.jpg ./2024/p6.jpg ./2024/p9.jpg ./2024/up.jpg ./neu/p4.jpg new

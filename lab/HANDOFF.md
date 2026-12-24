@@ -2,6 +2,16 @@
 
 Jede Session liest diese Datei zuerst und schreibt sie am Ende fort. Neueste Einträge oben.
 
+## Stand 24.12.2026: Entwurf festgelegt, Umsetzungsplan
+
+- **Der Besitzer hat den Entwurf vorläufig festgelegt:** eigene Namen je App, Live-Erneuerung. Maßgeblich ist jetzt `docs/architecture.md`, die Umsetzung steht
+  in `docs/implementation-plan.md`. Wo ältere Texte abweichen (Docker-Volume, `redirect_dir=nofollow`, Umbenennung wird im Master nachgezogen), gilt `docs/architecture.md`.
+- **Betrieb getestet** (`lab/results/2026-12-24-deploy/RESULTS.md`): photogrepo läuft als Container neben den Apps, auf einem Docker-Host und in einem
+  unprivilegierten LXC-Container mit rclone vom Host. Die Eigentümer der Dateien auf der NAS spielen mit der Namensschicht keine Rolle mehr.
+- **Mindest-Kernel:** 6.16 für unprivilegierte Container (laut Quellen; gelaufen ist nur 7.0). `redirect_dir=nofollow` lehnen neue Kernel mit der Namensschicht ab.
+- Weitere Labor-Sessions sind keine Voraussetzung für den Bau. Die VM bleibt als Testumgebung für den neuen Code.
+- Offen für den Besitzer: `uname -r` eines Proxmox-Knotens, VM oder LXC, der Konflikt um `2023/07/IMG_0140.jpg`.
+
 ## Stand 23.12.2026 (erste VM-Session: Umgebung, Blöcke A bis D, Live-Betrieb, rclone, Entscheidungsvorlage)
 
 Branch: `lab/vm-lab-2026-12-23` (von `lab/cloud-lab-2026-12-23` abgezweigt), Pull Request #31 gegen `lab/cloud-lab-2026-12-23`.
@@ -99,7 +109,7 @@ Beide Apps laufen auf den normalen Sichten des Labors (NFS, Zyklus), nicht im Li
 
 **Offene Fragen an den Besitzer**
 
-1. Eigene Namen je App übernehmen? Dann ändert eine App-Umbenennung den Master nur noch auf Wunsch (`adopt`). Vorschlag: ja, Immich `stable`, PhotoPrism `follow`.
+1. Erledigt: eigene Namen je App, vorläufig festgelegt am 24.12.2026 (Immich `stable`, PhotoPrism `follow`).
 2. Der Konflikt um `2023/07/IMG_0140.jpg`: behalten oder löschen?
 
 Mit eigenen Namen je App entfällt die frühere Frage, ob photogrepo Favorit und Alben in Immich per API nachziehen soll.

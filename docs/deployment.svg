@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 890" width="1460" height="890" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>photogrepo: where the components run</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
+<rect width="1460" height="890" fill="#ffffff"/>
+<rect x="40" y="60" width="330" height="700" fill="#f7f7f7" stroke="gray" stroke-width="1.3"/>
+<text x="205.0" y="82" text-anchor="middle" font-weight="bold">NAS</text><text x="205.0" y="100" text-anchor="middle" font-size="13">(plain files)</text>
+<rect x="70" y="130" width="270" height="80" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="205.0" y="158" text-anchor="middle" font-weight="bold">landing/</text>
+<text x="205.0" y="175" text-anchor="middle" font-size="13">Media Consumption Area</text>
+<text x="205.0" y="192" text-anchor="middle" font-size="13">new files, unchecked</text>
+<rect x="70" y="330" width="270" height="90" fill="#dae8fc" stroke="black" stroke-width="1.3"/>
+<text x="205.0" y="363" text-anchor="middle" font-weight="bold">originals/</text>
+<text x="205.0" y="380" text-anchor="middle" font-size="13">Media Repository</text>
+<text x="205.0" y="397" text-anchor="middle" font-size="13">one file per photo</text>
+<rect x="70" y="440" width="270" height="80" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="205.0" y="476" text-anchor="middle" font-weight="bold">trash/  derived/  meta/</text>
+<text x="205.0" y="494" text-anchor="middle" font-size="13">rest of the Media Repository</text>
+<rect x="70" y="640" width="270" height="80" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="205.0" y="685" text-anchor="middle" font-weight="bold">database dumps</text>
+<rect x="40" y="790" width="330" height="60" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M348,796 h14 v14 h-14 z M344,798 h8 v3 h-8 z M344,804 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="205.0" y="825" text-anchor="middle" font-weight="bold">Media Collector, e.g. Syncthing</text>
+<rect x="440" y="60" width="980" height="700" fill="#f7f7f7" stroke="gray" stroke-width="1.3"/>
+<text x="930.0" y="82" text-anchor="middle" font-weight="bold">One VM with Docker</text><text x="930.0" y="100" text-anchor="middle" font-size="13">(or one unprivileged LXC container, node kernel 6.16 or newer)</text>
+<rect x="480" y="130" width="300" height="400" fill="#fff2cc" stroke="gray" stroke-width="1.3"/>
+<text x="630.0" y="152" text-anchor="middle" font-weight="bold">Container: photogrepo</text>
+<rect x="505" y="175" width="250" height="55" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M733,181 h14 v14 h-14 z M729,183 h8 v3 h-8 z M729,189 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="208" text-anchor="middle" font-weight="bold">Media Consumer</text>
+<rect x="505" y="245" width="250" height="70" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M733,251 h14 v14 h-14 z M729,253 h8 v3 h-8 z M729,259 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="276" text-anchor="middle" font-weight="bold">Reconciler</text>
+<text x="630.0" y="294" text-anchor="middle" font-size="13">photo index, names, conflicts</text>
+<rect x="505" y="330" width="250" height="60" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M733,336 h14 v14 h-14 z M729,338 h8 v3 h-8 z M729,344 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="356" text-anchor="middle" font-weight="bold">View manager</text>
+<text x="630.0" y="374" text-anchor="middle" font-size="13">mounts, freezes, starts apps</text>
+<rect x="505" y="405" width="250" height="55" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M733,411 h14 v14 h-14 z M729,413 h8 v3 h-8 z M729,419 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="438" text-anchor="middle" font-weight="bold">Media Housekeeper</text>
+<rect x="505" y="475" width="250" height="40" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="500" text-anchor="middle" font-weight="bold">command line, no network port</text>
+<rect x="1100" y="130" width="290" height="110" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M1368,136 h14 v14 h-14 z M1364,138 h8 v3 h-8 z M1364,144 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1245.0" y="173" text-anchor="middle" font-weight="bold">Containers: Immich</text>
+<text x="1245.0" y="190" text-anchor="middle" font-size="13">Media Presenter</text>
+<text x="1245.0" y="207" text-anchor="middle" font-size="13">own database, no extra rights</text>
+<rect x="1100" y="290" width="290" height="110" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M1368,296 h14 v14 h-14 z M1364,298 h8 v3 h-8 z M1364,304 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1245.0" y="333" text-anchor="middle" font-weight="bold">Containers: PhotoPrism</text>
+<text x="1245.0" y="350" text-anchor="middle" font-size="13">Media Presenter</text>
+<text x="1245.0" y="367" text-anchor="middle" font-size="13">own database, no extra rights</text>
+<rect x="1100" y="450" width="290" height="80" fill="#ffffff" stroke="black" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M1368,456 h14 v14 h-14 z M1364,458 h8 v3 h-8 z M1364,464 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1245.0" y="486" text-anchor="middle" font-weight="bold">Containers: web page, Analyzer</text>
+<text x="1245.0" y="504" text-anchor="middle" font-size="13">later, without rights</text>
+<rect x="480" y="600" width="910" height="130" fill="#f7f7f7" stroke="gray" stroke-width="1.3"/>
+<text x="935.0" y="622" text-anchor="middle" font-weight="bold">Local disk of the VM</text>
+<path d="M505,649 v57 a125.0,9 0 0 0 250,0 v-57" fill="#fff2cc" stroke="black" stroke-width="1.3"/><ellipse cx="630.0" cy="649" rx="125.0" ry="9" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<text x="630.0" y="679" text-anchor="middle" font-weight="bold">photo index</text>
+<text x="630.0" y="696" text-anchor="middle" font-size="13">SQLite: IDs, names, journal</text>
+<path d="M785,649 v57 a140.0,9 0 0 0 280,0 v-57" fill="#fff2cc" stroke="black" stroke-width="1.3"/><ellipse cx="925.0" cy="649" rx="140.0" ry="9" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<text x="925.0" y="679" text-anchor="middle" font-weight="bold">names layers</text>
+<text x="925.0" y="696" text-anchor="middle" font-size="13">one per app, no picture data</text>
+<path d="M1095,649 v57 a135.0,9 0 0 0 270,0 v-57" fill="#ffffff" stroke="black" stroke-width="1.3"/><ellipse cx="1230.0" cy="649" rx="135.0" ry="9" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="1230.0" y="679" text-anchor="middle" font-weight="bold">write layers</text>
+<text x="1230.0" y="696" text-anchor="middle" font-size="13">one per app</text>
+<path d="M55,790 L55,170 L70,170" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="75" y="250" font-size="13">Write</text>
+<path d="M340,170 L480,170" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="345" y="160" font-size="13">Read, then delete</text>
+<path d="M480,350 L340,350" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="372" y="342" font-size="13">Read / Write</text>
+<path d="M480,480 L340,480" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<path d="M780,185 L1100,185" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="880" y="177" font-size="13">view (mount)</text>
+<path d="M780,345 L1100,345" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="880" y="337" font-size="13">view (mount)</text>
+<path d="M630,530 L630,600" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="640" y="570" font-size="13">Read / Write</text>
+<path d="M505,680 L340,680" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="372" y="672" font-size="13">regular dump</text>
+<path d="M1100,490 L780,490" fill="none" stroke="black" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="895" y="482" font-size="13">local socket</text>
+<rect x="400" y="855" width="22" height="16" fill="#fff2cc" stroke="black" stroke-width="1.3"/><text x="430" y="868" font-size="13">new in this design</text>
+<rect x="600" y="855" width="22" height="16" fill="#dae8fc" stroke="black" stroke-width="1.3"/><text x="630" y="868" font-size="13">originals, never written by an app</text>
+<rect x="890" y="855" width="22" height="16" fill="#ffffff" stroke="black" stroke-width="1.3" stroke-dasharray="4 3"/><text x="920" y="868" font-size="13">dashed: later</text>
+</svg>

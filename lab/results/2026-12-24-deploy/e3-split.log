@@ -1,0 +1,33 @@
+-- device with propagation=rslave
+Device dep-rslave added to pgb-lxc
+-- device with propagation=private
+Device dep-private added to pgb-lxc
+
+== first mount after the container got the directory
+generation 1, views mounted, 0.06 s: nothing from the apps
+rslave: [2024]
+private: [2024]
+
+== app user in the container
+-rw-r--r-- 1 1000 1000 18 Dec 24 20:44 p1.jpg
+delete ok
+rename ok
+upload ok
+
+== renewal from the host, container running
+generation 2, views swapped, 0.22 s: {'trash': [('a', '2024/p1.jpg')], 'ingest': [('a', '2024/up.jpg')]}
+other.jpg
+p3.jpg
+up.jpg
+photo 2, original
+new
+/srv/pglab/nasdisk/ext4/dep/originals/2024: p2.jpg p3.jpg up.jpg  /srv/pglab/nasdisk/ext4/dep/trash/000002/2024: p1.jpg 
+
+== container restarted
+other.jpg
+p3.jpg
+up.jpg
+generation 3, views swapped, 0.06 s: nothing from the apps
+other.jpg
+p3.jpg
+up.jpg

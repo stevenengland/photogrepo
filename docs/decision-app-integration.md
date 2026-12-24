@@ -1,8 +1,8 @@
 # Decision: how apps get the master repo
 
-Status: **provisional recommendation after VM lab blocks A to D and the tests of live operation and rclone (23.12.2026).**
-Blocks F to I are open, block E ran only as compressed soaks.
-The owner decides. Everything cited here was run on the lab VM; the evidence is under `lab/results/`.
+Status: **the owner chose this as the design for now (24.12.2026)**: overlay view per app, own names per app, live renewal, photogrepo mounts the views.
+The design itself is in [architecture.md](architecture.md); this document holds the reasons and the comparison. Where the two differ,
+architecture.md counts. Blocks F to I are open, block E ran only as compressed soaks. Everything cited here was run on the lab VM; the evidence is under `lab/results/`.
 
 > **Correction, 23.12.2026, later the same day.** The reconciler version used for blocks C and D (commit
 > b546818) could finally lose a file in two cases that did not occur in those runs: the same path trashed
@@ -11,7 +11,22 @@ The owner decides. Everything cited here was run on the lab VM; the evidence is 
 > (`lab/results/2026-12-23-conflicts/`, `lab/results/2026-12-23-reconciler/`). The view itself was not
 > involved: no app could reach an original.
 
-## Recommendation
+## What changed since the first recommendation
+
+The first recommendation was option A with the view mounted **by Docker as a volume**, and apps stopped for every refresh. The design now is A with the view
+mounted **by the photogrepo container** and passed on to running apps (the mechanism of option D), because only that allows a renewal in less than a
+second. Block B had rejected D for three silent failures. They are answered like this:
+
+| Failure in block B | Now | State |
+|---|---|---|
+| wrong start order gives an empty library | apps have `restart: "no"`, photogrepo starts them after checking the view | policy tested, starting them is to be built |
+| an app with a plain bind keeps the old view | the service checks the propagation of every app's mount before a renewal | to be built |
+| two mounts on one write layer | every renewal has its own, new write layer; one process mounts | tested |
+
+The mount option `redirect_dir=nofollow` below is right for the lab's Docker volumes, but wrong for the design: new kernels refuse it together with names
+layers. Evidence: `lab/results/2026-12-24-deploy/RESULTS.md`.
+
+## Recommendation of 23.12.2026
 
 Give each app its own **kernel overlayfs view, mounted by Docker as a volume of type `overlay`**: the
 master read-only below, a local write layer per app above, and a service that carries the write layers into the master
@@ -51,7 +66,7 @@ the running container, on a fresh master mount (NFS, SMB) or after `rc vfs/refre
 
 Editable source: `docs/repo-design.drawio`. The boxes are those of the original architecture diagram.
 
-**Proposal, tested as a prototype (24.12.2026):** an app's rename stays in that app and never changes the master. Every photo has an ID, every
+**Decided for now by the owner, tested as a prototype (24.12.2026):** an app's rename stays in that app and never changes the master. Every photo has an ID, every
 app a name table, and a layer of data-less entries between the write layer and the master shows the app its own names. This also protects Immich
 from renames in the master: in the test it kept asset, favourite, albums and person in all cases. Policy per app: `stable` (Immich) or `follow`
 (PhotoPrism). An app's name reaches the master only on request (`adopt`). Evidence and what is still open:
@@ -155,7 +170,7 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 | 4 | Immich's internal upload folder is ingested to `originals/eingang/immich/`, excluded from Immich's external library | Immich keeps its own copy; without the exclusion it would hold each upload twice |
 | 5 | Sidecars written by an app stay in its write layer; a copy goes to `meta/<app>/` | the app keeps working on its own sidecar; other apps do not get foreign sidecars |
 | 6 | Modified media stays in the write layer; a copy goes to `derived/<hash>/`; the original is untouched. Exercised in the live tests by writing files, not with an app's own editor | criterion 1 |
-| 7 | A rename in an app is followed in the master. **Proposal: replace by names per app** (see above): the new name stays in that app, `adopt` takes it into the master on request | following keeps app and master alike, but one app then reorganises the archive for all, and Immich loses favourite and albums of the photo |
+| 7 | A rename in an app is followed in the master. **Replaced by names per app, decided for now by the owner 24.12.2026** (see above): the new name stays in that app, `adopt` takes it into the master on request | following keeps app and master alike, but one app then reorganises the archive for all, and Immich loses favourite and albums of the photo |
 | 8 | A delete in one app moves the file to `trash/<cycle>/` for all apps | rules in #27 |
 | 9 | More than 50 delete requests in one cycle need confirmation | guards against an app that lost its library |
 | 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry. `ON_CONFLICT=manual\|keep\|delete`, default `manual`, with commands to list and decide | rules in #27; **toggle and default confirmed by the owner** |
@@ -167,7 +182,7 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 
 1. **A dead master mount** (condition 6). rclone was killed while the apps ran; NFS and SMB failing during a scan were not tested.
 2. SMB as the lower: 46 to 48 of 48 cases right after a renewal, so not fully reliable.
-3. Unprivileged LXC on NFS needs file ownership inside the container's uid range.
+3. Unprivileged LXC on NFS needs file ownership inside the container's uid range. Solved by names layers in the test with rclone; NFS not tested again.
 4. `docker run -v <name>` on a missing volume creates an empty plain volume without a word.
 5. Renames lose favourite and albums in Immich (see above).
 6. Unresolved conflicts accumulate until someone decides them (`cycle.sh conflicts`, `cycle.sh decide`).
