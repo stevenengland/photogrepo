@@ -1,0 +1,78 @@
+names.py, seed 1, master on local, xattr trusted: 100 rounds in 11 s, 281 operations, 84 photos living, FAILURES: 0; pass 38 ms median
+  app conflict 15, app copy 14, app delete 20, app edit 21, app move 14, app mvdir 4, app rename 36, app renameedit 24, app sidecar 15, app touch 13, app upload 22, master add 18, master back 7, master delete 8, master move 5, master rename 17, master rendir 7, master replace 10, master reuse 11, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 10, master on local, xattr trusted: 100 rounds in 14 s, 321 operations, 79 photos living, FAILURES: 0; pass 49 ms median
+  app conflict 14, app copy 15, app delete 14, app edit 22, app move 21, app mvdir 2, app rename 46, app renameedit 18, app sidecar 27, app touch 17, app upload 22, master add 21, master back 6, master delete 20, master move 5, master rename 24, master rendir 7, master replace 11, master reuse 9
+  [rc=0]
+names.py, seed 11, master on local, xattr trusted: 100 rounds in 15 s, 290 operations, 97 photos living, FAILURES: 0; pass 52 ms median
+  app conflict 16, app copy 20, app delete 13, app edit 12, app move 18, app mvdir 1, app rename 34, app renameedit 16, app sidecar 14, app touch 27, app upload 21, master add 24, master back 8, master delete 17, master move 6, master rename 12, master rendir 9, master replace 8, master reuse 14
+  [rc=0]
+names.py, seed 12, master on local, xattr trusted: 100 rounds in 14 s, 277 operations, 83 photos living, FAILURES: 0; pass 50 ms median
+  app conflict 12, app copy 15, app delete 13, app edit 12, app move 30, app mvdir 2, app rename 37, app renameedit 26, app sidecar 16, app touch 13, app upload 12, master add 21, master back 8, master delete 7, master move 14, master rename 17, master rendir 6, master replace 9, master reuse 7
+  [rc=0]
+names.py, seed 13, master on local, xattr trusted: 100 rounds in 13 s, 269 operations, 78 photos living, FAILURES: 0; pass 44 ms median
+  app conflict 15, app copy 18, app delete 18, app edit 11, app move 16, app mvdir 5, app rename 32, app renameedit 22, app sidecar 17, app touch 12, app upload 11, master add 20, master back 6, master delete 9, master move 9, master rename 22, master rendir 7, master replace 9, master reuse 10, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 14, master on local, xattr trusted: 100 rounds in 13 s, 253 operations, 92 photos living, FAILURES: 0; pass 48 ms median
+  app conflict 14, app copy 15, app delete 12, app edit 16, app move 13, app mvdir 2, app rename 28, app renameedit 24, app sidecar 13, app touch 14, app upload 17, master add 23, master back 5, master delete 9, master move 5, master rename 16, master rendir 5, master replace 9, master reuse 13
+  [rc=0]
+names.py, seed 15, master on local, xattr trusted: 100 rounds in 12 s, 279 operations, 80 photos living, FAILURES: 0; pass 41 ms median
+  app conflict 11, app copy 18, app delete 23, app edit 16, app move 13, app mvdir 3, app rename 39, app renameedit 12, app sidecar 13, app touch 17, app upload 8, master add 26, master back 12, master delete 8, master move 11, master rename 19, master rendir 13, master replace 10, master reuse 7
+  [rc=0]
+names.py, seed 16, master on local, xattr trusted: 100 rounds in 13 s, 274 operations, 102 photos living, FAILURES: 0; pass 44 ms median
+  app conflict 14, app copy 14, app delete 6, app edit 15, app move 18, app mvdir 6, app rename 40, app renameedit 14, app sidecar 12, app touch 16, app upload 14, master add 24, master back 11, master delete 10, master move 8, master rename 23, master rendir 7, master replace 7, master reuse 15
+  [rc=0]
+names.py, seed 17, master on local, xattr trusted: 100 rounds in 13 s, 280 operations, 78 photos living, FAILURES: 0; pass 46 ms median
+  app conflict 19, app copy 13, app delete 20, app edit 14, app move 19, app mvdir 6, app rename 31, app renameedit 14, app sidecar 24, app touch 18, app upload 17, master add 20, master back 8, master delete 9, master move 6, master rename 20, master rendir 8, master replace 5, master reuse 9
+  [rc=0]
+names.py, seed 18, master on local, xattr trusted: 100 rounds in 13 s, 292 operations, 90 photos living, FAILURES: 0; pass 47 ms median
+  app conflict 13, app copy 21, app delete 17, app edit 20, app move 11, app rename 38, app renameedit 15, app sidecar 18, app touch 17, app upload 20, master add 18, master back 8, master delete 12, master move 11, master rename 22, master rendir 10, master replace 9, master reuse 12
+  [rc=0]
+names.py, seed 2, master on local, xattr trusted: 100 rounds in 10 s, 252 operations, 67 photos living, FAILURES: 0; pass 34 ms median
+  app conflict 14, app copy 20, app delete 21, app edit 16, app move 17, app mvdir 3, app rename 21, app renameedit 14, app sidecar 15, app touch 17, app upload 13, master add 13, master back 6, master delete 11, master move 11, master rename 14, master rendir 8, master replace 11, master reuse 7, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 3, master on local, xattr trusted: 100 rounds in 10 s, 270 operations, 65 photos living, FAILURES: 0; pass 33 ms median
+  app conflict 12, app copy 16, app delete 18, app edit 23, app move 13, app mvdir 6, app rename 35, app renameedit 15, app sidecar 12, app touch 13, app upload 9, master add 22, master back 7, master delete 17, master move 11, master rename 10, master rendir 11, master replace 14, master reuse 6, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 4, master on local, xattr trusted: 100 rounds in 11 s, 270 operations, 91 photos living, FAILURES: 0; pass 36 ms median
+  app conflict 15, app copy 14, app delete 15, app edit 18, app move 14, app mvdir 3, app rename 30, app renameedit 13, app sidecar 19, app touch 18, app upload 19, master add 24, master back 5, master delete 6, master move 8, master rename 19, master rendir 7, master replace 13, master reuse 10, numbered name because the plain one belonged to another photo 2
+  [rc=0]
+names.py, seed 5, master on local, xattr trusted: 100 rounds in 11 s, 269 operations, 88 photos living, FAILURES: 0; pass 37 ms median
+  app conflict 16, app copy 18, app delete 16, app edit 14, app move 22, app rename 38, app renameedit 10, app sidecar 9, app touch 16, app upload 17, master add 15, master back 7, master delete 9, master move 7, master rename 25, master rendir 7, master replace 7, master reuse 16
+  [rc=0]
+names.py, seed 6, master on local, xattr trusted: 100 rounds in 12 s, 304 operations, 83 photos living, FAILURES: 0; pass 40 ms median
+  app conflict 17, app copy 14, app delete 18, app edit 21, app move 17, app mvdir 8, app rename 39, app renameedit 20, app sidecar 21, app touch 16, app upload 18, master add 16, master back 15, master delete 10, master move 12, master rename 23, master rendir 5, master replace 6, master reuse 8
+  [rc=0]
+names.py, seed 7, master on local, xattr trusted: 100 rounds in 13 s, 267 operations, 91 photos living, FAILURES: 0; pass 50 ms median
+  app conflict 19, app copy 12, app delete 14, app edit 16, app move 17, app mvdir 2, app rename 28, app renameedit 15, app sidecar 12, app touch 16, app upload 18, master add 24, master back 9, master delete 10, master move 13, master rename 17, master rendir 5, master replace 8, master reuse 12
+  [rc=0]
+names.py, seed 8, master on local, xattr trusted: 100 rounds in 14 s, 275 operations, 96 photos living, FAILURES: 0; pass 49 ms median
+  app conflict 17, app copy 20, app delete 14, app edit 21, app move 14, app mvdir 2, app rename 34, app renameedit 11, app sidecar 13, app touch 16, app upload 12, master add 24, master back 8, master delete 7, master move 9, master rename 24, master rendir 6, master replace 10, master reuse 13
+  [rc=0]
+names.py, seed 9, master on local, xattr trusted: 100 rounds in 15 s, 307 operations, 90 photos living, FAILURES: 0; pass 51 ms median
+  app conflict 14, app copy 22, app delete 19, app edit 12, app move 28, app mvdir 5, app rename 30, app renameedit 21, app sidecar 16, app touch 15, app upload 21, master add 16, master back 10, master delete 12, master move 14, master rename 22, master rendir 9, master replace 9, master reuse 12, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 21, master on nfs4, xattr trusted: 80 rounds in 31 s, 231 operations, 96 photos living, FAILURES: 0; pass 49 ms median
+  app conflict 9, app copy 18, app delete 6, app edit 17, app move 14, app mvdir 1, app rename 26, app renameedit 17, app sidecar 8, app touch 13, app upload 19, master add 16, master back 10, master delete 11, master move 5, master rename 17, master rendir 4, master replace 10, master reuse 10
+  [rc=0]
+names.py, seed 22, master on nfs4, xattr trusted: 80 rounds in 28 s, 239 operations, 86 photos living, FAILURES: 0; pass 51 ms median
+  app conflict 14, app copy 17, app delete 17, app edit 15, app move 14, app mvdir 7, app rename 22, app renameedit 16, app sidecar 13, app touch 12, app upload 12, master add 19, master back 7, master delete 6, master move 3, master rename 22, master rendir 4, master replace 5, master reuse 14
+  [rc=0]
+names.py, seed 23, master on rclone, xattr trusted: 60 rounds in 61 s, 191 operations, 67 photos living, FAILURES: 0; pass 95 ms median
+  app conflict 11, app copy 9, app delete 14, app edit 10, app move 8, app mvdir 3, app rename 26, app renameedit 11, app sidecar 7, app touch 7, app upload 7, master add 15, master back 4, master delete 9, master move 11, master rename 13, master rendir 2, master replace 9, master reuse 15
+  [rc=0]
+names.py, seed 24, master on rclone, xattr trusted: 60 rounds in 62 s, 159 operations, 72 photos living, FAILURES: 0; pass 95 ms median
+  app conflict 6, app copy 10, app delete 4, app edit 9, app move 12, app mvdir 1, app rename 23, app renameedit 11, app sidecar 6, app touch 8, app upload 14, master add 6, master back 8, master delete 6, master move 8, master rename 17, master rendir 4, master replace 2, master reuse 4
+  [rc=0]
+names.py, seed 25, master on local, xattr user: 60 rounds in 5 s, 180 operations, 66 photos living, FAILURES: 0; pass 30 ms median
+  app conflict 6, app copy 12, app delete 13, app edit 9, app move 11, app mvdir 6, app rename 29, app renameedit 14, app sidecar 12, app touch 3, app upload 8, master add 14, master back 8, master delete 8, master move 11, master rename 7, master rendir 3, master replace 1, master reuse 5, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 26, master on nfs4, xattr user: 60 rounds in 16 s, 181 operations, 56 photos living, FAILURES: 0; pass 34 ms median
+  app conflict 10, app copy 8, app delete 12, app edit 10, app move 10, app mvdir 1, app rename 29, app renameedit 15, app sidecar 7, app touch 9, app upload 11, master add 9, master back 8, master delete 11, master move 8, master rename 11, master rendir 3, master replace 6, master reuse 3, numbered name because the plain one belonged to another photo 1
+  [rc=0]
+names.py, seed 27, master on local, xattr user: 60 rounds in 5 s, 166 operations, 58 photos living, FAILURES: 0; pass 28 ms median
+  app conflict 10, app copy 8, app delete 12, app edit 8, app move 11, app mvdir 2, app rename 16, app renameedit 8, app sidecar 14, app touch 8, app upload 9, master add 7, master back 8, master delete 8, master move 8, master rename 7, master rendir 8, master replace 8, master reuse 6
+  [rc=0]
+names.py, seed 28, master on nfs4, xattr trusted: 60 rounds in 17 s, 153 operations, 66 photos living, FAILURES: 0; pass 32 ms median
+  app conflict 6, app copy 5, app delete 6, app edit 7, app move 12, app mvdir 4, app rename 16, app renameedit 9, app sidecar 12, app touch 11, app upload 8, master add 15, master back 5, master delete 4, master move 4, master rename 16, master rendir 6, master replace 4, master reuse 3
+  [rc=0]

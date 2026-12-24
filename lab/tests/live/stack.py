@@ -119,8 +119,8 @@ def start():
     for a in CT: compose(a, "up -d")
     up(); print("both apps run on swappable views over a copy of the master")
 def up():
-    assert until(lambda: sh("curl -fsS -m 2 http://127.0.0.1:2283/api/server/ping", ok=False).find("pong") > 0, 120), "immich"
-    assert until(lambda: sh("curl -fsS -m 2 -o /dev/null -w ok http://127.0.0.1:2342/api/v1/status", ok=False).endswith("ok"), 120), "photoprism"
+    assert until(lambda: sh("curl -fsS -m 2 http://127.0.0.1:2283/api/server/ping", ok=False).find("pong") > 0, 120) is not None, "immich"
+    assert until(lambda: sh("curl -fsS -m 2 -o /dev/null -w ok http://127.0.0.1:2342/api/v1/status", ok=False).endswith("ok"), 120) is not None, "photoprism"
 def stop():
     for a in CT: compose(a, "down -t 30")
     sh("umount -l %s/*/view" % V, ok=False); sh("umount -l %s/*" % GEN, ok=False)

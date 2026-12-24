@@ -45,6 +45,20 @@ How live works: read the write layer, change only the master, then put a new ove
 the running container, on a fresh master mount (NFS, SMB) or after `rc vfs/refresh` (rclone). Evidence for this section and the next:
 `lab/results/2026-12-23-live/RESULTS.md`.
 
+### Names: the master keeps its own, every app may have its own
+
+![Repository design](repo-design.svg)
+
+Editable source: `docs/repo-design.drawio`. The boxes are those of the original architecture diagram.
+
+**Proposal, tested as a prototype (24.12.2026):** an app's rename stays in that app and never changes the master. Every photo has an ID, every
+app a name table, and a layer of data-less entries between the write layer and the master shows the app its own names. This also protects Immich
+from renames in the master: in the test it kept asset, favourite, albums and person in all cases. Policy per app: `stable` (Immich) or `follow`
+(PhotoPrism). An app's name reaches the master only on request (`adopt`). Evidence and what is still open:
+`lab/results/2026-12-24-names/RESULTS.md`.
+
+The rest of this document describes the version without names layers, which is what the lab's reconciler and live service do today.
+
 ### One workflow for all apps
 
 | What happens | In the master | In the other apps |
@@ -141,7 +155,7 @@ Each is implemented in the prototype and can be changed. Collected for the owner
 | 4 | Immich's internal upload folder is ingested to `originals/eingang/immich/`, excluded from Immich's external library | Immich keeps its own copy; without the exclusion it would hold each upload twice |
 | 5 | Sidecars written by an app stay in its write layer; a copy goes to `meta/<app>/` | the app keeps working on its own sidecar; other apps do not get foreign sidecars |
 | 6 | Modified media stays in the write layer; a copy goes to `derived/<hash>/`; the original is untouched. Exercised in the live tests by writing files, not with an app's own editor | criterion 1 |
-| 7 | A rename in an app is followed in the master. **Open, the owner decides.** Proposal: do not follow; the new name stays in that app, photogrepo reports it | following keeps app and master alike, but one app then reorganises the archive for all, and Immich loses favourite and albums of the photo |
+| 7 | A rename in an app is followed in the master. **Proposal: replace by names per app** (see above): the new name stays in that app, `adopt` takes it into the master on request | following keeps app and master alike, but one app then reorganises the archive for all, and Immich loses favourite and albums of the photo |
 | 8 | A delete in one app moves the file to `trash/<cycle>/` for all apps | rules in #27 |
 | 9 | More than 50 delete requests in one cycle need confirmation | guards against an app that lost its library |
 | 10 | A delete in one app against a modification or rename in another is a conflict: nothing applied, both entries kept, journal entry. `ON_CONFLICT=manual\|keep\|delete`, default `manual`, with commands to list and decide | rules in #27; **toggle and default confirmed by the owner** |

@@ -33,6 +33,12 @@ Kurzfassungen stehen als Kommentare in #28, #25, #27 und #29.
 - **Konflikte:** Schalter `ON_CONFLICT=manual|keep|delete`, Standard `manual` (Entscheidung des Besitzers).
 - **`redirect_dir`** bleibt aus: `lab/results/2026-12-23-redirect-dir/RESULTS.md`.
 
+**Dritte Runde, 24.12.2026: eigene Namen je App** (`lab/results/2026-12-24-names/RESULTS.md`, Prototyp `lab/names/names.py`)
+
+- Eine Umbenennung in einer App bleibt in dieser App, der Master ändert sich nicht. Umbenennungen im Master kosten Immich nichts mehr.
+- Schaubild des neuen Aufbaus: `docs/repo-design.svg`, bearbeitbar als `docs/repo-design.drawio`.
+- Noch nicht für echte Fotos: Abbruch mitten im Lauf ungetestet, nicht mit `reconcile.py` und `live.py` verbunden, bei 100.000 Dateien 8 bis 11 s je Lauf.
+
 **Die wichtigsten Befunde**
 
 1. Empfehlung (vorläufig): Kernel-overlayfs als Docker-Volume vom Typ `overlay`, feste Optionen
@@ -83,9 +89,9 @@ Beide Apps laufen auf den normalen Sichten des Labors (NFS, Zyklus), nicht im Li
 **Nächste Schritte**
 
 1. Besitzer: offene Fragen unten beantworten.
-2. Aus `live.py` einen Dienst bauen: gemeinsames Gedächtnis mit `reconcile.py` (sonst werden Uploads doppelt übernommen), Prüfung
+2. Einen Dienst bauen, der `names.py`, `reconcile.py` und `live.py` vereint: ein gemeinsames Gedächtnis, abbruchsicher, Einfrieren nur für den letzten Schritt, Prüfung
    und Erneuerung einer toten Sicht, rclone-Modus, Erkennen fremder Änderungen auf der NAS.
-3. Große Bibliothek: Jeder Durchlauf listet den ganzen Master. Mit 50.000 bis 100.000 Dateien messen.
+3. Kernel auf dem Proxmox-Host prüfen (`names::master` lief hier auf 7.0) und in einem echten unprivilegierten LXC-Container testen.
 4. Block F: Copy-up-Kosten großer Dateien (Video). Block G: Core-Prototyp auf NFS und SMB.
 5. Block H: volle Schreibschicht, Stromausfall, NFS/SMB weg während eines Scans.
    **Vorher den Besitzer um einen Proxmox-Snapshot bitten.**
@@ -93,10 +99,10 @@ Beide Apps laufen auf den normalen Sichten des Labors (NFS, Zyklus), nicht im Li
 
 **Offene Fragen an den Besitzer**
 
-1. Sollen Umbenennungen einer App in den Master übernommen werden? Heute ja. Vorschlag: nein, nur melden.
+1. Eigene Namen je App übernehmen? Dann ändert eine App-Umbenennung den Master nur noch auf Wunsch (`adopt`). Vorschlag: ja, Immich `stable`, PhotoPrism `follow`.
 2. Der Konflikt um `2023/07/IMG_0140.jpg`: behalten oder löschen?
-3. Soll photogrepo Favorit und Alben in Immich nach einer Umbenennung per API nachziehen? Ging in 3 von 3 Fällen, wäre der
-   einzige app-spezifische Code.
+
+Mit eigenen Namen je App entfällt die frühere Frage, ob photogrepo Favorit und Alben in Immich per API nachziehen soll.
 
 Beantwortet: so schnell wie möglich statt nur bei der nächsten Auffrischung; Mount-Typ offen, im Heimlabor rclone; Konflikte per Schalter,
 Standard von Hand.

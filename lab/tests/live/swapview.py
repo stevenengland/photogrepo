@@ -17,7 +17,7 @@ def swap(target, lower, upper, work, opts=OPTS):
         subprocess.run(["mount", "-t", "overlay", "overlay", "-o", data, target], check=True); return "mounted"
     fs = sc(430, b"overlay", 1)                                   # fsopen(FSOPEN_CLOEXEC)
     for kv in data.split(","):
-        k, v = kv.split("=", 1); sc(431, fs, 1, k.encode(), v.encode(), 0)    # fsconfig(SET_STRING)
+        k, eq, v = kv.partition("="); sc(431, fs, 1 if eq else 0, k.encode(), v.encode() if eq else None, 0)    # fsconfig(SET_STRING or SET_FLAG)
     sc(431, fs, 6, None, None, 0); m = sc(432, fs, 1, 0)          # CMD_CREATE, fsmount
     sc(429, m, b"", -100, target.encode(), 0x4 | 0x200)           # move_mount(F_EMPTY_PATH | BENEATH)
     os.close(m); os.close(fs)

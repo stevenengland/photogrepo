@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 890" width="1460" height="890" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<title>photogrepo: repository design with names per app</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="black"/></marker></defs>
+<rect width="1460" height="890" fill="#ffffff"/>
+<rect x="400" y="190" width="640" height="270" fill="#f7f7f7" stroke="gray" stroke-width="1.3"/>
+<text x="720.0" y="212" text-anchor="middle" font-weight="bold">Derived Virtual Media Repository</text><text x="720.0" y="230" text-anchor="middle" font-size="13">(one view per app)</text>
+<rect x="40" y="40" width="230" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M248,46 h14 v14 h-14 z M244,48 h8 v3 h-8 z M244,54 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="155.0" y="82" text-anchor="middle" font-weight="bold">Media Source</text>
+<text x="155.0" y="98" text-anchor="middle" font-size="13">phones, cameras</text>
+<rect x="40" y="210" width="230" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M248,216 h14 v14 h-14 z M244,218 h8 v3 h-8 z M244,224 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="155.0" y="260" text-anchor="middle" font-weight="bold">Media Collector</text>
+<rect x="40" y="380" width="230" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M248,386 h14 v14 h-14 z M244,388 h8 v3 h-8 z M244,394 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="155.0" y="422" text-anchor="middle" font-weight="bold">Media Consumption Area</text>
+<text x="155.0" y="438" text-anchor="middle" font-size="13">new files, unchecked</text>
+<rect x="40" y="590" width="230" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M248,596 h14 v14 h-14 z M244,598 h8 v3 h-8 z M244,604 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="155.0" y="632" text-anchor="middle" font-weight="bold">Media Consumer</text>
+<text x="155.0" y="648" text-anchor="middle" font-size="13">check, hash, give the photo an ID</text>
+<rect x="420" y="40" width="280" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M678,46 h14 v14 h-14 z M674,48 h8 v3 h-8 z M674,54 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="560.0" y="82" text-anchor="middle" font-weight="bold">Media Presenter: Immich</text>
+<text x="560.0" y="98" text-anchor="middle" font-size="13">keeps its names (stable)</text>
+<rect x="740" y="40" width="280" height="90" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<path d="M998,46 h14 v14 h-14 z M994,48 h8 v3 h-8 z M994,54 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="880.0" y="82" text-anchor="middle" font-weight="bold">Media Presenter: PhotoPrism</text>
+<text x="880.0" y="98" text-anchor="middle" font-size="13">follows the master (follow)</text>
+<rect x="420" y="255" width="280" height="75" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="560.0" y="289" text-anchor="middle" font-weight="bold">Write layer</text>
+<text x="560.0" y="306" text-anchor="middle" font-size="13">what Immich deletes, adds, edits</text>
+<rect x="740" y="255" width="280" height="75" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="880.0" y="289" text-anchor="middle" font-weight="bold">Write layer</text>
+<text x="880.0" y="306" text-anchor="middle" font-size="13">what PhotoPrism deletes, adds, edits</text>
+<rect x="420" y="350" width="280" height="90" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<text x="560.0" y="383" text-anchor="middle" font-weight="bold">Names layer</text>
+<text x="560.0" y="400" text-anchor="middle" font-size="13">Immich&#x27;s name for each photo ID,</text>
+<text x="560.0" y="417" text-anchor="middle" font-size="13">pointer into the master, no data</text>
+<rect x="740" y="350" width="280" height="90" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<text x="880.0" y="383" text-anchor="middle" font-weight="bold">Names layer</text>
+<text x="880.0" y="400" text-anchor="middle" font-size="13">PhotoPrism&#x27;s name for each photo ID,</text>
+<text x="880.0" y="417" text-anchor="middle" font-size="13">pointer into the master, no data</text>
+<rect x="400" y="550" width="640" height="250" fill="#f7f7f7" stroke="gray" stroke-width="1.3"/>
+<text x="720.0" y="572" text-anchor="middle" font-weight="bold">Media Repository</text>
+<rect x="420" y="590" width="600" height="80" fill="#dae8fc" stroke="black" stroke-width="1.3"/>
+<text x="720.0" y="618" text-anchor="middle" font-weight="bold">originals/</text>
+<text x="720.0" y="635" text-anchor="middle" font-size="13">one file per photo, the master&#x27;s own name</text>
+<text x="720.0" y="652" text-anchor="middle" font-size="13">no app can write here</text>
+<path d="M420,699 v72 a110.0,9 0 0 0 220,0 v-72" fill="#fff2cc" stroke="black" stroke-width="1.3"/><ellipse cx="530.0" cy="699" rx="110.0" ry="9" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<text x="530.0" y="728" text-anchor="middle" font-weight="bold">Photo index</text>
+<text x="530.0" y="745" text-anchor="middle" font-size="13">ID, master name, hash,</text>
+<text x="530.0" y="762" text-anchor="middle" font-size="13">names per app, journal</text>
+<path d="M660,699 v72 a55.0,9 0 0 0 110,0 v-72" fill="#ffffff" stroke="black" stroke-width="1.3"/><ellipse cx="715.0" cy="699" rx="55.0" ry="9" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="715.0" y="745" text-anchor="middle" font-weight="bold">trash/</text>
+<path d="M785,699 v72 a55.0,9 0 0 0 110,0 v-72" fill="#ffffff" stroke="black" stroke-width="1.3"/><ellipse cx="840.0" cy="699" rx="55.0" ry="9" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="840.0" y="728" text-anchor="middle" font-weight="bold">derived/</text>
+<text x="840.0" y="745" text-anchor="middle" font-size="13">edited</text>
+<text x="840.0" y="762" text-anchor="middle" font-size="13">versions</text>
+<path d="M910,699 v72 a55.0,9 0 0 0 110,0 v-72" fill="#ffffff" stroke="black" stroke-width="1.3"/><ellipse cx="965.0" cy="699" rx="55.0" ry="9" fill="#ffffff" stroke="black" stroke-width="1.3"/>
+<text x="965.0" y="736" text-anchor="middle" font-weight="bold">meta/</text>
+<text x="965.0" y="754" text-anchor="middle" font-size="13">sidecars</text>
+<rect x="1170" y="250" width="250" height="190" fill="#fff2cc" stroke="black" stroke-width="1.3"/>
+<path d="M1398,256 h14 v14 h-14 z M1394,258 h8 v3 h-8 z M1394,264 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1295.0" y="308" text-anchor="middle" font-weight="bold">Reconciler</text>
+<text x="1295.0" y="324" text-anchor="middle" font-size="13">reads what the apps did,</text>
+<text x="1295.0" y="342" text-anchor="middle" font-size="13">applies deletes and uploads,</text>
+<text x="1295.0" y="358" text-anchor="middle" font-size="13">keeps app renames in the</text>
+<text x="1295.0" y="376" text-anchor="middle" font-size="13">name table, builds the</text>
+<text x="1295.0" y="392" text-anchor="middle" font-size="13">names layers</text>
+<rect x="1170" y="560" width="250" height="80" fill="#ffffff" stroke="black" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M1398,566 h14 v14 h-14 z M1394,568 h8 v3 h-8 z M1394,574 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1295.0" y="596" text-anchor="middle" font-weight="bold">Media Housekeeper</text>
+<text x="1295.0" y="614" text-anchor="middle" font-size="13">trash expiry, checks, backup</text>
+<rect x="1170" y="710" width="250" height="80" fill="#ffffff" stroke="black" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M1398,716 h14 v14 h-14 z M1394,718 h8 v3 h-8 z M1394,724 h8 v3 h-8 z" fill="#fff" stroke="black" stroke-width="1.3"/>
+<text x="1295.0" y="755" text-anchor="middle" font-weight="bold">Media Analyzer</text>
+<path d="M155,130 L155,210" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="165" y="175" font-size="13">Push</text>
+<path d="M155,300 L155,380" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="165" y="345" font-size="13">Write</text>
+<path d="M155,470 L155,590" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="165" y="535" font-size="13">Read</text>
+<path d="M270,630 L420,630" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="300" y="622" font-size="13">Write</text>
+<path d="M560,130 L560,255" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="570" y="165" font-size="13">Read / Write</text>
+<path d="M880,130 L880,255" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="890" y="165" font-size="13">Read / Write</text>
+<path d="M560,590 L560,440" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="570" y="505" font-size="13">picture data, read only</text>
+<path d="M880,590 L880,440" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="890" y="505" font-size="13">picture data, read only</text>
+<path d="M1040,290 L1170,290" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1058" y="282" font-size="13">Read changes</text>
+<path d="M1170,395 L1040,395" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1066" y="387" font-size="13">Build names</text>
+<path d="M1215,440 L1215,505 L1105,505 L1105,600 L1040,600" fill="none" stroke="black" stroke-width="1.3" marker-end="url(#a)"/>
+<text x="1115" y="497" font-size="13">Apply</text>
+<path d="M1170,625 L1040,625" fill="none" stroke="black" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<path d="M1295,640 L1295,710" fill="none" stroke="black" stroke-width="1.3" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<rect x="400" y="840" width="22" height="16" fill="#fff2cc" stroke="black" stroke-width="1.3"/><text x="430" y="853" font-size="13">new in this design</text>
+<rect x="600" y="840" width="22" height="16" fill="#dae8fc" stroke="black" stroke-width="1.3"/><text x="630" y="853" font-size="13">originals, never written by an app</text>
+<rect x="890" y="840" width="22" height="16" fill="#ffffff" stroke="black" stroke-width="1.3" stroke-dasharray="4 3"/><text x="920" y="853" font-size="13">dashed: not built yet</text>
+</svg>

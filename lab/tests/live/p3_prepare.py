@@ -3,7 +3,7 @@
 from stack import *
 PROBES = {k: "2025/06/PORTRAIT_%s.jpg" % v for k, v in dict(m_rename="01_2", m_move="01_3", m_replace="01_4", m_delete="01_5", i_delete="02_1", p_delete="02_2", p_rename="02_3", m_touchmeta="03_1", p_meta="03_2", i_meta="03_3", m_gone_back="03_4", m_expire="03_5", m_ex_moved="05_2", keep="05_1").items()}
 PROBES.update(m_rendir0="2024/05/IMG_0212.jpg", m_rendir1="2024/05/IMG_0213.jpg")
-if __name__ == "__main__":
+def prepare():
     for a in immich.call("GET", "/albums")[1]: a["albumName"] == "live-probes" and immich.call("DELETE", "/albums/" + a["id"])
     s, al = immich.call("POST", "/albums", dict(albumName="live-probes")); assert s == 201, al
     for a in pp.call("GET", "/api/v1/albums?count=100&type=album")[1]: a["Title"] == "live-probes" and pp.call("DELETE", "/api/v1/albums/" + a["UID"])
@@ -18,4 +18,6 @@ if __name__ == "__main__":
         s, r = pp.call("POST", "/api/v1/albums/%s/photos" % pal, dict(photos=[u])); assert s in (200, 201), r
     im_wait(); time.sleep(3)
     for k, p in PROBES.items(): print("%-12s %s\n   immich     %s\n   photoprism %s" % (k, p, im_state(p), pp_state(p)))
+if __name__ == "__main__":
+    prepare()
     f, d = refresh(L()); print("first refresh: apps frozen %.2f s; %s" % (f, {k: len(v) for k, v in d.items() if v}))

@@ -1,0 +1,15 @@
+p1 and p2 were read, then rclone is killed
+listed: 6 of 6
+  p1: Stale file handle
+  p2: Stale file handle
+  p3: stat ok, 8 bytes
+  p4: stat ok, 8 bytes
+  p5: stat ok, 8 bytes
+  p6: stat ok, 8 bytes
+after drop_caches=2
+  p1: stat ok, 8 bytes
+  p2: stat ok, 8 bytes
+  p3: stat ok, 8 bytes
+  p4: stat ok, 8 bytes
+  p5: stat ok, 8 bytes
+  p6: stat ok, 8 bytes

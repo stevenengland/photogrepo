@@ -1,0 +1,16 @@
+
+### master: delete a photo, then another picture gets its name
+  [pass and swap: 0.28 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  after the delete: Immich visible False
+  [pass and swap: 0.28 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  Immich shows the new picture as 2025/06/PORTRAIT_03_4 (2).jpg
+    id=db1a0be7 fav=False albums=0 people=['a06472'] desc='' rating=None
+  the old name in Immich: visible False
+  PhotoPrism: 2025/06/PORTRAIT_03_4 (2).jpg
+    uid=ptqjibbb9i3mxxpq fav=0 albums=0 people=['BSG4X6'] title='PORTRAIT / 2026' caption=''
+
+### the deleted photo comes back, under yet another name
+  [pass and swap: 0.30 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  Immich, at its old name                                    SAME  id=da921e08 fav=True albums=1 people=['0fd824'] desc='im m_gone_back' rating=4
+  PhotoPrism before: uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp m_gone_back'
+             after:  uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] title='Again / 2025' caption='pp m_gone_back'
