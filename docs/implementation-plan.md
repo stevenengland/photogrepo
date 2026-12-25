@@ -13,6 +13,8 @@ Sizes: S, M, L. There is no L; those were split. Lab paths are paths on the lab 
 | live-R | `lab/results/2026-12-23-live/RESULTS.md` | core-R | `lab/cloud-lab-2026-12-23/core/RESULTS.md` |
 | recon-R | `lab/results/2026-12-23-reconciler/RESULTS.md` | conflicts-R | `lab/results/2026-12-23-conflicts/RESULTS.md` |
 
+See the [PR #31 review and staged rollout](lab-review.md) for proposed safety gates and additional experiments.
+
 ## 1 Overview
 
 | Milestone | Steps | What the owner can do afterwards | Real photos? |

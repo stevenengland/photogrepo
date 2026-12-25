@@ -3,6 +3,8 @@
 Status: **the design for now** (owner, 24.12.2026). How it gets built: [implementation-plan.md](implementation-plan.md). Software structure and defaults marked "provisional" may still change.
 Why this way: [decision-app-integration.md](decision-app-integration.md). Evidence: `lab/results/` on the lab branch.
 
+See the [PR #31 review and staged rollout](lab-review.md) for proposed safety gates and additional experiments.
+
 ## 1 What it does
 
 ![Repository design](repo-design.svg)
