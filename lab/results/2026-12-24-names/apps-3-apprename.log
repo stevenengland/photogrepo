@@ -1,0 +1,38 @@
+
+### PhotoPrism: move and rename a photo (WebDAV)
+  HTTP 201
+  [pass and swap: 0.31 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  master: listing                                            SAME  (273 files)
+  Immich                                                     SAME  id=197a99e3 fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+  PhotoPrism under its own name                              DIFFERENT
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_rename'
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='My Order / 2025' caption='pp p_rename'
+  report: [('2025/my-order/best-of.jpg', '2025/06/PORTRAIT_02_3.jpg')]
+
+### master renames the same photo now; PhotoPrism named it itself, so it keeps its name
+  [pass and swap: 0.24 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  Immich                                                     SAME  id=197a99e3 fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+  PhotoPrism                                                 DIFFERENT
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_rename'
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='My Order / 2025' caption='pp p_rename'
+  master: 2025/06/portrait-from-master.jpg
+
+### adopt: PhotoPrism's name is taken over into the master on request
+  [pass and swap: 0.26 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  master has it: True, old name gone: True
+  Immich                                                     SAME  id=197a99e3 fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+  PhotoPrism                                                 DIFFERENT
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_rename'
+      uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='My Order / 2025' caption='pp p_rename'
+
+### PhotoPrism: rename a directory by WebDAV, then by mv in the container
+  WebDAV: HTTP 403
+  [pass and swap: 0.24 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  master: listing                                            SAME  (273 files)
+  PhotoPrism has 8 of 8 files under the new directory; Immich: 266 in the timeline, 13 offline, 0 in trash | PhotoPrism files: 273 present, 0 missing; photos: 269 of 269 visible
+
+### delete for good, each in the app where the photo has another name than in the master
+  [pass and swap: 0.28 s; {'trash': [('immich', '2025/06/PORTRAIT_01_2-new.jpg')], 'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  Immich deleted 2025/06/PORTRAIT_01_2.jpg: master's 2025/06/PORTRAIT_01_2-new.jpg gone: True, in trash/: ./000008/2025/06/PORTRAIT_01_2-new.jpg, PhotoPrism: absent
+  [pass and swap: 0.35 s; {'trash': [('photoprism', '2025/my-order/best-of.jpg')], 'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  PhotoPrism deleted 2025/my-order/best-of.jpg: gone from the master: True, Immich's 2025/06/PORTRAIT_02_3.jpg: visible False

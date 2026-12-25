@@ -1,0 +1,1391 @@
+1798054916.34 ready, generation 42
+1798054926.33 event 1.21 s ago, pass: {'masked': 2}  master changed
+1798054926.70 refresh done, apps frozen 0.30 s, in the final pass: {}
+1798054926.93 told immich 0.0 s
+1798054936.34 told photoprism 9.4 s
+1798054936.34 cycle finished
+1798054938.55 event 2.22 s ago, pass: {'trash': 2, 'masked': 2} landing 1 
+1798054938.89 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798054939.10 told immich 0.0 s
+1798054940.24 told photoprism 1.1 s
+1798054940.24 cycle finished
+1798054941.23 event 0.99 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798054941.70 refresh done, apps frozen 0.36 s, in the final pass: {}
+1798054941.91 told immich 0.0 s
+1798054942.05 told photoprism 0.1 s
+1798054942.05 cycle finished
+1798054943.04 event 0.99 s ago, pass: {'trash': 1, 'masked': 2}  
+1798054943.64 refresh done, apps frozen 0.39 s, in the final pass: {}
+1798054943.86 told immich 0.0 s
+1798054944.54 told photoprism 0.7 s
+1798054944.54 cycle finished
+1798054946.08 event 1.54 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2} landing 2 
+1798054946.38 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798054946.58 told immich 0.0 s
+1798054948.99 told photoprism 2.4 s
+1798054948.99 cycle finished
+1798054950.17 event 1.18 s ago, pass: {'trash': 2, 'masked': 2}  master changed
+1798054950.40 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798054950.61 told immich 0.0 s
+1798054951.55 told photoprism 0.9 s
+1798054951.55 cycle finished
+1798054952.21 event 0.67 s ago, pass: {'ingest': 1, 'trash': 1, 'rename': 1, 'masked': 2}  master changed
+1798054952.46 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798054952.68 told immich 0.0 s
+1798054954.00 told photoprism 1.3 s
+1798054954.00 cycle finished
+1798054955.37 event 1.37 s ago, pass: {'trash': 2, 'rename': 1, 'masked': 2} landing 1 master changed
+1798054955.66 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798054955.86 told immich 0.0 s
+1798054957.19 told photoprism 1.3 s
+1798054957.19 cycle finished
+1798054957.91 event 0.72 s ago, pass: {'masked': 2}  
+1798054959.99 event 1.05 s ago, pass: {'rename': 1, 'masked': 2} landing 1 master changed
+1798054960.28 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798054960.49 told immich 0.0 s
+1798054962.67 told photoprism 2.2 s
+1798054962.67 cycle finished
+1798054963.70 event 1.04 s ago, pass: {'trash': 2, 'masked': 2}  master changed
+1798054963.96 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798054964.18 told immich 0.0 s
+1798054964.42 told photoprism 0.2 s
+1798054964.42 cycle finished
+1798054965.04 event 0.62 s ago, pass: {'masked': 2}  
+1798054965.99 event 0.69 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 
+1798054966.22 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798054966.42 told immich 0.0 s
+1798054968.30 told photoprism 1.9 s
+1798054968.30 cycle finished
+1798054968.94 event 0.64 s ago, pass: {'ingest': 2, 'masked': 2}  master changed
+1798054969.16 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798054969.38 told immich 0.0 s
+1798054970.67 told photoprism 1.3 s
+1798054970.67 cycle finished
+1798054972.04 event 1.37 s ago, pass: {'trash': 2, 'rename': 1, 'masked': 2} landing 1 master changed
+1798054972.27 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798054972.48 told immich 0.0 s
+1798054973.39 told photoprism 0.9 s
+1798054973.39 cycle finished
+1798054974.06 event 0.68 s ago, pass: {'trash': 2, 'masked': 2}  master changed
+1798054974.27 refresh done, apps frozen 0.13 s, in the final pass: {}
+1798054974.48 told immich 0.0 s
+1798054974.71 told photoprism 0.2 s
+1798054974.71 cycle finished
+1798054975.32 event 0.62 s ago, pass: {'masked': 2}  
+1798054982.95 event 0.62 s ago, pass: {'masked': 2}  master changed
+1798054983.15 refresh done, apps frozen 0.13 s, in the final pass: {}
+1798054983.37 told immich 0.0 s
+1798054983.58 told photoprism 0.2 s
+1798054983.58 cycle finished
+1798054984.20 event 0.62 s ago, pass: {'masked': 2}  
+1798055002.12 event 0.67 s ago, pass: {'masked': 2}  master changed
+1798055002.33 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055002.54 told immich 0.0 s
+1798055024.79 told photoprism 22.3 s
+1798055024.79 cycle finished
+1798055025.61 event 0.82 s ago, pass: {'masked': 2}  
+1798055026.81 event 0.84 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798055027.22 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798055027.43 told immich 0.0 s
+1798055028.88 told photoprism 1.5 s
+1798055028.88 cycle finished
+1798055029.56 event 0.68 s ago, pass: {'masked': 2}  
+1798055030.67 event 0.77 s ago, pass: {'masked': 2}  master changed
+1798055030.92 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798055031.12 told immich 0.0 s
+1798055032.78 told photoprism 1.7 s
+1798055032.78 cycle finished
+1798055034.26 event 1.48 s ago, pass: {'trash': 1, 'masked': 2} landing 1 
+1798055034.52 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798055034.73 told immich 0.0 s
+1798055044.99 told photoprism 10.3 s
+1798055044.99 cycle finished
+1798055046.08 event 1.09 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  master changed
+1798055046.58 refresh done, apps frozen 0.33 s, in the final pass: {}
+1798055046.79 told immich 0.0 s
+1798055048.00 told photoprism 1.2 s
+1798055048.00 cycle finished
+1798055048.81 event 0.80 s ago, pass: {'masked': 2}  
+1798055049.83 event 0.90 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2} landing 1 
+1798055050.14 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798055050.35 told immich 0.0 s
+1798055053.03 told photoprism 2.7 s
+1798055053.03 cycle finished
+1798055053.76 event 0.73 s ago, pass: {'masked': 2}  master changed
+1798055054.08 refresh done, apps frozen 0.23 s, in the final pass: {'ingest': 1}
+1798055054.29 told immich 0.0 s
+1798055055.98 told photoprism 1.7 s
+1798055055.98 cycle finished
+1798055056.73 event 0.75 s ago, pass: {'trash': 1, 'masked': 2} landing 1 master changed
+1798055057.04 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798055057.25 told immich 0.0 s
+1798055058.47 told photoprism 1.2 s
+1798055058.47 cycle finished
+1798055059.17 event 0.70 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798055059.46 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798055059.67 told immich 0.0 s
+1798055060.66 told photoprism 1.0 s
+1798055060.66 cycle finished
+1798055061.48 event 0.82 s ago, pass: {'trash': 1, 'masked': 2}  
+1798055061.83 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798055062.04 told immich 0.0 s
+1798055063.01 told photoprism 1.0 s
+1798055063.01 cycle finished
+1798055063.72 event 0.72 s ago, pass: {'rename': 1, 'masked': 2} landing 1 master changed
+1798055064.03 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798055064.24 told immich 0.0 s
+1798055066.54 told photoprism 2.3 s
+1798055066.54 cycle finished
+1798055067.51 event 0.97 s ago, pass: {'trash': 2, 'masked': 2} landing 1 
+1798055068.05 refresh done, apps frozen 0.37 s, in the final pass: {}
+1798055068.27 told immich 0.0 s
+1798055069.25 told photoprism 1.0 s
+1798055069.25 cycle finished
+1798055070.40 event 1.14 s ago, pass: {'ingest': 1, 'trash': 3, 'masked': 2}  master changed
+1798055070.94 refresh done, apps frozen 0.44 s, in the final pass: {}
+1798055071.15 told immich 0.0 s
+1798055073.83 told photoprism 2.7 s
+1798055073.83 cycle finished
+1798055074.61 event 0.78 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798055074.98 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798055075.19 told immich 0.0 s
+1798055075.36 told photoprism 0.2 s
+1798055075.36 cycle finished
+1798055076.28 event 0.92 s ago, pass: {'masked': 2}  
+1798055078.60 event 1.10 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2} landing 1 
+1798055078.98 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798055079.19 told immich 0.0 s
+1798055088.73 told photoprism 9.5 s
+1798055088.73 cycle finished
+1798055089.50 event 0.77 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798055089.94 refresh done, apps frozen 0.34 s, in the final pass: {}
+1798055090.15 told immich 0.0 s
+1798055090.35 told photoprism 0.2 s
+1798055090.35 cycle finished
+1798055091.08 event 0.72 s ago, pass: {'masked': 2}  
+1798055092.05 event 0.82 s ago, pass: {'derived': 1, 'masked': 2} landing 1 
+1798055092.37 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798055092.58 told immich 0.0 s
+1798055093.75 told photoprism 1.2 s
+1798055093.75 cycle finished
+1798055094.39 event 0.64 s ago, pass: {'masked': 2}  master changed
+1798055094.61 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055094.81 told immich 0.0 s
+1798055094.92 told photoprism 0.1 s
+1798055094.92 cycle finished
+1798055095.56 event 0.64 s ago, pass: {'masked': 2}  
+1798055151.31 event 0.67 s ago, pass: {'masked': 2}  master changed
+1798055151.60 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798055151.81 told immich 0.0 s
+1798055171.66 told photoprism 19.8 s
+1798055171.66 cycle finished
+1798055172.44 event 0.78 s ago, pass: {'masked': 2}  
+1798055173.83 event 0.89 s ago, pass: {'masked': 2} landing 1 
+1798055174.19 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798055174.39 told immich 0.0 s
+1798055175.69 told photoprism 1.3 s
+1798055175.69 cycle finished
+1798055176.36 event 0.68 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798055176.59 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055176.79 told immich 0.0 s
+1798055177.37 told photoprism 0.6 s
+1798055177.37 cycle finished
+1798055178.09 event 0.72 s ago, pass: {'rename': 1, 'masked': 2}  
+1798055178.37 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798055178.58 told immich 0.0 s
+1798055180.48 told photoprism 1.9 s
+1798055180.48 cycle finished
+1798055181.24 event 0.76 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2} landing 1 master changed
+1798055181.63 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798055181.84 told immich 0.0 s
+1798055183.14 told photoprism 1.3 s
+1798055183.14 cycle finished
+1798055183.86 event 0.73 s ago, pass: {'masked': 2}  
+1798055184.62 event 0.75 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798055184.86 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055185.07 told immich 0.0 s
+1798055186.66 told photoprism 1.6 s
+1798055186.66 cycle finished
+1798055187.98 event 1.32 s ago, pass: {'trash': 2, 'masked': 2} landing 2 
+1798055188.31 refresh done, apps frozen 0.21 s, in the final pass: {'ingest': 1}
+1798055188.52 told immich 0.0 s
+1798055190.03 told photoprism 1.5 s
+1798055190.03 cycle finished
+1798055190.92 event 0.89 s ago, pass: {'masked': 2} landing 1 master changed
+1798055191.17 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055191.39 told immich 0.0 s
+1798055193.46 told photoprism 2.1 s
+1798055193.46 cycle finished
+1798055194.17 event 0.71 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798055194.42 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055194.62 told immich 0.0 s
+1798055195.45 told photoprism 0.8 s
+1798055195.45 cycle finished
+1798055196.17 event 0.72 s ago, pass: {'masked': 2}  
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b-6/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b-6/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b-6/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b-6/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/b-6/: Unknown error -1
+Couldn't watch new directory /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/a/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/a/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/a/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x/: Unknown error -1
+Couldn't watch new directory /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x-33/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x-33/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x-33/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x-33/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/x-33/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/trip/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak8/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/b/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/a/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/a/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/a/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/x/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/x/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/x/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/trip/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u84/soak9/: Unknown error -1
+1798055197.66 event 0.99 s ago, pass: {'trash': 80, 'masked': 2}  
+1798055197.94 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798055198.15 told immich 0.0 s
+1798055198.75 told photoprism 0.6 s
+1798055198.75 cycle finished
+1798055199.37 event 0.62 s ago, pass: {'masked': 2}  
+1798055203.39 event 0.63 s ago, pass: {'masked': 2}  master changed
+1798055203.61 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055203.82 told immich 0.0 s
+1798055203.92 told photoprism 0.1 s
+1798055203.92 cycle finished
+1798055204.54 event 0.62 s ago, pass: {'masked': 2}  
+1798055226.73 event 0.80 s ago, pass: {'masked': 2}  master changed
+1798055227.04 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798055227.25 told immich 0.0 s
+1798055236.73 told photoprism 9.5 s
+1798055236.73 cycle finished
+1798055237.55 event 0.82 s ago, pass: {'masked': 2}  
+1798055238.51 event 0.76 s ago, pass: {'masked': 2}  
+1798055239.34 event 0.83 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798055239.71 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798055239.92 told immich 0.0 s
+1798055241.46 told photoprism 1.5 s
+1798055241.46 cycle finished
+1798055242.89 event 1.43 s ago, pass: {'masked': 2}  
+1798055297.89 event 0.68 s ago, pass: {'masked': 2}  master changed
+1798055298.12 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055298.33 told immich 0.0 s
+1798055318.54 told photoprism 20.2 s
+1798055318.54 cycle finished
+1798055319.41 event 0.87 s ago, pass: {'masked': 2}  
+1798055320.74 event 0.83 s ago, pass: {'ingest': 1, 'masked': 2}  
+1798055321.07 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798055321.29 told immich 0.0 s
+1798055322.68 told photoprism 1.4 s
+1798055322.68 cycle finished
+1798055323.55 event 0.87 s ago, pass: {'masked': 2} landing 1 master changed
+1798055323.91 refresh done, apps frozen 0.23 s, in the final pass: {'ingest': 1}
+1798055324.11 told immich 0.0 s
+1798055326.00 told photoprism 1.9 s
+1798055326.00 cycle finished
+1798055326.78 event 0.77 s ago, pass: {'masked': 2} landing 2 master changed
+1798055327.01 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055327.23 told immich 0.0 s
+1798055328.34 told photoprism 1.1 s
+1798055328.34 cycle finished
+1798055329.95 event 1.61 s ago, pass: {'trash': 1, 'rename': 2, 'masked': 2} landing 1 master changed
+1798055330.21 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055330.42 told immich 0.0 s
+1798055332.05 told photoprism 1.6 s
+1798055332.05 cycle finished
+Traceback (most recent call last):
+  File "<repo>/lab/tests/live/daemon.py", line 49, in <module>
+    main()
+    ~~~~^^
+  File "<repo>/lab/tests/live/daemon.py", line 40, in main
+    l = L(); d = l.run(); new = landing(l); act = {k: v for k, v in d.items() if v and k not in ("meta", "masked", "pending")}
+                 ~~~~~^^
+  File "<repo>/lab/tests/live/live.py", line 109, in run
+    def trash(self, app, p, h):
+            ^^^^^^^^^^^^^
+  File "<repo>/lab/tests/live/live.py", line 70, in master
+    if k not in self.cache: self.cache[k] = sha(p)
+    
+  File "<repo>/lab/tests/live/live.py", line 61, in hsh
+    with open(self.cf + ".tmp", "w") as f: json.dump([[k, h] for k, h in self.cache.items() if k[0].startswith(self.orig)], f)
+    ^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/srv/pglab/nas/nfs4-ext4/live-master/originals/soak10/trip/x/p_2_3.jpg'
+1798055542.25 ready, generation 93
+1798055544.16 event 0.97 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  master changed
+1798055544.40 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055544.63 told immich 0.0 s
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak10/b/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak10/a/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak10/trip/x-11/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak10/trip/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak10/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak11/b/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak11/a/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak11/trip/x/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak11/trip/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak11/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak9/b/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak9/a/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak9/trip/x/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak9/trip/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u94/soak9/: Not a directory
+1798055564.59 told photoprism 20.0 s
+1798055564.59 cycle finished
+1798055566.69 event 2.10 s ago, pass: {'trash': 124, 'masked': 2}  
+1798055566.99 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798055567.20 told immich 0.0 s
+1798055567.97 told photoprism 0.8 s
+1798055567.97 cycle finished
+1798055568.85 event 0.88 s ago, pass: {'masked': 2}  
+1798055572.24 event 0.75 s ago, pass: {'masked': 2}  master changed
+1798055572.44 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055572.66 told immich 0.0 s
+1798055572.76 told photoprism 0.1 s
+1798055572.76 cycle finished
+1798055573.48 event 0.71 s ago, pass: {'masked': 2}  
+1798055602.40 event 0.85 s ago, pass: {'masked': 2}  master changed
+1798055602.83 refresh done, apps frozen 0.35 s, in the final pass: {}
+1798055603.03 told immich 0.0 s
+1798055616.74 told photoprism 13.7 s
+1798055616.74 cycle finished
+1798055617.51 event 0.77 s ago, pass: {'masked': 2}  
+1798055707.88 event 0.75 s ago, pass: {'masked': 2}  master changed
+1798055708.18 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798055708.40 told immich 0.0 s
+1798055730.79 told photoprism 22.4 s
+1798055730.79 cycle finished
+1798055731.72 event 0.94 s ago, pass: {'masked': 2}  
+1798055811.48 event 0.79 s ago, pass: {'masked': 2}  master changed
+1798055811.71 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055811.92 told immich 0.0 s
+1798055831.82 told photoprism 19.9 s
+1798055831.82 cycle finished
+1798055832.64 event 0.82 s ago, pass: {'masked': 2}  
+1798055955.61 ready, generation 101
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/b/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/b/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/b/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/b/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/b/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/x/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/x/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/x/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/x/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/trip/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak10/: Unknown error -1
+Couldn't watch new directory /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/a/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/a/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/a/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/trip/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/trip/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/trip/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak11/: Unknown error -1
+Couldn't watch new directory /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/b/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/a/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/a/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/a/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/a/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/x/: Not a directory
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/trip/: Unknown error -1
+Stat failed on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/: Not a directory
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/: Unknown error -1
+Failed to remove watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/: Unknown error -1
+Error removing watch on /srv/pglab/local/ext4/live-apps/photoprism/u101/soak9/: Unknown error -1
+1798055958.11 event 1.26 s ago, pass: {'trash': 120, 'masked': 2}  
+1798055958.32 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798055958.56 told immich 0.0 s
+1798055959.44 told photoprism 0.9 s
+1798055959.45 told immich 0.0 s
+1798055959.45 cycle finished
+1798055960.07 event 0.62 s ago, pass: {'masked': 2}  
+1798055965.54 event 0.62 s ago, pass: {'masked': 2}  master changed
+1798055965.80 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798055966.00 told immich 0.0 s
+1798055966.10 told photoprism 0.1 s
+1798055966.11 told immich 0.0 s
+1798055966.11 cycle finished
+1798055966.79 event 0.68 s ago, pass: {'masked': 2}  
+1798055994.84 event 0.69 s ago, pass: {'masked': 2}  master changed
+1798055995.07 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798055995.29 told immich 0.0 s
+1798056004.50 told photoprism 9.2 s
+1798056004.51 told immich 0.0 s
+1798056004.52 cycle finished
+1798056005.57 event 1.06 s ago, pass: {'masked': 2}  
+1798056011.14 event 1.48 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 
+1798056011.82 refresh done, apps frozen 0.53 s, in the final pass: {}
+1798056012.05 told immich 0.0 s
+1798056015.65 told photoprism 3.6 s
+1798056015.69 told immich 0.0 s
+1798056015.69 cycle finished
+1798056017.20 event 1.52 s ago, pass: {'masked': 2}  master changed
+1798056017.96 refresh done, apps frozen 0.51 s, in the final pass: {}
+1798056018.18 told immich 0.0 s
+1798056020.52 told photoprism 2.3 s
+1798056020.55 told immich 0.0 s
+1798056020.55 cycle finished
+1798056021.84 event 1.29 s ago, pass: {'trash': 1, 'rename': 2, 'masked': 2} landing 1 master changed
+1798056022.60 refresh done, apps frozen 0.59 s, in the final pass: {}
+1798056022.82 told immich 0.0 s
+1798056024.70 told photoprism 1.9 s
+1798056024.71 told immich 0.0 s
+1798056024.71 cycle finished
+1798056025.95 event 1.24 s ago, pass: {'masked': 2}  
+1798056027.04 event 0.97 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056027.55 refresh done, apps frozen 0.36 s, in the final pass: {}
+1798056027.76 told immich 0.0 s
+1798056030.42 told photoprism 2.7 s
+1798056030.44 told immich 0.0 s
+1798056030.44 cycle finished
+1798056032.02 event 1.58 s ago, pass: {'trash': 2, 'masked': 2} landing 2 
+1798056032.55 refresh done, apps frozen 0.39 s, in the final pass: {}
+1798056032.76 told immich 0.0 s
+1798056034.73 told photoprism 2.0 s
+1798056034.75 told immich 0.0 s
+1798056034.75 cycle finished
+1798056035.54 event 0.79 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056035.78 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056035.99 told immich 0.0 s
+1798056036.09 told photoprism 0.1 s
+1798056036.10 told immich 0.0 s
+1798056036.10 cycle finished
+1798056036.91 event 0.81 s ago, pass: {'masked': 2}  
+1798056037.70 event 0.77 s ago, pass: {'masked': 2} landing 1 
+1798056037.92 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798056038.13 told immich 0.0 s
+1798056039.50 told photoprism 1.4 s
+1798056039.51 told immich 0.0 s
+1798056039.51 cycle finished
+1798056040.28 event 0.77 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056040.53 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056040.73 told immich 0.0 s
+1798056041.16 told photoprism 0.4 s
+1798056041.18 told immich 0.0 s
+1798056041.18 cycle finished
+1798056042.32 event 1.15 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056042.57 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056042.78 told immich 0.0 s
+1798056044.04 told photoprism 1.3 s
+1798056044.06 told immich 0.0 s
+1798056044.06 cycle finished
+1798056044.93 event 0.87 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 
+1798056045.20 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056045.42 told immich 0.0 s
+1798056054.76 told photoprism 9.3 s
+1798056054.80 told immich 0.0 s
+1798056054.80 cycle finished
+1798056056.30 event 1.50 s ago, pass: {'rename': 1, 'masked': 2} landing 1 master changed
+1798056056.95 refresh done, apps frozen 0.43 s, in the final pass: {}
+1798056057.16 told immich 0.0 s
+1798056059.81 told photoprism 2.6 s
+1798056059.85 told immich 0.0 s
+1798056059.85 cycle finished
+1798056060.89 event 1.04 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  
+1798056061.50 refresh done, apps frozen 0.40 s, in the final pass: {}
+1798056061.71 told immich 0.0 s
+1798056064.84 told photoprism 3.1 s
+1798056064.85 told immich 0.0 s
+1798056064.85 cycle finished
+1798056066.09 event 1.24 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056066.80 refresh done, apps frozen 0.48 s, in the final pass: {}
+1798056067.04 told immich 0.0 s
+1798056083.65 told photoprism 16.6 s
+1798056083.68 told immich 0.0 s
+1798056083.68 cycle finished
+1798056084.82 event 1.14 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  master changed
+1798056085.57 refresh done, apps frozen 0.57 s, in the final pass: {}
+1798056085.78 told immich 0.0 s
+1798056087.21 told photoprism 1.4 s
+1798056087.24 told immich 0.0 s
+1798056087.24 cycle finished
+1798056088.73 event 1.49 s ago, pass: {'trash': 1, 'masked': 2} landing 1 
+1798056089.52 refresh done, apps frozen 0.60 s, in the final pass: {}
+1798056089.74 told immich 0.0 s
+1798056091.44 told photoprism 1.7 s
+1798056091.45 told immich 0.0 s
+1798056091.45 cycle finished
+1798056092.36 event 0.91 s ago, pass: {'masked': 2}  master changed
+1798056092.79 refresh done, apps frozen 0.30 s, in the final pass: {}
+1798056093.00 told immich 0.0 s
+1798056094.43 told photoprism 1.4 s
+1798056094.45 told immich 0.0 s
+1798056094.45 cycle finished
+1798056095.20 event 0.75 s ago, pass: {'masked': 2}  master changed
+1798056095.54 refresh done, apps frozen 0.24 s, in the final pass: {}
+1798056095.76 told immich 0.0 s
+1798056096.01 told photoprism 0.3 s
+1798056096.04 told immich 0.0 s
+1798056096.04 cycle finished
+1798056096.87 event 0.84 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 
+1798056097.24 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056097.44 told immich 0.0 s
+1798056099.07 told photoprism 1.6 s
+1798056099.09 told immich 0.0 s
+1798056099.09 cycle finished
+1798056100.25 event 1.16 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056100.64 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056100.86 told immich 0.0 s
+1798056103.30 told photoprism 2.4 s
+1798056103.31 told immich 0.0 s
+1798056103.31 cycle finished
+1798056104.36 event 1.04 s ago, pass: {'masked': 2} landing 1 master changed
+1798056105.07 refresh done, apps frozen 0.51 s, in the final pass: {}
+1798056105.28 told immich 0.0 s
+1798056106.69 told photoprism 1.4 s
+1798056106.72 told immich 0.0 s
+1798056106.72 cycle finished
+1798056107.77 event 1.04 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 master changed
+1798056108.16 refresh done, apps frozen 0.28 s, in the final pass: {}
+1798056108.37 told immich 0.0 s
+1798056111.80 told photoprism 3.4 s
+1798056111.83 told immich 0.0 s
+1798056111.83 cycle finished
+1798056113.56 event 1.73 s ago, pass: {'trash': 3, 'rename': 1, 'masked': 2}  
+1798056114.14 refresh done, apps frozen 0.38 s, in the final pass: {}
+1798056114.36 told immich 0.0 s
+1798056117.05 told photoprism 2.7 s
+1798056117.08 told immich 0.0 s
+1798056117.08 cycle finished
+1798056117.85 event 0.78 s ago, pass: {'masked': 2} landing 1 master changed
+1798056118.12 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056118.33 told immich 0.0 s
+1798056118.94 told photoprism 0.6 s
+1798056118.95 told immich 0.0 s
+1798056118.95 cycle finished
+1798056120.07 event 1.12 s ago, pass: {'ingest': 1, 'trash': 2, 'masked': 2}  
+1798056120.30 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056120.51 told immich 0.0 s
+1798056121.25 told photoprism 0.7 s
+1798056121.26 told immich 0.0 s
+1798056121.26 cycle finished
+1798056122.00 event 0.74 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056122.32 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056122.54 told immich 0.0 s
+1798056122.76 told photoprism 0.2 s
+1798056122.77 told immich 0.0 s
+1798056122.77 cycle finished
+1798056123.55 event 0.79 s ago, pass: {'masked': 2} landing 1 
+1798056123.87 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056124.08 told immich 0.0 s
+1798056124.84 told photoprism 0.8 s
+1798056124.84 told immich 0.0 s
+1798056124.84 cycle finished
+1798056125.50 event 0.66 s ago, pass: {'ingest': 1, 'masked': 2}  
+1798056125.73 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798056125.93 told immich 0.0 s
+1798056126.52 told photoprism 0.6 s
+1798056126.53 told immich 0.0 s
+1798056126.53 cycle finished
+1798056127.28 event 0.75 s ago, pass: {'masked': 2}  master changed
+1798056127.51 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056127.71 told immich 0.0 s
+1798056128.82 told photoprism 1.1 s
+1798056128.83 told immich 0.0 s
+1798056128.83 cycle finished
+1798056129.54 event 0.70 s ago, pass: {'rename': 3, 'masked': 2}  master changed
+1798056129.78 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056130.00 told immich 0.0 s
+1798056131.54 told photoprism 1.5 s
+1798056131.56 told immich 0.0 s
+1798056131.56 cycle finished
+1798056132.61 event 1.06 s ago, pass: {'trash': 1, 'masked': 2} landing 1 
+1798056133.05 refresh done, apps frozen 0.33 s, in the final pass: {}
+1798056133.26 told immich 0.0 s
+1798056136.55 told photoprism 3.3 s
+1798056136.56 told immich 0.0 s
+1798056136.56 cycle finished
+1798056137.29 event 0.73 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2}  master changed
+1798056137.57 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056137.78 told immich 0.0 s
+1798056139.40 told photoprism 1.6 s
+1798056139.42 told immich 0.0 s
+1798056139.42 cycle finished
+1798056140.11 event 0.69 s ago, pass: {'masked': 2} landing 1 master changed
+1798056140.35 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056140.56 told immich 0.0 s
+1798056141.69 told photoprism 1.1 s
+1798056141.70 told immich 0.0 s
+1798056141.70 cycle finished
+1798056142.46 event 0.76 s ago, pass: {'trash': 2, 'masked': 2}  
+1798056142.78 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056142.99 told immich 0.0 s
+1798056143.20 told photoprism 0.2 s
+1798056143.21 told immich 0.0 s
+1798056143.21 cycle finished
+1798056144.60 event 1.39 s ago, pass: {'ingest': 2, 'trash': 1, 'masked': 2}  master changed
+1798056144.83 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056145.04 told immich 0.0 s
+1798056147.23 told photoprism 2.2 s
+1798056147.24 told immich 0.0 s
+1798056147.24 cycle finished
+1798056148.28 event 1.04 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056148.64 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056148.85 told immich 0.0 s
+1798056149.60 told photoprism 0.7 s
+1798056149.61 told immich 0.0 s
+1798056149.61 cycle finished
+1798056150.75 event 1.14 s ago, pass: {'trash': 1, 'masked': 2} landing 1 
+1798056151.06 refresh done, apps frozen 0.22 s, in the final pass: {'ingest': 1}
+1798056151.27 told immich 0.0 s
+1798056152.37 told photoprism 1.1 s
+1798056152.38 told immich 0.0 s
+1798056152.38 cycle finished
+1798056153.18 event 0.80 s ago, pass: {'trash': 2, 'rename': 1, 'masked': 2}  master changed
+1798056153.41 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056153.62 told immich 0.0 s
+1798056154.45 told photoprism 0.8 s
+1798056154.46 told immich 0.0 s
+1798056154.46 cycle finished
+1798056155.43 event 0.97 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2} landing 1 master changed
+1798056155.90 refresh done, apps frozen 0.35 s, in the final pass: {}
+1798056156.10 told immich 0.0 s
+1798056158.62 told photoprism 2.5 s
+1798056158.63 told immich 0.0 s
+1798056158.63 cycle finished
+1798056159.55 event 0.91 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2}  master changed
+1798056159.86 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798056160.08 told immich 0.0 s
+1798056167.25 told photoprism 7.2 s
+1798056167.28 told immich 0.0 s
+1798056167.28 cycle finished
+1798056168.49 event 1.22 s ago, pass: {'masked': 2}  master changed
+1798056169.20 refresh done, apps frozen 0.50 s, in the final pass: {}
+1798056169.41 told immich 0.0 s
+1798056171.15 told photoprism 1.7 s
+1798056171.17 told immich 0.0 s
+1798056171.17 cycle finished
+1798056172.29 event 1.11 s ago, pass: {'trash': 1, 'masked': 2} landing 1 master changed
+1798056173.11 refresh done, apps frozen 0.64 s, in the final pass: {}
+1798056173.32 told immich 0.0 s
+1798056174.15 told photoprism 0.8 s
+1798056174.16 told immich 0.0 s
+1798056174.16 cycle finished
+1798056174.88 event 0.72 s ago, pass: {'masked': 2}  
+1798056175.64 event 0.69 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  
+1798056175.86 refresh done, apps frozen 0.14 s, in the final pass: {}
+1798056176.07 told immich 0.0 s
+1798056177.87 told photoprism 1.8 s
+1798056177.88 told immich 0.0 s
+1798056177.88 cycle finished
+1798056178.86 event 0.98 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056179.21 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798056179.41 told immich 0.0 s
+1798056180.35 told photoprism 0.9 s
+1798056180.36 told immich 0.0 s
+1798056180.36 cycle finished
+1798056181.13 event 0.77 s ago, pass: {'masked': 2}  
+1798056182.36 event 1.22 s ago, pass: {'ingest': 1, 'trash': 2, 'masked': 2}  master changed
+1798056182.60 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056182.81 told immich 0.0 s
+1798056184.10 told photoprism 1.3 s
+1798056184.11 told immich 0.0 s
+1798056184.11 cycle finished
+1798056185.13 event 1.01 s ago, pass: {'ingest': 1, 'trash': 1, 'rename': 1, 'masked': 2}  
+1798056185.35 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056185.56 told immich 0.0 s
+1798056186.89 told photoprism 1.3 s
+1798056186.91 told immich 0.0 s
+1798056186.91 cycle finished
+1798056187.64 event 0.73 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056187.90 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056188.11 told immich 0.0 s
+1798056189.41 told photoprism 1.3 s
+1798056189.42 told immich 0.0 s
+1798056189.42 cycle finished
+1798056190.23 event 0.81 s ago, pass: {'rename': 2, 'masked': 2}  master changed
+1798056190.46 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056190.66 told immich 0.0 s
+1798056196.73 told photoprism 6.1 s
+1798056196.75 told immich 0.0 s
+1798056196.75 cycle finished
+1798056197.57 event 0.82 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056197.99 refresh done, apps frozen 0.32 s, in the final pass: {}
+1798056198.20 told immich 0.0 s
+1798056199.04 told photoprism 0.8 s
+1798056199.06 told immich 0.0 s
+1798056199.06 cycle finished
+1798056200.15 event 1.09 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  
+1798056200.41 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056200.61 told immich 0.0 s
+1798056203.46 told photoprism 2.8 s
+1798056203.47 told immich 0.0 s
+1798056203.47 cycle finished
+1798056204.15 event 0.68 s ago, pass: {'masked': 2} landing 1 master changed
+1798056204.38 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056204.59 told immich 0.0 s
+1798056205.25 told photoprism 0.7 s
+1798056205.26 told immich 0.0 s
+1798056205.26 cycle finished
+1798056206.42 event 1.16 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2} landing 1 master changed
+1798056206.68 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056206.89 told immich 0.0 s
+1798056207.82 told photoprism 0.9 s
+1798056207.83 told immich 0.0 s
+1798056207.83 cycle finished
+1798056208.49 event 0.66 s ago, pass: {'masked': 2}  
+1798056209.35 event 0.74 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2} landing 1 
+1798056209.62 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056209.83 told immich 0.0 s
+1798056210.96 told photoprism 1.1 s
+1798056210.97 told immich 0.0 s
+1798056210.97 cycle finished
+1798056211.70 event 0.72 s ago, pass: {'masked': 2}  master changed
+1798056211.95 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056212.16 told immich 0.0 s
+1798056213.31 told photoprism 1.2 s
+1798056213.32 told immich 0.0 s
+1798056213.32 cycle finished
+1798056214.59 event 1.27 s ago, pass: {'masked': 2}  
+1798056228.72 event 0.70 s ago, pass: {'masked': 2}  master changed
+1798056229.01 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798056229.22 told immich 0.0 s
+1798056240.01 told photoprism 10.8 s
+1798056240.03 told immich 0.0 s
+1798056240.03 cycle finished
+1798056241.36 event 1.33 s ago, pass: {'masked': 2}  
+1798056245.26 event 1.19 s ago, pass: {'ingest': 1, 'masked': 2}  
+1798056245.99 refresh done, apps frozen 0.53 s, in the final pass: {}
+1798056246.21 told immich 0.0 s
+1798056248.65 told photoprism 2.4 s
+1798056248.66 told immich 0.0 s
+1798056248.66 cycle finished
+1798056250.21 event 1.54 s ago, pass: {'masked': 2}  master changed
+1798056250.88 refresh done, apps frozen 0.42 s, in the final pass: {}
+1798056251.10 told immich 0.0 s
+1798056251.49 told photoprism 0.4 s
+1798056251.53 told immich 0.0 s
+1798056251.53 cycle finished
+1798056253.19 event 1.67 s ago, pass: {'ingest': 1, 'masked': 2} landing 1 
+1798056254.04 refresh done, apps frozen 0.66 s, in the final pass: {}
+1798056254.26 told immich 0.0 s
+1798056256.74 told photoprism 2.5 s
+1798056256.77 told immich 0.0 s
+1798056256.77 cycle finished
+1798056258.38 event 1.61 s ago, pass: {'masked': 2} landing 2 master changed
+1798056259.20 refresh done, apps frozen 0.56 s, in the final pass: {}
+1798056259.41 told immich 0.0 s
+1798056262.24 told photoprism 2.8 s
+1798056262.28 told immich 0.0 s
+1798056262.28 cycle finished
+1798056264.04 event 1.76 s ago, pass: {'rename': 2, 'masked': 2} landing 1 
+1798056264.96 refresh done, apps frozen 0.63 s, in the final pass: {'trash': 1}
+1798056265.18 told immich 0.0 s
+1798056267.87 told photoprism 2.7 s
+1798056267.90 told immich 0.0 s
+1798056267.90 cycle finished
+1798056269.27 event 1.37 s ago, pass: {'masked': 2}  master changed
+1798056269.89 refresh done, apps frozen 0.44 s, in the final pass: {}
+1798056270.10 told immich 0.0 s
+1798056277.98 told photoprism 7.9 s
+1798056278.01 told immich 0.0 s
+1798056278.01 cycle finished
+1798056279.70 event 1.69 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  master changed
+1798056280.69 refresh done, apps frozen 0.59 s, in the final pass: {}
+1798056280.94 told immich 0.1 s
+1798056283.49 told photoprism 2.6 s
+1798056283.52 told immich 0.0 s
+1798056283.52 cycle finished
+1798056284.73 event 1.21 s ago, pass: {'trash': 2, 'rename': 3, 'masked': 2}  
+1798056285.32 refresh done, apps frozen 0.39 s, in the final pass: {}
+1798056285.54 told immich 0.0 s
+1798056287.15 told photoprism 1.6 s
+1798056287.16 told immich 0.0 s
+1798056287.16 cycle finished
+1798056287.98 event 0.82 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056288.43 refresh done, apps frozen 0.31 s, in the final pass: {}
+1798056288.64 told immich 0.0 s
+1798056290.23 told photoprism 1.6 s
+1798056290.24 told immich 0.0 s
+1798056290.24 cycle finished
+1798056290.99 event 0.75 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056291.27 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056291.47 told immich 0.0 s
+1798056292.59 told photoprism 1.1 s
+1798056292.61 told immich 0.0 s
+1798056292.61 cycle finished
+1798056293.98 event 1.37 s ago, pass: {'ingest': 1, 'trash': 2, 'masked': 2}  master changed
+1798056294.25 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056294.46 told immich 0.0 s
+1798056295.29 told photoprism 0.8 s
+1798056295.30 told immich 0.0 s
+1798056295.30 cycle finished
+1798056296.07 event 0.77 s ago, pass: {'masked': 2}  
+1798056296.84 event 0.70 s ago, pass: {'trash': 2, 'masked': 2}  master changed
+1798056297.10 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056297.31 told immich 0.0 s
+1798056298.15 told photoprism 0.8 s
+1798056298.16 told immich 0.0 s
+1798056298.16 cycle finished
+1798056298.86 event 0.70 s ago, pass: {'trash': 2, 'rename': 1, 'masked': 2}  
+1798056299.13 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056299.34 told immich 0.0 s
+1798056300.74 told photoprism 1.4 s
+1798056300.75 told immich 0.0 s
+1798056300.75 cycle finished
+1798056301.42 event 0.67 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056301.66 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056301.87 told immich 0.0 s
+1798056302.00 told photoprism 0.1 s
+1798056302.01 told immich 0.0 s
+1798056302.01 cycle finished
+1798056302.80 event 0.79 s ago, pass: {'masked': 2}  
+1798056304.20 event 1.12 s ago, pass: {'rename': 1, 'masked': 2} landing 1 
+1798056304.44 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056304.65 told immich 0.0 s
+1798056306.75 told photoprism 2.1 s
+1798056306.76 told immich 0.0 s
+1798056306.76 cycle finished
+1798056307.82 event 1.06 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056308.13 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056308.34 told immich 0.0 s
+1798056308.81 told photoprism 0.5 s
+1798056308.81 told immich 0.0 s
+1798056308.81 cycle finished
+1798056309.48 event 0.67 s ago, pass: {'masked': 2}  
+1798056310.32 event 0.68 s ago, pass: {'ingest': 1, 'masked': 2}  
+1798056310.62 refresh done, apps frozen 0.21 s, in the final pass: {'ingest': 1}
+1798056310.82 told immich 0.0 s
+1798056313.72 told photoprism 2.9 s
+1798056313.73 told immich 0.0 s
+1798056313.73 cycle finished
+1798056314.54 event 0.81 s ago, pass: {'rename': 2, 'masked': 2} landing 1 master changed
+1798056315.01 refresh done, apps frozen 0.32 s, in the final pass: {}
+1798056315.23 told immich 0.0 s
+1798056318.54 told photoprism 3.3 s
+1798056318.55 told immich 0.0 s
+1798056318.55 cycle finished
+1798056319.73 event 1.18 s ago, pass: {'trash': 2, 'masked': 2}  master changed
+1798056320.00 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056320.21 told immich 0.0 s
+1798056321.49 told photoprism 1.3 s
+1798056321.49 told immich 0.0 s
+1798056321.49 cycle finished
+1798056322.30 event 0.81 s ago, pass: {'trash': 2, 'masked': 2}  
+1798056322.64 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798056322.86 told immich 0.0 s
+1798056323.70 told photoprism 0.8 s
+1798056323.72 told immich 0.0 s
+1798056323.72 cycle finished
+1798056324.70 event 0.98 s ago, pass: {'masked': 2} landing 1 master changed
+1798056324.94 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056325.15 told immich 0.0 s
+1798056325.98 told photoprism 0.8 s
+1798056325.99 told immich 0.0 s
+1798056325.99 cycle finished
+1798056327.26 event 1.28 s ago, pass: {'trash': 1, 'rename': 2, 'masked': 2} landing 2 
+1798056327.55 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056327.75 told immich 0.0 s
+1798056329.35 told photoprism 1.6 s
+1798056329.36 told immich 0.0 s
+1798056329.36 cycle finished
+1798056330.68 event 1.32 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  master changed
+1798056330.93 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056331.13 told immich 0.0 s
+1798056332.04 told photoprism 0.9 s
+1798056332.05 told immich 0.0 s
+1798056332.05 cycle finished
+1798056333.00 event 0.95 s ago, pass: {'masked': 2}  
+1798056334.40 event 1.40 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  master changed
+1798056334.67 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056334.88 told immich 0.0 s
+1798056338.89 told photoprism 4.0 s
+1798056338.94 told immich 0.0 s
+1798056338.94 cycle finished
+1798056340.27 event 1.33 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2} landing 1 
+1798056340.71 refresh done, apps frozen 0.32 s, in the final pass: {}
+1798056340.92 told immich 0.0 s
+1798056342.79 told photoprism 1.9 s
+1798056342.80 told immich 0.0 s
+1798056342.80 cycle finished
+1798056343.64 event 0.84 s ago, pass: {'masked': 2}  master changed
+1798056343.92 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056344.14 told immich 0.0 s
+1798056346.23 told photoprism 2.1 s
+1798056346.24 told immich 0.0 s
+1798056346.24 cycle finished
+1798056347.32 event 1.08 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056347.62 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056347.82 told immich 0.0 s
+1798056350.11 told photoprism 2.3 s
+1798056350.14 told immich 0.0 s
+1798056350.14 cycle finished
+1798056350.91 event 0.77 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056351.19 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056351.40 told immich 0.0 s
+1798056351.69 told photoprism 0.3 s
+1798056351.70 told immich 0.0 s
+1798056351.70 cycle finished
+1798056352.56 event 0.86 s ago, pass: {'masked': 2}  
+1798056353.95 event 1.28 s ago, pass: {'ingest': 2, 'masked': 2} landing 1 
+1798056354.27 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798056354.48 told immich 0.0 s
+1798056356.75 told photoprism 2.3 s
+1798056356.76 told immich 0.0 s
+1798056356.76 cycle finished
+1798056358.31 event 1.55 s ago, pass: {'ingest': 2, 'trash': 1, 'rename': 1, 'masked': 2}  master changed
+1798056358.56 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056358.76 told immich 0.0 s
+1798056360.74 told photoprism 2.0 s
+1798056360.75 told immich 0.0 s
+1798056360.75 cycle finished
+1798056361.50 event 0.75 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056361.72 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056361.93 told immich 0.0 s
+1798056362.65 told photoprism 0.7 s
+1798056362.66 told immich 0.0 s
+1798056362.66 cycle finished
+1798056363.44 event 0.77 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  
+1798056363.73 refresh done, apps frozen 0.21 s, in the final pass: {'ingest': 1, 'rename': 1}
+1798056363.94 told immich 0.0 s
+1798056366.05 told photoprism 2.1 s
+1798056366.09 told immich 0.0 s
+1798056366.09 cycle finished
+1798056367.14 event 1.06 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056367.46 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056367.66 told immich 0.0 s
+1798056369.56 told photoprism 1.9 s
+1798056369.57 told immich 0.0 s
+1798056369.57 cycle finished
+1798056370.32 event 0.75 s ago, pass: {'masked': 2}  master changed
+1798056370.70 refresh done, apps frozen 0.28 s, in the final pass: {}
+1798056370.91 told immich 0.0 s
+1798056373.11 told photoprism 2.2 s
+1798056373.13 told immich 0.0 s
+1798056373.13 cycle finished
+1798056374.24 event 1.11 s ago, pass: {'masked': 2}  
+1798056375.34 event 1.10 s ago, pass: {'masked': 2} landing 1 
+1798056375.83 refresh done, apps frozen 0.37 s, in the final pass: {}
+1798056376.04 told immich 0.0 s
+1798056378.08 told photoprism 2.0 s
+1798056378.11 told immich 0.0 s
+1798056378.11 cycle finished
+1798056379.13 event 1.02 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056379.56 refresh done, apps frozen 0.32 s, in the final pass: {}
+1798056379.77 told immich 0.0 s
+1798056390.00 told photoprism 10.2 s
+1798056390.03 told immich 0.0 s
+1798056390.03 cycle finished
+1798056391.16 event 1.14 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2} landing 1 master changed
+1798056391.65 refresh done, apps frozen 0.34 s, in the final pass: {}
+1798056391.86 told immich 0.0 s
+1798056393.98 told photoprism 2.1 s
+1798056394.00 told immich 0.0 s
+1798056394.01 cycle finished
+1798056395.22 event 1.22 s ago, pass: {'rename': 1, 'masked': 2}  
+1798056395.66 refresh done, apps frozen 0.31 s, in the final pass: {}
+1798056395.87 told immich 0.0 s
+1798056397.36 told photoprism 1.5 s
+1798056397.38 told immich 0.0 s
+1798056397.38 cycle finished
+1798056398.35 event 0.97 s ago, pass: {'ingest': 2, 'masked': 2}  
+1798056398.70 refresh done, apps frozen 0.24 s, in the final pass: {}
+1798056398.91 told immich 0.0 s
+1798056401.34 told photoprism 2.4 s
+1798056401.36 told immich 0.0 s
+1798056401.36 cycle finished
+1798056402.33 event 0.97 s ago, pass: {'ingest': 1, 'trash': 2, 'masked': 2}  master changed
+1798056402.80 refresh done, apps frozen 0.37 s, in the final pass: {}
+1798056403.01 told immich 0.0 s
+1798056404.30 told photoprism 1.3 s
+1798056404.32 told immich 0.0 s
+1798056404.32 cycle finished
+1798056405.17 event 0.85 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056405.52 refresh done, apps frozen 0.24 s, in the final pass: {}
+1798056405.74 told immich 0.0 s
+1798056406.45 told photoprism 0.7 s
+1798056406.47 told immich 0.0 s
+1798056406.47 cycle finished
+1798056407.37 event 0.90 s ago, pass: {'trash': 1, 'rename': 1, 'masked': 2}  
+1798056407.72 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056407.92 told immich 0.0 s
+1798056410.14 told photoprism 2.2 s
+1798056410.15 told immich 0.0 s
+1798056410.15 cycle finished
+1798056411.49 event 1.34 s ago, pass: {'masked': 2}  master changed
+1798056412.21 refresh done, apps frozen 0.50 s, in the final pass: {}
+1798056412.42 told immich 0.0 s
+1798056413.92 told photoprism 1.5 s
+1798056413.94 told immich 0.0 s
+1798056413.94 cycle finished
+1798056415.27 event 1.33 s ago, pass: {'rename': 1, 'masked': 2} landing 1 master changed
+1798056415.99 refresh done, apps frozen 0.51 s, in the final pass: {}
+1798056416.21 told immich 0.0 s
+1798056418.49 told photoprism 2.3 s
+1798056418.50 told immich 0.0 s
+1798056418.50 cycle finished
+1798056419.57 event 1.07 s ago, pass: {'trash': 1, 'masked': 2}  
+1798056419.96 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056420.17 told immich 0.0 s
+1798056421.89 told photoprism 1.7 s
+1798056421.91 told immich 0.0 s
+1798056421.91 cycle finished
+1798056423.39 event 1.48 s ago, pass: {'trash': 2, 'rename': 1, 'masked': 2} landing 1 master changed
+1798056424.15 refresh done, apps frozen 0.48 s, in the final pass: {}
+1798056424.36 told immich 0.0 s
+1798056430.15 told photoprism 5.8 s
+1798056430.19 told immich 0.0 s
+1798056430.19 cycle finished
+1798056431.25 event 1.06 s ago, pass: {'masked': 2}  master changed
+1798056431.77 refresh done, apps frozen 0.34 s, in the final pass: {}
+1798056431.98 told immich 0.0 s
+1798056432.32 told photoprism 0.3 s
+1798056432.38 told immich 0.0 s
+1798056432.38 cycle finished
+1798056433.78 event 1.40 s ago, pass: {'masked': 2} landing 2 
+1798056434.46 refresh done, apps frozen 0.48 s, in the final pass: {'ingest': 1}
+1798056434.67 told immich 0.0 s
+1798056438.56 told photoprism 3.9 s
+1798056438.58 told immich 0.0 s
+1798056438.58 cycle finished
+1798056439.78 event 1.21 s ago, pass: {'masked': 2}  master changed
+1798056440.37 refresh done, apps frozen 0.41 s, in the final pass: {}
+1798056440.57 told immich 0.0 s
+1798056442.23 told photoprism 1.7 s
+1798056442.25 told immich 0.0 s
+1798056442.25 cycle finished
+1798056443.37 event 1.12 s ago, pass: {'masked': 2}  
+1798056459.22 event 0.74 s ago, pass: {'masked': 2}  master changed
+1798056459.52 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798056459.73 told immich 0.0 s
+1798056468.70 told photoprism 9.0 s
+1798056468.71 told immich 0.0 s
+1798056468.71 cycle finished
+1798056469.92 event 1.21 s ago, pass: {'masked': 2}  
+1798056473.75 event 1.13 s ago, pass: {'ingest': 2, 'masked': 2}  
+1798056474.24 refresh done, apps frozen 0.31 s, in the final pass: {}
+1798056474.45 told immich 0.0 s
+1798056482.06 told photoprism 7.6 s
+1798056482.09 told immich 0.0 s
+1798056482.09 cycle finished
+1798056483.67 event 1.58 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056484.15 refresh done, apps frozen 0.38 s, in the final pass: {}
+1798056484.36 told immich 0.0 s
+1798056491.23 told photoprism 6.9 s
+1798056491.25 told immich 0.0 s
+1798056491.25 cycle finished
+1798056492.82 event 1.56 s ago, pass: {'masked': 2} landing 2 master changed
+1798056493.42 refresh done, apps frozen 0.44 s, in the final pass: {}
+1798056493.64 told immich 0.0 s
+1798056495.43 told photoprism 1.8 s
+1798056495.45 told immich 0.0 s
+1798056495.45 cycle finished
+1798056496.64 event 1.19 s ago, pass: {'masked': 2}  
+1798056498.28 event 1.38 s ago, pass: {'ingest': 1, 'trash': 1, 'rename': 1, 'masked': 2}  
+1798056498.92 refresh done, apps frozen 0.48 s, in the final pass: {'ingest': 1}
+1798056499.13 told immich 0.0 s
+1798056500.96 told photoprism 1.8 s
+1798056500.98 told immich 0.0 s
+1798056500.98 cycle finished
+1798056502.05 event 1.06 s ago, pass: {'rename': 1, 'masked': 2}  master changed
+1798056502.43 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056502.65 told immich 0.0 s
+1798056504.55 told photoprism 1.9 s
+1798056504.57 told immich 0.0 s
+1798056504.57 cycle finished
+1798056505.87 event 1.30 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  master changed
+1798056506.26 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056506.47 told immich 0.0 s
+1798056508.61 told photoprism 2.1 s
+1798056508.62 told immich 0.0 s
+1798056508.62 cycle finished
+1798056509.69 event 1.07 s ago, pass: {'trash': 1, 'masked': 2} landing 1 master changed
+1798056510.08 refresh done, apps frozen 0.29 s, in the final pass: {}
+1798056510.29 told immich 0.0 s
+1798056511.29 told photoprism 1.0 s
+1798056511.31 told immich 0.0 s
+1798056511.31 cycle finished
+1798056512.08 event 0.78 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  
+1798056512.34 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056512.55 told immich 0.0 s
+1798056514.55 told photoprism 2.0 s
+1798056514.56 told immich 0.0 s
+1798056514.56 cycle finished
+1798056515.59 event 1.03 s ago, pass: {'masked': 2}  master changed
+1798056515.91 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798056516.12 told immich 0.0 s
+1798056517.15 told photoprism 1.0 s
+1798056517.16 told immich 0.0 s
+1798056517.16 cycle finished
+1798056517.94 event 0.78 s ago, pass: {'masked': 2}  
+1798056518.84 event 0.76 s ago, pass: {'ingest': 1, 'trash': 2, 'masked': 2}  master changed
+1798056519.17 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056519.38 told immich 0.0 s
+1798056520.39 told photoprism 1.0 s
+1798056520.40 told immich 0.0 s
+1798056520.40 cycle finished
+1798056521.28 event 0.88 s ago, pass: {'masked': 2}  
+1798056522.10 event 0.76 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056522.42 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798056522.63 told immich 0.0 s
+1798056523.62 told photoprism 1.0 s
+1798056523.63 told immich 0.0 s
+1798056523.63 cycle finished
+1798056524.40 event 0.76 s ago, pass: {'masked': 2} landing 1 
+1798056524.99 refresh done, apps frozen 0.49 s, in the final pass: {}
+1798056525.20 told immich 0.0 s
+1798056526.31 told photoprism 1.1 s
+1798056526.32 told immich 0.0 s
+1798056526.32 cycle finished
+1798056527.09 event 0.77 s ago, pass: {'rename': 1, 'masked': 2} landing 1 master changed
+1798056527.40 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056527.60 told immich 0.0 s
+1798056530.12 told photoprism 2.5 s
+1798056530.13 told immich 0.0 s
+1798056530.13 cycle finished
+1798056531.70 event 1.57 s ago, pass: {'trash': 2, 'masked': 2} landing 1 master changed
+1798056532.01 refresh done, apps frozen 0.21 s, in the final pass: {}
+1798056532.22 told immich 0.0 s
+1798056533.06 told photoprism 0.8 s
+1798056533.07 told immich 0.0 s
+1798056533.07 cycle finished
+1798056533.88 event 0.82 s ago, pass: {'masked': 2}  
+1798056535.05 event 1.04 s ago, pass: {'masked': 2} landing 2 
+1798056535.50 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798056535.71 told immich 0.0 s
+1798056536.80 told photoprism 1.1 s
+1798056536.81 told immich 0.0 s
+1798056536.81 cycle finished
+1798056538.10 event 1.29 s ago, pass: {'trash': 2, 'rename': 2, 'masked': 2}  master changed
+1798056538.41 refresh done, apps frozen 0.22 s, in the final pass: {}
+1798056538.62 told immich 0.0 s
+1798056541.40 told photoprism 2.8 s
+1798056541.42 told immich 0.0 s
+1798056541.42 cycle finished
+1798056542.59 event 1.16 s ago, pass: {'ingest': 1, 'masked': 2}  
+1798056543.04 refresh done, apps frozen 0.27 s, in the final pass: {}
+1798056543.26 told immich 0.0 s
+1798056544.99 told photoprism 1.7 s
+1798056545.01 told immich 0.0 s
+1798056545.01 cycle finished
+1798056545.96 event 0.95 s ago, pass: {'rename': 1, 'masked': 2} landing 2 master changed
+1798056546.31 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056546.53 told immich 0.0 s
+1798056548.22 told photoprism 1.7 s
+1798056548.23 told immich 0.0 s
+1798056548.23 cycle finished
+1798056549.64 event 1.41 s ago, pass: {'masked': 2} landing 2 
+1798056550.10 refresh done, apps frozen 0.30 s, in the final pass: {}
+1798056550.31 told immich 0.0 s
+1798056551.98 told photoprism 1.7 s
+1798056552.00 told immich 0.0 s
+1798056552.00 cycle finished
+1798056553.17 event 1.18 s ago, pass: {'trash': 1, 'masked': 2} landing 1 master changed
+1798056553.64 refresh done, apps frozen 0.29 s, in the final pass: {}
+1798056553.84 told immich 0.0 s
+1798056563.05 told photoprism 9.2 s
+1798056563.08 told immich 0.0 s
+1798056563.08 cycle finished
+1798056564.72 event 1.64 s ago, pass: {'masked': 2}  master changed
+1798056565.42 refresh done, apps frozen 0.49 s, in the final pass: {}
+1798056565.63 told immich 0.0 s
+1798056567.96 told photoprism 2.3 s
+1798056567.98 told immich 0.0 s
+1798056567.98 cycle finished
+1798056568.85 event 0.87 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056569.18 refresh done, apps frozen 0.24 s, in the final pass: {}
+1798056569.39 told immich 0.0 s
+1798056569.58 told photoprism 0.2 s
+1798056569.59 told immich 0.0 s
+1798056569.59 cycle finished
+1798056570.82 event 1.23 s ago, pass: {'masked': 2}  
+1798056572.45 event 1.05 s ago, pass: {'masked': 2} landing 1 master changed
+1798056573.02 refresh done, apps frozen 0.43 s, in the final pass: {}
+1798056573.23 told immich 0.0 s
+1798056574.75 told photoprism 1.5 s
+1798056574.76 told immich 0.0 s
+1798056574.76 cycle finished
+1798056575.75 event 0.99 s ago, pass: {'rename': 1, 'masked': 2} landing 1 
+1798056576.32 refresh done, apps frozen 0.39 s, in the final pass: {}
+1798056576.53 told immich 0.0 s
+1798056577.93 told photoprism 1.4 s
+1798056577.95 told immich 0.0 s
+1798056577.95 cycle finished
+1798056579.17 event 1.23 s ago, pass: {'trash': 3, 'rename': 1, 'masked': 2} landing 1 master changed
+1798056579.60 refresh done, apps frozen 0.30 s, in the final pass: {}
+1798056579.80 told immich 0.0 s
+1798056581.09 told photoprism 1.3 s
+1798056581.11 told immich 0.0 s
+1798056581.11 cycle finished
+1798056582.11 event 1.00 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  master changed
+1798056582.49 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798056582.71 told immich 0.0 s
+1798056585.24 told photoprism 2.5 s
+1798056585.25 told immich 0.0 s
+1798056585.25 cycle finished
+1798056586.06 event 0.81 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  master changed
+1798056586.43 refresh done, apps frozen 0.26 s, in the final pass: {}
+1798056586.64 told immich 0.0 s
+1798056588.16 told photoprism 1.5 s
+1798056588.19 told immich 0.0 s
+1798056588.19 cycle finished
+1798056589.23 event 1.05 s ago, pass: {'trash': 1, 'masked': 2} landing 1 
+1798056589.88 refresh done, apps frozen 0.46 s, in the final pass: {}
+1798056590.10 told immich 0.0 s
+1798056594.24 told photoprism 4.1 s
+1798056594.26 told immich 0.0 s
+1798056594.26 cycle finished
+1798056595.29 event 1.03 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056595.74 refresh done, apps frozen 0.32 s, in the final pass: {}
+1798056595.96 told immich 0.0 s
+1798056598.03 told photoprism 2.1 s
+1798056598.05 told immich 0.0 s
+1798056598.05 cycle finished
+1798056599.54 event 1.49 s ago, pass: {'trash': 1, 'masked': 2} landing 2 master changed
+1798056599.95 refresh done, apps frozen 0.29 s, in the final pass: {}
+1798056600.16 told immich 0.0 s
+1798056603.60 told photoprism 3.4 s
+1798056603.61 told immich 0.0 s
+1798056603.61 cycle finished
+1798056604.66 event 1.05 s ago, pass: {'trash': 1, 'rename': 2, 'masked': 2}  master changed
+1798056604.93 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056605.15 told immich 0.0 s
+1798056606.28 told photoprism 1.1 s
+1798056606.29 told immich 0.0 s
+1798056606.29 cycle finished
+1798056607.22 event 0.93 s ago, pass: {'ingest': 1, 'rename': 1, 'masked': 2}  
+1798056607.51 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056607.72 told immich 0.0 s
+1798056609.42 told photoprism 1.7 s
+1798056609.43 told immich 0.0 s
+1798056609.43 cycle finished
+1798056610.29 event 0.85 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056610.55 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056610.76 told immich 0.0 s
+1798056611.01 told photoprism 0.3 s
+1798056611.02 told immich 0.0 s
+1798056611.02 cycle finished
+1798056611.80 event 0.78 s ago, pass: {'masked': 2}  
+1798056612.64 event 0.77 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056613.01 refresh done, apps frozen 0.25 s, in the final pass: {}
+1798056613.22 told immich 0.0 s
+1798056614.53 told photoprism 1.3 s
+1798056614.54 told immich 0.0 s
+1798056614.54 cycle finished
+1798056615.31 event 0.78 s ago, pass: {'masked': 2}  
+1798056616.73 event 0.76 s ago, pass: {'masked': 2} landing 1 master changed
+1798056616.99 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056617.21 told immich 0.0 s
+1798056620.66 told photoprism 3.5 s
+1798056620.67 told immich 0.0 s
+1798056620.67 cycle finished
+1798056621.41 event 0.74 s ago, pass: {'ingest': 1, 'trash': 1, 'rename': 1, 'masked': 2}  
+1798056621.74 refresh done, apps frozen 0.23 s, in the final pass: {}
+1798056621.95 told immich 0.0 s
+1798056623.47 told photoprism 1.5 s
+1798056623.48 told immich 0.0 s
+1798056623.48 cycle finished
+1798056624.52 event 1.03 s ago, pass: {'ingest': 1, 'masked': 2}  master changed
+1798056624.80 refresh done, apps frozen 0.20 s, in the final pass: {}
+1798056625.01 told immich 0.0 s
+1798056627.78 told photoprism 2.8 s
+1798056627.80 told immich 0.0 s
+1798056627.80 cycle finished
+1798056628.84 event 1.04 s ago, pass: {'trash': 1, 'rename': 2, 'masked': 2}  
+1798056629.13 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056629.34 told immich 0.0 s
+1798056631.11 told photoprism 1.8 s
+1798056631.12 told immich 0.0 s
+1798056631.12 cycle finished
+1798056631.88 event 0.76 s ago, pass: {'masked': 2} landing 1 master changed
+1798056632.16 refresh done, apps frozen 0.19 s, in the final pass: {}
+1798056632.38 told immich 0.0 s
+1798056633.12 told photoprism 0.7 s
+1798056633.13 told immich 0.0 s
+1798056633.13 cycle finished
+1798056633.90 event 0.77 s ago, pass: {'masked': 2}  
+1798056634.99 event 0.89 s ago, pass: {'trash': 2, 'masked': 2} landing 1 
+1798056635.24 refresh done, apps frozen 0.16 s, in the final pass: {}
+1798056635.44 told immich 0.0 s
+1798056637.05 told photoprism 1.6 s
+1798056637.06 told immich 0.0 s
+1798056637.06 cycle finished
+1798056638.10 event 1.04 s ago, pass: {'masked': 2}  master changed
+1798056638.33 refresh done, apps frozen 0.15 s, in the final pass: {}
+1798056638.54 told immich 0.0 s
+1798056639.43 told photoprism 0.9 s
+1798056639.44 told immich 0.0 s
+1798056639.44 cycle finished
+1798056641.29 event 1.85 s ago, pass: {'ingest': 3, 'trash': 1, 'masked': 2} landing 1 
+1798056641.55 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056641.75 told immich 0.0 s
+1798056644.11 told photoprism 2.4 s
+1798056644.12 told immich 0.0 s
+1798056644.12 cycle finished
+1798056644.91 event 0.79 s ago, pass: {'trash': 1, 'masked': 2}  master changed
+1798056645.19 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056645.41 told immich 0.0 s
+1798056645.68 told photoprism 0.3 s
+1798056645.69 told immich 0.0 s
+1798056645.69 cycle finished
+1798056646.41 event 0.71 s ago, pass: {'ingest': 1, 'trash': 1, 'masked': 2}  
+1798056646.67 refresh done, apps frozen 0.17 s, in the final pass: {}
+1798056646.87 told immich 0.0 s
+1798056647.77 told photoprism 0.9 s
+1798056647.78 told immich 0.0 s
+1798056647.78 cycle finished
+1798056649.07 event 1.29 s ago, pass: {'trash': 2, 'rename': 3, 'masked': 2}  master changed
+1798056649.34 refresh done, apps frozen 0.18 s, in the final pass: {}
+1798056649.55 told immich 0.0 s
+1798056650.95 told photoprism 1.4 s
+1798056650.97 told immich 0.0 s
+1798056650.97 cycle finished
+1798056651.67 event 0.71 s ago, pass: {'masked': 2}  

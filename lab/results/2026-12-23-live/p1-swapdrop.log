@@ -1,0 +1,74 @@
+mode=swapdrop: 48 cases on 14 lowers; the changes took 1.8 s, drop/swap 0.28 s; polled for 12 s
+
+== local
+   rename     changed   content: >12 MIX(2000 bytes)
+   move       changed   lookup: >12 ESTALE  content: >12 ESTALE
+   rendir     changed   content: >12 MIX(2000 bytes)
+   right at once: 45 of 48 cases
+
+== nfs4 <disk
+   right at once: 48 of 48 cases
+
+== nfs4 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs4 same-mount
+   right at once: 48 of 48 cases
+
+== nfs4-lcnone <disk
+   right at once: 48 of 48 cases
+
+== nfs4-lcnone <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs4-noac,lcnone <rw
+   right at once: 48 of 48 cases
+
+== nfs3 <disk
+   right at once: 48 of 48 cases
+
+== nfs3 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs3-ac1 <rw-mount
+   right at once: 48 of 48 cases
+
+== nfs3-noac,lcnone <rw
+   right at once: 48 of 48 cases
+
+== smb <disk
+   add        cached    listing: >14 old
+   add        held      listing: >14 old
+   add        updir     listing: >14 old
+   delete     held      lookup: >15 old  content: >15 old
+   rename     held      lookup: >15 old  content: >15 old
+   move       held      lookup: >15 old  content: >15 old
+   edit-same  held      content: >15 old
+   edit-grow  held      content: >15 old/MIX(36000 bytes)
+   replace    held      content: >15 old
+   right at once: 39 of 48 cases
+
+== smb <rw-mount
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l12/rendir_held/sub2'
+   delete     held      lookup: >15 old  content: >15 ENOENT
+   rename     held      lookup: >15 old  content: >15 old
+   move       held      lookup: >15 old  content: >15 old
+   replace    held      lookup: >15 old  content: >15 ENOENT
+   right at once: 44 of 48 cases
+
+== smb-nocache <rw
+   writer: rendir_held: [Errno 13] Permission denied: '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub' -> '/srv/pglab/nas/smb-ext4/live-p1/l13/rendir_held/sub2'
+   delete     held      lookup: >23 old  content: >23 ENOENT
+   rename     held      lookup: >23 old  content: >23 old
+   move       held      lookup: >23 old  content: >23 old
+   replace    held      lookup: >25 old  content: >25 ENOENT
+   right at once: 44 of 48 cases
+
+kernel log since the start:
+     18 overlayfs: failed to get inode (-116)
+     14 overlayfs: workdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+     14 overlayfs: upperdir is in-use as upperdir/workdir of another mount, accessing files from both mounts will result in undefined behavior.
+      1 CIFS: enabling forceuid mount option implicitly because uid= option is specified
+      1 CIFS: enabling forcegid mount option implicitly because gid= option is specified
+      1 CIFS: Attempting to mount //<ip>/pg-ext4-ro
+

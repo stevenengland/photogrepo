@@ -1,0 +1,189 @@
+
+### container: unprivileged, user namespace mapping, security profile
+$ sudo incus config show pgb-lxc | grep -E 'security\.|image.description'
+    image.description: Debian trixie amd64 (20261220_02:03)
+    security.nesting: "true"
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'cat /proc/self/uid_map; cat /proc/self/attr/current; grep -E "Seccomp|CapEff" /proc/self/status'
+           0    1000000 1000000000
+  unconfined
+  CapEff:	000001ffffffffff
+  Seccomp:	2
+  Seccomp_filters:	1
+  [rc=0]
+
+### 1 pass the NFS lower into the container: with idmapped mount (shift=true) and without
+$ sudo incus config device add pgb-lxc lower disk source=/srv/pglab/nas/nfs4ro-ext4/master path=/lower readonly=true shift=true
+  Error: Failed to start device "lower": Required idmapping abilities not available
+  [rc=1]
+$ sudo incus config device remove pgb-lxc lower
+  Error: Device doesn't exist
+  [rc=1]
+$ sudo incus config device add pgb-lxc lower disk source=/srv/pglab/nas/nfs4ro-ext4/master path=/lower readonly=true
+  Device lower added to pgb-lxc
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'ls -ln /lower | head -3; head -c 4 /lower/2022/01/IMG_0001.jpg | od -An -c'
+  total 16
+  drwxrwxr-x 14 65534 65534 4096 Dec 23 09:26 2022
+  drwxrwxr-x 14 65534 65534 4096 Dec 23 09:27 2023
+   377 330 377 340
+  [rc=0]
+
+### 2 pass a local ext4 directory for the write layer (owned by the container's root uid on the host)
+$ sudo chown 1000000:1000000 /srv/pglab/local/ext4/blockb/lxc; sudo incus config device add pgb-lxc w disk source=/srv/pglab/local/ext4/blockb/lxc path=/w
+  Device w added to pgb-lxc
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'stat -c "%u:%g %a" /w; mkdir -p /w/u1 /w/k1 /w/u2 /w/k2 /merged && echo dirs ok'
+  0:0 755
+  dirs ok
+  [rc=0]
+
+### 3 kernel default options (trusted.* xattrs), lower owned by a uid that is NOT mapped into the container
+$ sudo incus exec pgb-lxc -- sh -c 'ls -lnd /lower/2022/01 | cut -c1-40; mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/u1,workdir=/w/k1 /merged && echo mounted; grep " /merged " /proc/mounts | cut -c1-120; rm /merged/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r /merged/2022/02; echo "rm -r dir rc=$?"; rm -r /merged/2022/03 && mkdir /merged/2022/03 && echo recreate-dir ok; echo up > /merged/2022/01/UPLOAD.jpg && echo new-file ok; chmod 600 /merged/2022/01/IMG_0002.jpg && echo chmod ok; umount /merged' 2>&1 | grep -v IMG_00[01][0-9]
+  drwxrwxr-x 2 65534 65534 4096 Dec 23 09:
+  mounted
+  overlay /merged overlay rw,relatime,lowerdir=/lower,upperdir=/w/u1,workdir=/w/k1,redirect_dir=nofollow,uuid=on,xino=off,
+  rm -r dir rc=1
+  rm: cannot remove '/merged/2022/03/IMG_0021.jpg': Permission denied
+  rm: cannot remove '/merged/2022/03/IMG_0020.jpg': Permission denied
+  sh: 1: cannot create /merged/2022/01/UPLOAD.jpg: Permission denied
+  [rc=0]
+
+### 4a userxattr together with redirect_dir=off (the 'safe' option set of privileged mounts)
+$ sudo incus exec pgb-lxc -- sh -c 'mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/u2,workdir=/w/k2,userxattr,xino=off,index=off,metacopy=off,redirect_dir=off /merged; echo mount rc=$?'
+  mount: /merged: wrong fs type, bad option, bad superblock on overlay, missing codepage or helper program, or other error.
+         dmesg(1) may have more information after failed mount system call.
+  mount rc=32
+  [rc=0]
+$ sudo dmesg | grep -i 'overlayfs: conflicting' | tail -1 | sed -E 's/^\[[^]]*\] //'
+  overlayfs: conflicting options: userxattr,redirect_dir=follow
+  [rc=0]
+
+### 4b userxattr + redirect_dir=nofollow, lower owned by an unmapped uid
+$ sudo incus exec pgb-lxc -- sh -c 'mount -t overlay overlay -o lowerdir=/lower,upperdir=/w/u2b,workdir=/w/k2b,userxattr,xino=off,index=off,metacopy=off,redirect_dir=nofollow /merged && echo mounted; rm /merged/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r /merged/2022/02; echo "rm -r dir rc=$?"; rm -r /merged/2022/03 && mkdir /merged/2022/03 && echo recreate-dir ok; echo up > /merged/2022/01/UPLOAD.jpg && echo new-file ok; chmod 600 /merged/2022/01/IMG_0002.jpg && echo chmod ok; umount /merged' 2>&1 | grep -v IMG_00[01][0-9]
+  mounted
+  rm -r dir rc=1
+  rm: cannot remove '/merged/2022/03/IMG_0021.jpg': Permission denied
+  rm: cannot remove '/merged/2022/03/IMG_0020.jpg': Permission denied
+  sh: 1: cannot create /merged/2022/01/UPLOAD.jpg: Permission denied
+  [rc=0]
+
+### 4c userxattr + redirect_dir=nofollow, lower owned by a uid that IS mapped (uid 1000 in the container)
+$ sudo incus exec pgb-lxc -- sh -c 'ls -lnd /lower-mapped/2022/01 | cut -c1-40; mount -t overlay overlay -o lowerdir=/lower-mapped,upperdir=/w/u2c,workdir=/w/k2c,userxattr,xino=off,index=off,metacopy=off,redirect_dir=nofollow /merged && echo mounted; grep " /merged " /proc/mounts | cut -c1-150; rm /merged/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r /merged/2022/02; echo "rm -r dir rc=$?"; rm -r /merged/2022/03 && mkdir /merged/2022/03 && echo recreate-dir ok; echo up > /merged/2022/01/UPLOAD.jpg && echo new-file ok; chmod 600 /merged/2022/01/IMG_0002.jpg && echo chmod ok; umount /merged'
+  drwxrwxr-x 2 1000 1000 4096 Dec 23 09:31
+  mounted
+  overlay /merged overlay rw,relatime,lowerdir=/lower-mapped,upperdir=/w/u2c,workdir=/w/k2c,redirect_dir=nofollow,uuid=on,xino=off,userxattr 0 0
+  file-delete ok
+  rm -r dir rc=0
+  recreate-dir ok
+  new-file ok
+  chmod ok
+  [rc=0]
+$ sudo ls -lan /srv/pglab/local/ext4/blockb/lxc/u2c/2022/ /srv/pglab/local/ext4/blockb/lxc/u2c/2022/01 | grep -v '^total'
+  /srv/pglab/local/ext4/blockb/lxc/u2c/2022/:
+  drwxrwxr-x+ 4 1001000 1001000 4096 Dec 23 09:38 .
+  drwxr-xr-x+ 3 1000000 1000000 4096 Dec 23 09:38 ..
+  drwxrwxr-x+ 2 1001000 1001000 4096 Dec 23 09:38 01
+  c---------  3 1000000 1000000 0, 0 Dec 23 09:38 02
+  drwxr-xr-x+ 2 1000000 1000000 4096 Dec 23 09:38 03
+  
+  /srv/pglab/local/ext4/blockb/lxc/u2c/2022/01:
+  drwxrwxr-x+ 2 1001000 1001000   4096 Dec 23 09:38 .
+  drwxrwxr-x+ 4 1001000 1001000   4096 Dec 23 09:38 ..
+  c---------  3 1000000 1000000   0, 0 Dec 23 09:38 IMG_0001.jpg
+  -rw-------+ 1 1001000 1001000 235792 Jan 13  2022 IMG_0002.jpg
+  -rw-r--r--  1 1000000 1000000      3 Dec 23 09:38 UPLOAD.jpg
+  [rc=0]
+$ sudo getfattr -d -m - /srv/pglab/local/ext4/blockb/lxc/u2c/2022/03 /srv/pglab/local/ext4/blockb/lxc/u2c/2022/01/IMG_0002.jpg 2>&1 | grep -v '^$'
+  getfattr: Removing leading '/' from absolute path names
+  # file: srv/pglab/local/ext4/blockb/lxc/u2c/2022/03
+  user.overlay.opaque="y"
+  # file: srv/pglab/local/ext4/blockb/lxc/u2c/2022/01/IMG_0002.jpg
+  user.overlay.origin=""
+  [rc=0]
+
+### 4d kernel default options (no userxattr), lower owned by a mapped uid
+$ sudo incus exec pgb-lxc -- sh -c 'mount -t overlay overlay -o lowerdir=/lower-mapped,upperdir=/w/u2d,workdir=/w/k2d /merged && echo mounted; rm /merged/2022/01/IMG_0001.jpg && echo file-delete ok; rm -r /merged/2022/02; echo "rm -r dir rc=$?"; rm -r /merged/2022/03 && mkdir /merged/2022/03 && echo recreate-dir ok; echo up > /merged/2022/01/UPLOAD.jpg && echo new-file ok; chmod 600 /merged/2022/01/IMG_0002.jpg && echo chmod ok; umount /merged' 2>&1 | grep -v IMG_00[01][0-9]
+  mounted
+  file-delete ok
+  rm -r dir rc=0
+  recreate-dir ok
+  new-file ok
+  chmod ok
+  [rc=0]
+$ sudo dmesg | grep -i 'overlayfs' | grep -viE 'null uuid|xino|file handles' | tail -3 | sed -E 's/^\[[^]]*\] //'
+  overlayfs: ...falling back to uuid=null.
+  overlayfs: upper fs missing required features.
+  overlayfs: conflicting options: userxattr,redirect_dir=follow
+  [rc=0]
+
+### 5 the overlay script inside the container (lower and upper on the passed-in ext4 dir, userxattr)
+$ sudo incus exec pgb-lxc -- env BASE=/w/rt OVL_OPTS=userxattr bash /root/run_tests.sh | grep -E '^FAIL|^SUMMARY|INFO  PRE  (kernel|eff)|INFO  T10  st_dev' | cut -c1-240
+  INFO  PRE  kernel 7.0.0-56-generic, uid=0, OVL_OPTS='userxattr'
+  INFO  PRE  effective mount options: rw,relatime,lowerdir=<L>/PRE,upperdir=<U>/PRE/upper,workdir=<U>/PRE/work,redirect_dir=nofollow,uuid=on,userxattr
+  INFO  T10  st_dev:st_ino lower=70a:264 merged-before=84:264 after-copy-up=84:264 after-remount=84:274
+  FAIL  T10  copied-up file st_ino/st_dev NOT stable across remount: 84:264 -> 84:274 (origin file handle not usable: userxattr-in-userns or lower fs without file handles)
+  SUMMARY  pass=54 fail=1 info=12   (kernel 7.0.0-56-generic, lower fs ext2/ext3, upper fs ext2/ext3, opts 'userxattr')
+  [rc=0]
+
+### 6 Docker nested in the unprivileged LXC container: volume type=overlay
+$ sudo incus exec pgb-lxc -- sh -c 'docker info --format "{{.ServerVersion}} {{.Driver}} {{.SecurityOptions}}"'
+  26.1.5+dfsg1 overlay2 [name=apparmor name=seccomp,profile=builtin name=cgroupns]
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'mkdir -p /w/u3 /w/k3 /w/u4 /w/k4; docker volume create -d local -o type=overlay -o device=overlay -o o=lowerdir=/lower-mapped,upperdir=/w/u3,workdir=/w/k3 v-default >/dev/null; docker volume create -d local -o type=overlay -o device=overlay -o o=lowerdir=/lower-mapped,upperdir=/w/u4,workdir=/w/k4,userxattr,xino=off,index=off,metacopy=off,redirect_dir=nofollow v-userxattr >/dev/null; docker volume ls -q | tr "\n" " "'
+  v-default v-userxattr   [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'docker run --rm -v v-default:/data alpine:3 sh -c "ls /data | tr \"\\n\" \" \"; rm -r /data/2022/04; echo rm-r-dir rc=\$?" 2>&1 | tail -4'
+  2022 rm-r-dir rc=0
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'docker run --rm -v v-userxattr:/data alpine:3 sh -c "ls /data | tr \"\\n\" \" \"; rm -r /data/2022/04; echo rm-r-dir rc=\$?; rm /data/2022/01/IMG_0003.jpg; echo x > /data/2022/01/NEW.jpg; ls /data/2022/" 2>&1 | tail -6'
+  07
+  08
+  09
+  10
+  11
+  12
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'docker run --rm -u 1000:1000 -v v-userxattr:/data alpine:3 sh -c "rm /data/2022/01/IMG_0004.jpg && echo delete-as-uid-1000 ok" 2>&1 | tail -2'
+  delete-as-uid-1000 ok
+  [rc=0]
+$ sudo ls -lan /srv/pglab/local/ext4/blockb/lxc/u4/2022/ /srv/pglab/local/ext4/blockb/lxc/u4/2022/01 | grep -v '^total'
+  /srv/pglab/local/ext4/blockb/lxc/u4/2022/:
+  drwxrwxr-x+ 3 1001000 1001000 4096 Dec 23 09:38 .
+  drwxr-xr-x+ 3 1000000 1000000 4096 Dec 23 09:38 ..
+  drwxrwxr-x+ 2 1001000 1001000 4096 Dec 23 09:38 01
+  c---------  2 1000000 1000000 0, 0 Dec 23 09:38 04
+  
+  /srv/pglab/local/ext4/blockb/lxc/u4/2022/01:
+  drwxrwxr-x+ 2 1001000 1001000 4096 Dec 23 09:38 .
+  drwxrwxr-x+ 3 1001000 1001000 4096 Dec 23 09:38 ..
+  c---------  2 1000000 1000000 0, 0 Dec 23 09:38 IMG_0003.jpg
+  c---------  2 1000000 1000000 0, 0 Dec 23 09:38 IMG_0004.jpg
+  -rw-r--r--  1 1000000 1000000    2 Dec 23 09:38 NEW.jpg
+  [rc=0]
+
+### 7 the HOST mounts the overlay (root, default xattrs) and passes the merged dir into the container
+$ sudo mount -t overlay overlay -o lowerdir=/srv/pglab/nas/nfs4ro-ext4/master-lxc,upperdir=/srv/pglab/local/ext4/blockb/lxc/hu,workdir=/srv/pglab/local/ext4/blockb/lxc/hk,xino=off,index=off,metacopy=off,redirect_dir=off /srv/pglab/scratch/blockb-lxcview
+  [rc=0]
+$ sudo incus config device add pgb-lxc hostview disk source=/srv/pglab/scratch/blockb-lxcview path=/hostview shift=true
+  Error: Failed to start device "hostview": Required idmapping abilities not available
+  [rc=1]
+$ sudo incus config device add pgb-lxc hostview disk source=/srv/pglab/scratch/blockb-lxcview path=/hostview
+  Device hostview added to pgb-lxc
+  [rc=0]
+$ sudo incus exec pgb-lxc -- sh -c 'ls -lnd /hostview/2022/01 | cut -c1-40; rm /hostview/2022/01/IMG_0001.jpg && echo delete-as-root ok; setpriv --reuid 1000 --regid 1000 --clear-groups sh -c "rm /hostview/2022/01/IMG_0002.jpg && echo delete-as-uid-1000 ok; echo x > /hostview/2022/01/NEW.jpg && echo create-as-uid-1000 ok"'
+  drwxrwxr-x 2 1000 1000 4096 Dec 23 09:31
+  delete-as-root ok
+  delete-as-uid-1000 ok
+  create-as-uid-1000 ok
+  [rc=0]
+$ sudo ls -lan /srv/pglab/local/ext4/blockb/lxc/hu/2022/01 | grep -v '^total'
+  drwxrwxr-x+ 2 1001000 1001000 4096 Dec 23 09:38 .
+  drwxrwxr-x+ 3 1001000 1001000 4096 Dec 23 09:26 ..
+  c---------  3 0       0       0, 0 Dec 23 09:38 IMG_0001.jpg
+  c---------  3 0       0       0, 0 Dec 23 09:38 IMG_0002.jpg
+  -rw-r--r--  1 1001000 1001000    2 Dec 23 09:38 NEW.jpg
+  [rc=0]
+
+### kernel log: AppArmor denials for the container during these steps
+$ sudo dmesg | grep 'apparmor="DENIED"' | grep -E 'incus|lxc' | sed -E 's/^\[[^]]*\] //; s/audit\([0-9.:]+\)/audit(..)/; s/pid=[0-9]+/pid=N/' | cut -c1-220 | sort | uniq -c | sort -rn | head -8
+  [rc=0]

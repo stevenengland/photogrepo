@@ -1,0 +1,15 @@
+
+### save: state of both apps, database dumps, then a copy of write layers and app state with both stacks stopped
+  mariadb-dump rc=0
+  pg_dump rc=0
+$ grep -c 'volumes/pg-.*_view/_data' /proc/mounts
+  0
+  [rc=1]
+$ sudo diff -r --no-dereference /srv/pglab/local/ext4/views /srv/pglab/scratch/rd-save/views 2>&1 | grep -v 'character special' | head -3; sudo du -sh /srv/pglab/scratch/rd-save | cut -f1; grep -c . /srv/pglab/scratch/rd-save/uids.start; cat /srv/pglab/scratch/rd-save/master.start /srv/pglab/scratch/rd-save/layers.start
+  701M
+  273
+  dfb2cfb3ac777dbc 9375b72f48c800f5 
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: file 2023/07/IMG_0140.jpg
+  [rc=0]
+  both apps answer again

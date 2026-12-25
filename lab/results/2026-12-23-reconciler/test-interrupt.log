@@ -1,0 +1,41 @@
+PASS  interrupt/trash                                14 kill points, each ends like an undisturbed run
+PASS  interrupt/trash                                nothing lost at any kill point
+PASS  interrupt/trash-directory                      16 kill points, each ends like an undisturbed run
+PASS  interrupt/trash-directory                      nothing lost at any kill point
+PASS  interrupt/ingest                               17 kill points, each ends like an undisturbed run
+PASS  interrupt/ingest                               nothing lost at any kill point
+PASS  interrupt/ingest-new-directory                 17 kill points, each ends like an undisturbed run
+PASS  interrupt/ingest-new-directory                 nothing lost at any kill point
+PASS  interrupt/ingest-renamed-new-directory         25 kill points, each ends like an undisturbed run
+PASS  interrupt/ingest-renamed-new-directory         nothing lost at any kill point
+PASS  interrupt/same-new-directory-in-two-apps       18 kill points, each ends like an undisturbed run
+PASS  interrupt/same-new-directory-in-two-apps       nothing lost at any kill point
+PASS  interrupt/recreated-directory                  32 kill points, each ends like an undisturbed run
+PASS  interrupt/recreated-directory                  nothing lost at any kill point
+PASS  interrupt/deleted-directory-other-app-adds     22 kill points, each ends like an undisturbed run
+PASS  interrupt/deleted-directory-other-app-adds     nothing lost at any kill point
+PASS  interrupt/rename                               16 kill points, each ends like an undisturbed run
+PASS  interrupt/rename                               nothing lost at any kill point
+PASS  interrupt/rename-dir                           20 kill points, each ends like an undisturbed run
+PASS  interrupt/rename-dir                           nothing lost at any kill point
+PASS  interrupt/rename-dir-changed                   30 kill points, each ends like an undisturbed run
+PASS  interrupt/rename-dir-changed                   nothing lost at any kill point
+PASS  interrupt/rename-into-recreated-directory      21 kill points, each ends like an undisturbed run
+PASS  interrupt/rename-into-recreated-directory      nothing lost at any kill point
+PASS  interrupt/rename-dir-other-app-changed         31 kill points, each ends like an undisturbed run
+PASS  interrupt/rename-dir-other-app-changed         nothing lost at any kill point
+PASS  interrupt/conflict-delete-modify               17 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-delete-modify               nothing lost at any kill point
+PASS  interrupt/conflict-delete-modify-other-order   17 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-delete-modify-other-order   nothing lost at any kill point
+PASS  interrupt/conflict-delete-rename               14 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-delete-rename               nothing lost at any kill point
+PASS  interrupt/conflict-delete-rename-dir           22 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-delete-rename-dir           nothing lost at any kill point
+PASS  interrupt/conflict-keep-rename-dir             21 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-keep-rename-dir             nothing lost at any kill point
+PASS  interrupt/conflict-keep-modify                 12 kill points, each ends like an undisturbed run
+PASS  interrupt/conflict-keep-modify                 nothing lost at any kill point
+PASS  interrupt/own-library                          19 kill points, each ends like an undisturbed run
+PASS  interrupt/own-library                          nothing lost at any kill point
+SUMMARY 40 checks, 0 failed

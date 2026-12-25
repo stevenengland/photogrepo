@@ -1,0 +1,10 @@
+## index: 2025/06/PORTRAIT_03_4.jpg
+  start     uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] title='' caption='pp m_gone_back'
+  missing   absent; rows left in the database: files 1
+  write layer after that: nothing to carry over
+  back      uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] title='' caption='pp m_gone_back'
+## index with cleanup: 2025/06/PORTRAIT_05_1.jpg
+  start     uid=ptqhtboi68vgitt7 fav=1 albums=1 people=['BSG4X6'] title='' caption='pp keep'
+  missing   absent; rows left in the database: files 0
+  write layer after that: nothing to carry over
+  back      uid=ptqijht9l9re4p43 fav=0 albums=0 people=['BSG4X6'] title='' caption=''

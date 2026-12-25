@@ -1,0 +1,33 @@
+
+### Immich: delete for good -> master -> PhotoPrism
+  left the master after 1.2 s, gone in PhotoPrism after 2.1 s; Immich: absent; trash/: ./000029/immich/2025/06/PORTRAIT_02_1.jpg
+
+### Immich: upload (web or phone) -> master -> PhotoPrism
+  in the master after 1.0 s, in PhotoPrism after 2.2 s: uid=ptqiiqjvj8fc8tvq fav=0 albums=0 people=['BSG4X6'] title='Immich / 2026' caption=''; copies in Immich: 1
+
+### Immich: change description and rating -> does PhotoPrism get it?
+  sidecar copied to meta/immich/ after 1.0 s; PhotoPrism unchanged: True
+
+### PhotoPrism: delete for good -> master -> Immich
+  left the master after 0.6 s, gone from Immich's timeline after 1.3 s; Immich: id=25e9b43f TRASHED OFFLINE fav=True albums=1 people=['cdf2c8'] desc='im p_delete' rating=4; trash/: ./000036/photoprism/2025/06/PORTRAIT_02_2.jpg
+
+### PhotoPrism: upload by WebDAV -> master -> Immich
+  HTTP 201: in the master after 0.6 s, in Immich after 1.2 s: id=1c251f15 fav=False albums=0 people=['a06472'] desc='' rating=None
+
+### PhotoPrism: upload by the web page -> master -> Immich
+  in the master after 0.3 s after the upload finished as 2026/02/20260206_100000_FB6080CA.jpg, in Immich after 1.6 s after its start: id=1699fbf4 fav=False albums=0 people=['a06472'] desc='' rating=None
+
+### PhotoPrism: move a file (WebDAV) -> master -> Immich
+  before: Immich     id=197a99e3 fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+          PhotoPrism uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_rename'
+  HTTP 201; in the master after 0.8 s, in Immich after 1.3 s
+  after:  Immich     id=303d0c55 fav=False albums=0 people=['cdf2c8'] desc='im p_rename' rating=4
+          old path   id=197a99e3 TRASHED OFFLINE fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+          PhotoPrism uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='PORTRAIT 3 Pp / 2025' caption='pp p_rename'
+
+### PhotoPrism: change the caption -> does it reach the view, the master or Immich?
+  HTTP 200; files in write layer or master with the text: 0; Immich unchanged: True
+
+### control: untouched photo
+  before: Immich     id=08b2674b fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+          PhotoPrism uid=ptqhtboi68vgitt7 fav=1 albums=1 people=['BSG4X6'] title='' caption='pp keep'

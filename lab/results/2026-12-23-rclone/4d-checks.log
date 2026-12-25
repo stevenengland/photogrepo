@@ -1,0 +1,18 @@
+
+### 1 does reading a file back through the mount really read the NAS? (written and closed through the mount, then changed on the NAS disk, same size and time)
+  read back, untouched:             equal
+  read back after damage on the NAS: difference noticed
+
+### 2 somebody else puts a file under the name the reconciler is about to use (rw mount listed the directory before)
+  - default --dir-cache-time 5m
+      name taken? checked through the mount after 0.0 s: NO
+      name taken? checked through the mount after 1.5 s: NO
+      rename onto that name (what a missed check leads to): ok; on the NAS now: 'photo from the app'
+  - --dir-cache-time 0s
+      name taken? checked through the mount after 0.0 s: yes
+      name taken? checked through the mount after 1.5 s: yes
+      rename onto that name (what a missed check leads to): ok; on the NAS now: 'photo from the app'
+  - --dir-cache-time 0s --attr-timeout 0s
+      name taken? checked through the mount after 0.0 s: yes
+      name taken? checked through the mount after 1.5 s: yes
+      rename onto that name (what a missed check leads to): ok; on the NAS now: 'photo from the app'

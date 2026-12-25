@@ -1,0 +1,5 @@
+# Test only: the PhotoPrism view with redirect_dir=on instead of nofollow.
+volumes:
+  view:
+    driver_opts:
+      o: "lowerdir=${PG_LOWER},upperdir=${PG_UPPER},workdir=${PG_WORK},xino=off,index=off,metacopy=off,redirect_dir=on"

@@ -1,0 +1,66 @@
+before: Immich: 325 in the timeline, 871 offline, 1 in trash | PhotoPrism files: 494 present, 247 missing; photos: 489 of 736 visible
+  views (entries, bytes readable) immich: 10 10; photoprism: 10 10
+
+read rclone killed (SIGKILL)
+  views immich: ls: reading directory '/mnt/view': Transport endpoint is not connected 0 head: cannot open '/mnt/view/rc/keep.jpg' for reading: Stale file handle 0; photoprism: ls: general io error: Transport endpoint is not connected (os error 107) 0 head: cannot open '/live/view/rc/keep.jpg' for reading: Stale file handle 0
+scan 1 in both apps: Immich HTTP 204, PhotoPrism HTTP 200 after 3 s
+  Immich: 0 in the timeline, 1197 offline, 0 in trash | PhotoPrism files: 0 present, 741 missing; photos: 0 of 736 visible
+scan 2 in both apps (PhotoPrism with cleanup): Immich HTTP 204, PhotoPrism HTTP 200 after 7 s
+  Immich: 0 in the timeline, 1197 offline, 0 in trash | PhotoPrism files: NULL present, NULL missing; photos: NULL of 0 visible
+  Immich's log: 2 03 PM     LOG [Microservices:LibraryService] Finished scan of library 30af4ff0-d8e8-4113-953d-f9c834cee18f: queued 0 file(s) for import, offlined 0, onlined 0 and refreshed 0 asset(s)
+      1 58 PM     LOG [Microservices:LibraryService] Starting scan of 1 import path(s) for library 30af4ff0-d8e8-4113-953d-f9c834cee18f
+      1 58 PM     LOG [Microservices:LibraryService] Finished scan of library 30af4ff0-d8e8-4113-953d-f9c834cee18f: queued 1 file(s) for import, offlined 2, onlined 0 and refreshed 0 asset(s)
+      1 55 PM     LOG [Microservices:LibraryService] Starting scan of 1 import path(s) for library 30af4ff0-d8e8-4113-953d-f9c834cee18f
+      1 55 PM     LOG [Microservices:LibraryService] Finished scan of library 30af4ff0-d8e8-4113-953d-f9c834cee18f: queued 0 file(s) for import, offlined 0, onlined 0 and refreshed 0 asset(s)
+      1 54 PM     LOG [Microservices:LibraryService] Starting scan of 1 import path(s) for library 30af4ff0-d8e8-4113-953d-f9c834cee18f
+  PhotoPrism's log: 2 level=info msg="removed 1 files and 1 photos"
+      1 level=info msg="removed 494 files and 489 photos"
+      1 level=info msg="removed 3 files and 3 photos"
+      1 level=info msg="removed 2 files and 2 photos"
+      1 level=info msg="purge: flagged photo soak21/trip/x/p_128_508 as deleted"
+      1 level=info msg="purge: flagged photo soak21/trip/x/p_127_503 as deleted"
+  live pass meanwhile: nothing to carry over; master listing unchanged: True
+
+rclone started again, nothing else
+  views immich: ls: reading directory '/mnt/view': Transport endpoint is not connected 0 head: cannot open '/mnt/view/rc/keep.jpg' for reading: Stale file handle 0; photoprism: ls: general io error: Transport endpoint is not connected (os error 107) 0 head: cannot open '/live/view/rc/keep.jpg' for reading: Stale file handle 0
+views swapped onto the new mount, containers NOT restarted (frozen 1.33 s)
+  views immich: 10 10; photoprism: 10 10
+scan in both apps
+  Immich: 325 in the timeline, 871 offline, 1 in trash | PhotoPrism files: 494 present, 0 missing; photos: 489 of 489 visible
+  same as before the kill: False
+  keep: Immich id=6671fb8a fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+        PhotoPrism uid=ptqin2apjgt9jsb4 fav=0 albums=0 people=['SQ23MI'] title='' caption=''
+
+################ second run, PhotoPrism without cleanup
+keep: PhotoPrism uid=ptqin2apjgt9jsb4 fav=1 albums=0 people=['SQ23MI'] title='' caption='pp keep'
+before: Immich: 325 in the timeline, 871 offline, 1 in trash | PhotoPrism files: 494 present, 0 missing; photos: 489 of 489 visible
+  views (entries, bytes readable) immich: 10 10; photoprism: 10 10
+
+read rclone killed (SIGKILL)
+  views immich: ls: reading directory '/mnt/view': Transport endpoint is not connected 0 head: cannot open '/mnt/view/rc/keep.jpg' for reading: Stale file handle 0; photoprism: ls: general io error: Transport endpoint is not connected (os error 107) 0 head: cannot open '/live/view/rc/keep.jpg' for reading: Stale file handle 0
+  the service's own check says the views are alive: {'immich': False, 'photoprism': False}
+scan 1 in both apps: Immich HTTP 204, PhotoPrism HTTP 200 after 3 s
+  Immich: 0 in the timeline, 1197 offline, 0 in trash | PhotoPrism files: 0 present, 494 missing; photos: 0 of 489 visible
+scan 2 in both apps: Immich HTTP 204, PhotoPrism HTTP 200 after 1 s
+  Immich: 0 in the timeline, 1197 offline, 0 in trash | PhotoPrism files: 0 present, 494 missing; photos: 0 of 489 visible
+  Immich's log: 1 36 PM     LOG [Microservices:LibraryService] Starting scan of 1 import path(s) for library 30af4ff0-d8e8-4113-953d-f9c834cee18f
+      1 36 PM     LOG [Microservices:LibraryService] Finished scan of library 30af4ff0-d8e8-4113-953d-f9c834cee18f: queued 0 file(s) for import, offlined 0, onlined 0 and refreshed 0 asset(s)
+      1 30 PM     LOG [Microservices:LibraryService] Starting scan of 1 import path(s) for library 30af4ff0-d8e8-4113-953d-f9c834cee18f
+      1 30 PM     LOG [Microservices:LibraryService] Finished scan of library 30af4ff0-d8e8-4113-953d-f9c834cee18f: queued 0 file(s) for import, offlined 326, onlined 0 and refreshed 0 asset(s)
+  PhotoPrism's log: 1 level=info msg="removed 494 files and 489 photos"
+      1 level=info msg="purge: flagged photo soak21/trip/x/p_128_508 as deleted"
+      1 level=info msg="purge: flagged photo soak21/trip/x/p_127_503 as deleted"
+      1 level=info msg="purge: flagged photo soak21/trip/x/m_131_521 as deleted"
+      1 level=info msg="purge: flagged photo soak21/trip/x/m_127_506 as deleted"
+      1 level=info msg="purge: flagged photo soak21/trip/x-91/p_9_32 as deleted"
+  live pass meanwhile: nothing to carry over; master listing unchanged: True
+
+rclone started again, nothing else
+  views immich: ls: reading directory '/mnt/view': Transport endpoint is not connected 0 head: cannot open '/mnt/view/rc/keep.jpg' for reading: Stale file handle 0; photoprism: ls: general io error: Transport endpoint is not connected (os error 107) 0 head: cannot open '/live/view/rc/keep.jpg' for reading: Stale file handle 0
+views swapped onto the new mount, containers NOT restarted (frozen 1.35 s)
+  views immich: 10 10; photoprism: 10 10
+scan in both apps
+  Immich: 325 in the timeline, 871 offline, 1 in trash | PhotoPrism files: 494 present, 0 missing; photos: 489 of 489 visible
+  same as before the kill: True
+  keep: Immich id=6671fb8a fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+        PhotoPrism uid=ptqin2apjgt9jsb4 fav=1 albums=0 people=['SQ23MI'] title='' caption='pp keep'

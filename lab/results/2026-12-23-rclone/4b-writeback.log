@@ -1,0 +1,47 @@
+
+### --vfs-cache-mode off; the NAS refuses the write (permission)
+  error reported at close: Operation not permitted (0.1 s)
+  on the NAS: nothing
+  fault removed, 60 s later on the NAS: nothing
+
+### --vfs-cache-mode off; the SFTP server is stopped
+  error reported at close: Input/output error (0.1 s)
+  on the NAS: nothing
+  fault removed, 60 s later on the NAS: nothing
+
+### --vfs-cache-mode writes --vfs-write-back 0s; the NAS refuses the write (permission)
+  open, write, fsync, close, rename: all reported success (0.0 s)
+  on the NAS: nothing
+  rc vfs/stats: uploadsInProgress=0 uploadsQueued=0 erroredFiles=0
+  fault removed, 60 s later on the NAS: nothing
+  rclone unmounted and started again, 12 s later on the NAS: f.done 3000000 bytes 
+
+### --vfs-cache-mode writes --vfs-write-back 0s; the SFTP server is stopped
+  open, write, fsync, close, rename: all reported success (0.0 s)
+  on the NAS: nothing
+  rc vfs/stats: uploadsInProgress=0 uploadsQueued=0 erroredFiles=0
+  fault removed, 60 s later on the NAS: nothing
+  rclone unmounted and started again, 12 s later on the NAS: f.done 3000000 bytes 
+
+### --vfs-cache-mode writes; the NAS refuses the write (permission)
+  open, write, fsync, close, rename: all reported success (0.1 s)
+  on the NAS: nothing
+  rc vfs/stats: uploadsInProgress=0 uploadsQueued=1 erroredFiles=0
+  fault removed, 60 s later on the NAS: f.done 3000000 bytes 
+  rclone unmounted and started again, 12 s later on the NAS: f.done 3000000 bytes 
+
+### --vfs-cache-mode writes; the SFTP server is stopped
+  open, write, fsync, close, rename: all reported success (0.0 s)
+  on the NAS: nothing
+  rc vfs/stats: uploadsInProgress=0 uploadsQueued=1 erroredFiles=0
+  fault removed, 60 s later on the NAS: f.done 3000000 bytes 
+  rclone unmounted and started again, 12 s later on the NAS: f.done 3000000 bytes 
+
+### waiting for the upload: --vfs-cache-mode writes (5 s write-back), 60 MB file
+  open, write, fsync, close, rename: all reported success (0.8 s)
+  uploadsInProgress=0 uploadsQueued=1 erroredFiles=0 | NAS: nothing
+  uploadsInProgress=0 uploadsQueued=1 erroredFiles=0 | NAS: nothing
+  uploadsInProgress=0 uploadsQueued=1 erroredFiles=0 | NAS: nothing
+  uploadsInProgress=0 uploadsQueued=0 erroredFiles=0 | NAS: big.done 60000000 bytes 
+  uploadsInProgress=0 uploadsQueued=0 erroredFiles=0 | NAS: big.done 60000000 bytes 
+  uploadsInProgress=0 uploadsQueued=0 erroredFiles=0 | NAS: big.done 60000000 bytes 

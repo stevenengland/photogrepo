@@ -1,0 +1,12 @@
+# Test only: the view comes from a host directory with rslave propagation instead of a Docker volume, so that
+# it can be swapped underneath the running container. /mnt/view stays the path Immich sees.
+services:
+  immich-server:
+    volumes: !override
+      - ${PG_STATE}/library:/data
+      - ${PG_STATE}/cache:/cache
+      - /etc/localtime:/etc/localtime:ro
+      - type: bind
+        source: /srv/pglab/scratch/live-app-views/immich
+        target: /mnt
+        bind: {propagation: rslave}

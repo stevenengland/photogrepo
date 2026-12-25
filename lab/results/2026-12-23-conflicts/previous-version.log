@@ -1,0 +1,15 @@
+PASS  undecided conflict in re-created dir           open: every original and version still exists (repo or write layer)
+FAIL  undecided conflict in re-created dir           open: view of a as expected (4 files)   {'d/2.jpg', 'd/1.jpg', 'd/sub/3.jpg', 'd/fresh.jpg'}
+PASS  undecided conflict in re-created dir           open: view of b as expected (8 files)
+PASS  same, new photo with sidecar                   open: every original and version still exists (repo or write layer)
+FAIL  same, new photo with sidecar                   open: view of a as expected (4 files)   {'d/2.jpg', 'd/1.jpg', 'd/sub/3.jpg'}
+PASS  same, new photo with sidecar                   open: view of b as expected (7 files)
+PASS  threshold blocks, re-created dir               open: every original and version still exists (repo or write layer)
+FAIL  threshold blocks, re-created dir               open: view of a as expected (5 files)   {'d/1.jpg', 'd/2.jpg', 'd/sub/3.jpg'}
+PASS  threshold blocks, re-created dir               open: view of b as expected (7 files)
+FAIL  same path trashed twice                        open: every original and version still exists (repo or write layer)   ['d/1.jpg']
+PASS  same path trashed twice                        open: view of a as expected (4 files)
+PASS  same path trashed twice                        open: view of b as expected (4 files)
+PASS  same path trashed twice                        open: view of c as expected (4 files)
+  trash: ['d/1.jpg', 'd/2.jpg', 'd/sub/3.jpg']
+FAIL  cycle of one app                               conflict respected   

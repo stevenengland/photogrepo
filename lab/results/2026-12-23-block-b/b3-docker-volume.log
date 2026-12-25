@@ -1,0 +1,89 @@
+
+### 1 create the volume: nothing is mounted yet
+$ mkvol pgb-view /srv/pglab/nas/nfs4ro-ext4/master /srv/pglab/local/ext4/blockb/vol/upper /srv/pglab/local/ext4/blockb/vol/work
+  pgb-view
+  [rc=0]
+$ grep -c 'volumes/pgb-view' /proc/mounts
+  0
+  [rc=1]
+
+### 2 two default (unprivileged) containers use the volume; the daemon mounts it on first use
+$ docker run -d --name pgb-v1 -v pgb-view:/data alpine:3 sleep 3600
+  cb8d1f82393a50dd86e5c03a89bb4a5a9d8968b90e8eef8607d30bf1b7f76a27
+  [rc=0]
+$ docker run -d --name pgb-v2 -v pgb-view:/data alpine:3 sleep 3600
+  1e414fc751c701bca5893621e70770ddbda985566fb3e8388d7f07e9c5daafd3
+  [rc=0]
+$ grep 'volumes/pgb-view' /proc/mounts | cut -c1-230
+  overlay /var/lib/docker/volumes/pgb-view/_data overlay rw,relatime,lowerdir=/srv/pglab/nas/nfs4ro-ext4/master,upperdir=/srv/pglab/local/ext4/blockb/vol/upper,workdir=/srv/pglab/local/ext4/blockb/vol/work,uuid=on,xino=off,nouserxat
+  [rc=0]
+$ docker exec pgb-v1 sh -c 'ls /data | tr "\n" " "; rm /data/2022/01/IMG_0003.jpg; echo new > /data/2022/01/UPLOAD.jpg; chmod 600 /data/2022/01/IMG_0004.jpg'
+  2022 2023 2024 2025   [rc=0]
+$ docker exec pgb-v2 sh -c 'ls /data/2022/01 | tr "\n" " "'
+  IMG_0001.jpg IMG_0002.jpg IMG_0004.jpg IMG_0005.jpg IMG_0006.jpg UPLOAD.jpg   [rc=0]
+$ sudo ls -la /srv/pglab/local/ext4/blockb/vol/upper/2022/01/
+  total 192
+  drwxrwxr-x+ 2 agent agent   4096 Dec 23 09:31 .
+  drwxrwxr-x+ 3 agent agent   4096 Dec 23 09:26 ..
+  c---------  2 root  root    0, 0 Dec 23 09:31 IMG_0003.jpg
+  -rw-------+ 1 agent agent 174673 Jan 21  2022 IMG_0004.jpg
+  -rw-r--r--  1 root  root       4 Dec 23 09:31 UPLOAD.jpg
+  [rc=0]
+$ docker exec -u 1000:1000 pgb-v1 sh -c 'id -u; rm /data/2022/01/IMG_0005.jpg && echo deleted-as-uid-1000; touch /data/2022/01/x && echo created-as-uid-1000'
+  1000
+  deleted-as-uid-1000
+  created-as-uid-1000
+  [rc=0]
+
+### 3 stop one container: still mounted. Stop the last one: the daemon unmounts
+$ docker rm -f pgb-v1 >/dev/null; grep -c 'volumes/pgb-view' /proc/mounts
+  1
+  [rc=0]
+$ docker rm -f pgb-v2 >/dev/null; grep -c 'volumes/pgb-view' /proc/mounts
+  0
+  [rc=1]
+
+### 4 refresh: with all users stopped the layers are free; change lower offline, clean upper, start again
+$ sudo touch /srv/pglab/nasdisk/ext4/master/2022/01/ADDED_OFFLINE.jpg; sudo rm /srv/pglab/local/ext4/blockb/vol/upper/2022/01/IMG_0003.jpg   # un-delete IMG_0003
+  [rc=0]
+$ docker run --rm -v pgb-view:/data alpine:3 sh -c ls /data/2022/01 | tr "\n" " "
+  ADDED_OFFLINE.jpg IMG_0001.jpg IMG_0002.jpg IMG_0003.jpg IMG_0004.jpg IMG_0006.jpg UPLOAD.jpg x   [rc=0]
+$ sudo rm /srv/pglab/nasdisk/ext4/master/2022/01/ADDED_OFFLINE.jpg
+  [rc=0]
+
+### 5 failure: lower path does not exist (e.g. NAS not mounted and lowerdir is a subdirectory of the mount point)
+$ mkvol pgb-view-bad /srv/pglab/scratch/not-mounted/master /srv/pglab/local/ext4/blockb/vol/upper /srv/pglab/local/ext4/blockb/vol/work
+  pgb-view-bad
+  [rc=0]
+$ docker run --rm -v pgb-view-bad:/data alpine:3 ls /data
+  docker: Error response from daemon: error while mounting volume '/var/lib/docker/volumes/pgb-view-bad/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pgb-view-bad/_data, data: lowerdir=/srv/pglab/scratch/not-mounted/master,upperdir=/srv/pglab/local/ext4/blockb/vol/upper,workdir=/srv/pglab/local/ext4/blockb/vol/work,xino=off,index=off,metacopy=off,redirect_dir=off: no such file or directory
+  
+  Run 'docker run --help' for more information
+  [rc=127]
+
+### 6 failure: NAS not mounted and lowerdir IS the bare mount point (empty directory exists)
+$ mkvol pgb-view-nomount /srv/pglab/scratch/empty-mountpoint /srv/pglab/local/ext4/blockb/vol/upper2 /srv/pglab/local/ext4/blockb/vol/work2
+  pgb-view-nomount
+  [rc=0]
+$ docker run --rm -v pgb-view-nomount:/data alpine:3 sh -c ls /data | wc -l; echo "container started on an EMPTY view"
+  0
+  container started on an EMPTY view
+  [rc=0]
+
+### 7 failure: upper directory missing
+$ sudo rm -rf /srv/pglab/local/ext4/blockb/vol/upper2
+  [rc=0]
+$ docker run --rm -v pgb-view-nomount:/data alpine:3 ls /data
+  docker: Error response from daemon: error while mounting volume '/var/lib/docker/volumes/pgb-view-nomount/_data': failed to mount local volume: mount overlay:/var/lib/docker/volumes/pgb-view-nomount/_data, data: lowerdir=/srv/pglab/scratch/empty-mountpoint,upperdir=/srv/pglab/local/ext4/blockb/vol/upper2,workdir=/srv/pglab/local/ext4/blockb/vol/work2,xino=off,index=off,metacopy=off,redirect_dir=off: no such file or directory
+  
+  Run 'docker run --help' for more information
+  [rc=127]
+
+### 8 the same volume in compose syntax
+  volumes:
+    view:
+      driver: local
+      driver_opts:
+        type: overlay
+        device: overlay
+        o: "lowerdir=<nas-mount>/master,upperdir=<local>/upper,workdir=<local>/work,xino=off,index=off,metacopy=off,redirect_dir=off"

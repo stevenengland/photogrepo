@@ -1,0 +1,674 @@
+PASS  delete-vs-modify/policy/del-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/del-first              conflict reported and skipped
+PASS  delete-vs-modify/policy/del-first              originals of the conflict untouched
+PASS  delete-vs-modify/policy/del-first              deleting app's write layer untouched
+PASS  delete-vs-modify/policy/del-first              changed version still in the write layer
+PASS  delete-vs-modify/policy/del-first              open: every original and version still exists (repo or write layer)
+PASS  delete-vs-modify/policy/del-first              open: view of a as expected (5 files)
+PASS  delete-vs-modify/policy/del-first              open: view of b as expected (6 files)
+PASS  delete-vs-modify/policy/del-first              second run changes nothing
+PASS  delete-vs-modify/policy/del-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/del-first              file stays in the master as p/one.jpg
+PASS  delete-vs-modify/policy/del-first              deleting app sees it again
+PASS  delete-vs-modify/policy/del-first              original not in the trash
+PASS  delete-vs-modify/policy/del-first              journal names the cause (policy)
+PASS  delete-vs-modify/policy/del-first              settled: every original and version still exists
+PASS  delete-vs-modify/policy/del-first              settled: view of a as expected (6 files)
+PASS  delete-vs-modify/policy/del-first              settled: view of b as expected (6 files)
+PASS  delete-vs-modify/policy/del-first              second run changes nothing
+PASS  delete-vs-modify/policy/del-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/del-first              gone from master and both views
+PASS  delete-vs-modify/policy/del-first              original in the trash
+PASS  delete-vs-modify/policy/del-first              changed version in the trash beside it
+PASS  delete-vs-modify/policy/del-first              journal names the cause (policy)
+PASS  delete-vs-modify/policy/del-first              settled: every original and version still exists
+PASS  delete-vs-modify/policy/del-first              settled: view of a as expected (5 files)
+PASS  delete-vs-modify/policy/del-first              settled: view of b as expected (5 files)
+PASS  delete-vs-modify/policy/del-first              second run changes nothing
+PASS  delete-vs-modify/decided/del-first             unrelated delete carried out
+PASS  delete-vs-modify/decided/del-first             file stays in the master as p/one.jpg
+PASS  delete-vs-modify/decided/del-first             deleting app sees it again
+PASS  delete-vs-modify/decided/del-first             original not in the trash
+PASS  delete-vs-modify/decided/del-first             journal names the cause (decision of)
+PASS  delete-vs-modify/decided/del-first             settled: every original and version still exists
+PASS  delete-vs-modify/decided/del-first             settled: view of a as expected (6 files)
+PASS  delete-vs-modify/decided/del-first             settled: view of b as expected (6 files)
+PASS  delete-vs-modify/decided/del-first             second run changes nothing
+PASS  delete-vs-modify/decided/del-first             decision used up
+PASS  delete-vs-modify/decided/del-first             unrelated delete carried out
+PASS  delete-vs-modify/decided/del-first             gone from master and both views
+PASS  delete-vs-modify/decided/del-first             original in the trash
+PASS  delete-vs-modify/decided/del-first             changed version in the trash beside it
+PASS  delete-vs-modify/decided/del-first             journal names the cause (decision of)
+PASS  delete-vs-modify/decided/del-first             settled: every original and version still exists
+PASS  delete-vs-modify/decided/del-first             settled: view of a as expected (5 files)
+PASS  delete-vs-modify/decided/del-first             settled: view of b as expected (5 files)
+PASS  delete-vs-modify/decided/del-first             second run changes nothing
+PASS  delete-vs-modify/decided/del-first             decision used up
+PASS  delete-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/chg-first              conflict reported and skipped
+PASS  delete-vs-modify/policy/chg-first              originals of the conflict untouched
+PASS  delete-vs-modify/policy/chg-first              deleting app's write layer untouched
+PASS  delete-vs-modify/policy/chg-first              changed version still in the write layer
+PASS  delete-vs-modify/policy/chg-first              open: every original and version still exists (repo or write layer)
+PASS  delete-vs-modify/policy/chg-first              open: view of a as expected (6 files)
+PASS  delete-vs-modify/policy/chg-first              open: view of b as expected (5 files)
+PASS  delete-vs-modify/policy/chg-first              second run changes nothing
+PASS  delete-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/chg-first              file stays in the master as p/one.jpg
+PASS  delete-vs-modify/policy/chg-first              deleting app sees it again
+PASS  delete-vs-modify/policy/chg-first              original not in the trash
+PASS  delete-vs-modify/policy/chg-first              journal names the cause (policy)
+PASS  delete-vs-modify/policy/chg-first              settled: every original and version still exists
+PASS  delete-vs-modify/policy/chg-first              settled: view of a as expected (6 files)
+PASS  delete-vs-modify/policy/chg-first              settled: view of b as expected (6 files)
+PASS  delete-vs-modify/policy/chg-first              second run changes nothing
+PASS  delete-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-modify/policy/chg-first              gone from master and both views
+PASS  delete-vs-modify/policy/chg-first              original in the trash
+PASS  delete-vs-modify/policy/chg-first              changed version in the trash beside it
+PASS  delete-vs-modify/policy/chg-first              journal names the cause (policy)
+PASS  delete-vs-modify/policy/chg-first              settled: every original and version still exists
+PASS  delete-vs-modify/policy/chg-first              settled: view of a as expected (5 files)
+PASS  delete-vs-modify/policy/chg-first              settled: view of b as expected (5 files)
+PASS  delete-vs-modify/policy/chg-first              second run changes nothing
+PASS  delete-vs-modify/decided/chg-first             unrelated delete carried out
+PASS  delete-vs-modify/decided/chg-first             file stays in the master as p/one.jpg
+PASS  delete-vs-modify/decided/chg-first             deleting app sees it again
+PASS  delete-vs-modify/decided/chg-first             original not in the trash
+PASS  delete-vs-modify/decided/chg-first             journal names the cause (decision of)
+PASS  delete-vs-modify/decided/chg-first             settled: every original and version still exists
+PASS  delete-vs-modify/decided/chg-first             settled: view of a as expected (6 files)
+PASS  delete-vs-modify/decided/chg-first             settled: view of b as expected (6 files)
+PASS  delete-vs-modify/decided/chg-first             second run changes nothing
+PASS  delete-vs-modify/decided/chg-first             decision used up
+PASS  delete-vs-modify/decided/chg-first             unrelated delete carried out
+PASS  delete-vs-modify/decided/chg-first             gone from master and both views
+PASS  delete-vs-modify/decided/chg-first             original in the trash
+PASS  delete-vs-modify/decided/chg-first             changed version in the trash beside it
+PASS  delete-vs-modify/decided/chg-first             journal names the cause (decision of)
+PASS  delete-vs-modify/decided/chg-first             settled: every original and version still exists
+PASS  delete-vs-modify/decided/chg-first             settled: view of a as expected (5 files)
+PASS  delete-vs-modify/decided/chg-first             settled: view of b as expected (5 files)
+PASS  delete-vs-modify/decided/chg-first             second run changes nothing
+PASS  delete-vs-modify/decided/chg-first             decision used up
+PASS  delete-vs-rename/policy/del-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/del-first              conflict reported and skipped
+PASS  delete-vs-rename/policy/del-first              originals of the conflict untouched
+PASS  delete-vs-rename/policy/del-first              deleting app's write layer untouched
+PASS  delete-vs-rename/policy/del-first              changed version still in the write layer
+PASS  delete-vs-rename/policy/del-first              open: every original and version still exists (repo or write layer)
+PASS  delete-vs-rename/policy/del-first              open: view of a as expected (5 files)
+PASS  delete-vs-rename/policy/del-first              open: view of b as expected (6 files)
+PASS  delete-vs-rename/policy/del-first              second run changes nothing
+PASS  delete-vs-rename/policy/del-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/del-first              file stays in the master as p/new.jpg
+PASS  delete-vs-rename/policy/del-first              deleting app sees it again
+PASS  delete-vs-rename/policy/del-first              original not in the trash
+PASS  delete-vs-rename/policy/del-first              journal names the cause (policy)
+PASS  delete-vs-rename/policy/del-first              settled: every original and version still exists
+PASS  delete-vs-rename/policy/del-first              settled: view of a as expected (6 files)
+PASS  delete-vs-rename/policy/del-first              settled: view of b as expected (6 files)
+PASS  delete-vs-rename/policy/del-first              second run changes nothing
+PASS  delete-vs-rename/policy/del-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/del-first              gone from master and both views
+PASS  delete-vs-rename/policy/del-first              original in the trash
+PASS  delete-vs-rename/policy/del-first              journal names the cause (policy)
+PASS  delete-vs-rename/policy/del-first              settled: every original and version still exists
+PASS  delete-vs-rename/policy/del-first              settled: view of a as expected (5 files)
+PASS  delete-vs-rename/policy/del-first              settled: view of b as expected (5 files)
+PASS  delete-vs-rename/policy/del-first              second run changes nothing
+PASS  delete-vs-rename/decided/del-first             unrelated delete carried out
+PASS  delete-vs-rename/decided/del-first             file stays in the master as p/new.jpg
+PASS  delete-vs-rename/decided/del-first             deleting app sees it again
+PASS  delete-vs-rename/decided/del-first             original not in the trash
+PASS  delete-vs-rename/decided/del-first             journal names the cause (decision of)
+PASS  delete-vs-rename/decided/del-first             settled: every original and version still exists
+PASS  delete-vs-rename/decided/del-first             settled: view of a as expected (6 files)
+PASS  delete-vs-rename/decided/del-first             settled: view of b as expected (6 files)
+PASS  delete-vs-rename/decided/del-first             second run changes nothing
+PASS  delete-vs-rename/decided/del-first             decision used up
+PASS  delete-vs-rename/decided/del-first             unrelated delete carried out
+PASS  delete-vs-rename/decided/del-first             gone from master and both views
+PASS  delete-vs-rename/decided/del-first             original in the trash
+PASS  delete-vs-rename/decided/del-first             journal names the cause (decision of)
+PASS  delete-vs-rename/decided/del-first             settled: every original and version still exists
+PASS  delete-vs-rename/decided/del-first             settled: view of a as expected (5 files)
+PASS  delete-vs-rename/decided/del-first             settled: view of b as expected (5 files)
+PASS  delete-vs-rename/decided/del-first             second run changes nothing
+PASS  delete-vs-rename/decided/del-first             decision used up
+PASS  delete-vs-rename/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/chg-first              conflict reported and skipped
+PASS  delete-vs-rename/policy/chg-first              originals of the conflict untouched
+PASS  delete-vs-rename/policy/chg-first              deleting app's write layer untouched
+PASS  delete-vs-rename/policy/chg-first              changed version still in the write layer
+PASS  delete-vs-rename/policy/chg-first              open: every original and version still exists (repo or write layer)
+PASS  delete-vs-rename/policy/chg-first              open: view of a as expected (6 files)
+PASS  delete-vs-rename/policy/chg-first              open: view of b as expected (5 files)
+PASS  delete-vs-rename/policy/chg-first              second run changes nothing
+PASS  delete-vs-rename/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/chg-first              file stays in the master as p/new.jpg
+PASS  delete-vs-rename/policy/chg-first              deleting app sees it again
+PASS  delete-vs-rename/policy/chg-first              original not in the trash
+PASS  delete-vs-rename/policy/chg-first              journal names the cause (policy)
+PASS  delete-vs-rename/policy/chg-first              settled: every original and version still exists
+PASS  delete-vs-rename/policy/chg-first              settled: view of a as expected (6 files)
+PASS  delete-vs-rename/policy/chg-first              settled: view of b as expected (6 files)
+PASS  delete-vs-rename/policy/chg-first              second run changes nothing
+PASS  delete-vs-rename/policy/chg-first              unrelated delete carried out
+PASS  delete-vs-rename/policy/chg-first              gone from master and both views
+PASS  delete-vs-rename/policy/chg-first              original in the trash
+PASS  delete-vs-rename/policy/chg-first              journal names the cause (policy)
+PASS  delete-vs-rename/policy/chg-first              settled: every original and version still exists
+PASS  delete-vs-rename/policy/chg-first              settled: view of a as expected (5 files)
+PASS  delete-vs-rename/policy/chg-first              settled: view of b as expected (5 files)
+PASS  delete-vs-rename/policy/chg-first              second run changes nothing
+PASS  delete-vs-rename/decided/chg-first             unrelated delete carried out
+PASS  delete-vs-rename/decided/chg-first             file stays in the master as p/new.jpg
+PASS  delete-vs-rename/decided/chg-first             deleting app sees it again
+PASS  delete-vs-rename/decided/chg-first             original not in the trash
+PASS  delete-vs-rename/decided/chg-first             journal names the cause (decision of)
+PASS  delete-vs-rename/decided/chg-first             settled: every original and version still exists
+PASS  delete-vs-rename/decided/chg-first             settled: view of a as expected (6 files)
+PASS  delete-vs-rename/decided/chg-first             settled: view of b as expected (6 files)
+PASS  delete-vs-rename/decided/chg-first             second run changes nothing
+PASS  delete-vs-rename/decided/chg-first             decision used up
+PASS  delete-vs-rename/decided/chg-first             unrelated delete carried out
+PASS  delete-vs-rename/decided/chg-first             gone from master and both views
+PASS  delete-vs-rename/decided/chg-first             original in the trash
+PASS  delete-vs-rename/decided/chg-first             journal names the cause (decision of)
+PASS  delete-vs-rename/decided/chg-first             settled: every original and version still exists
+PASS  delete-vs-rename/decided/chg-first             settled: view of a as expected (5 files)
+PASS  delete-vs-rename/decided/chg-first             settled: view of b as expected (5 files)
+PASS  delete-vs-rename/decided/chg-first             second run changes nothing
+PASS  delete-vs-rename/decided/chg-first             decision used up
+PASS  dir-delete-vs-modify/policy/del-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/del-first          conflict reported and skipped
+PASS  dir-delete-vs-modify/policy/del-first          originals of the conflict untouched
+PASS  dir-delete-vs-modify/policy/del-first          deleting app's write layer untouched
+PASS  dir-delete-vs-modify/policy/del-first          changed version still in the write layer
+PASS  dir-delete-vs-modify/policy/del-first          open: every original and version still exists (repo or write layer)
+PASS  dir-delete-vs-modify/policy/del-first          open: view of a as expected (3 files)
+PASS  dir-delete-vs-modify/policy/del-first          open: view of b as expected (7 files)
+PASS  dir-delete-vs-modify/policy/del-first          second run changes nothing
+PASS  dir-delete-vs-modify/policy/del-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/del-first          other files of the directory in the trash
+PASS  dir-delete-vs-modify/policy/del-first          file stays in the master as d/1.jpg
+PASS  dir-delete-vs-modify/policy/del-first          deleting app sees it again
+PASS  dir-delete-vs-modify/policy/del-first          original not in the trash
+PASS  dir-delete-vs-modify/policy/del-first          journal names the cause (policy)
+PASS  dir-delete-vs-modify/policy/del-first          settled: every original and version still exists
+PASS  dir-delete-vs-modify/policy/del-first          settled: view of a as expected (5 files)
+PASS  dir-delete-vs-modify/policy/del-first          settled: view of b as expected (5 files)
+PASS  dir-delete-vs-modify/policy/del-first          second run changes nothing
+PASS  dir-delete-vs-modify/policy/del-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/del-first          other files of the directory in the trash
+PASS  dir-delete-vs-modify/policy/del-first          gone from master and both views
+PASS  dir-delete-vs-modify/policy/del-first          original in the trash
+PASS  dir-delete-vs-modify/policy/del-first          changed version in the trash beside it
+PASS  dir-delete-vs-modify/policy/del-first          journal names the cause (policy)
+PASS  dir-delete-vs-modify/policy/del-first          settled: every original and version still exists
+PASS  dir-delete-vs-modify/policy/del-first          settled: view of a as expected (4 files)
+PASS  dir-delete-vs-modify/policy/del-first          settled: view of b as expected (4 files)
+PASS  dir-delete-vs-modify/policy/del-first          second run changes nothing
+PASS  dir-delete-vs-modify/decided/del-first         unrelated delete carried out
+PASS  dir-delete-vs-modify/decided/del-first         other files of the directory in the trash
+PASS  dir-delete-vs-modify/decided/del-first         file stays in the master as d/1.jpg
+PASS  dir-delete-vs-modify/decided/del-first         deleting app sees it again
+PASS  dir-delete-vs-modify/decided/del-first         original not in the trash
+PASS  dir-delete-vs-modify/decided/del-first         journal names the cause (decision of)
+PASS  dir-delete-vs-modify/decided/del-first         settled: every original and version still exists
+PASS  dir-delete-vs-modify/decided/del-first         settled: view of a as expected (5 files)
+PASS  dir-delete-vs-modify/decided/del-first         settled: view of b as expected (5 files)
+PASS  dir-delete-vs-modify/decided/del-first         second run changes nothing
+PASS  dir-delete-vs-modify/decided/del-first         decision used up
+PASS  dir-delete-vs-modify/decided/del-first         unrelated delete carried out
+PASS  dir-delete-vs-modify/decided/del-first         other files of the directory in the trash
+PASS  dir-delete-vs-modify/decided/del-first         gone from master and both views
+PASS  dir-delete-vs-modify/decided/del-first         original in the trash
+PASS  dir-delete-vs-modify/decided/del-first         changed version in the trash beside it
+PASS  dir-delete-vs-modify/decided/del-first         journal names the cause (decision of)
+PASS  dir-delete-vs-modify/decided/del-first         settled: every original and version still exists
+PASS  dir-delete-vs-modify/decided/del-first         settled: view of a as expected (4 files)
+PASS  dir-delete-vs-modify/decided/del-first         settled: view of b as expected (4 files)
+PASS  dir-delete-vs-modify/decided/del-first         second run changes nothing
+PASS  dir-delete-vs-modify/decided/del-first         decision used up
+PASS  dir-delete-vs-modify/policy/chg-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/chg-first          conflict reported and skipped
+PASS  dir-delete-vs-modify/policy/chg-first          originals of the conflict untouched
+PASS  dir-delete-vs-modify/policy/chg-first          deleting app's write layer untouched
+PASS  dir-delete-vs-modify/policy/chg-first          changed version still in the write layer
+PASS  dir-delete-vs-modify/policy/chg-first          open: every original and version still exists (repo or write layer)
+PASS  dir-delete-vs-modify/policy/chg-first          open: view of a as expected (7 files)
+PASS  dir-delete-vs-modify/policy/chg-first          open: view of b as expected (3 files)
+PASS  dir-delete-vs-modify/policy/chg-first          second run changes nothing
+PASS  dir-delete-vs-modify/policy/chg-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/chg-first          other files of the directory in the trash
+PASS  dir-delete-vs-modify/policy/chg-first          file stays in the master as d/1.jpg
+PASS  dir-delete-vs-modify/policy/chg-first          deleting app sees it again
+PASS  dir-delete-vs-modify/policy/chg-first          original not in the trash
+PASS  dir-delete-vs-modify/policy/chg-first          journal names the cause (policy)
+PASS  dir-delete-vs-modify/policy/chg-first          settled: every original and version still exists
+PASS  dir-delete-vs-modify/policy/chg-first          settled: view of a as expected (5 files)
+PASS  dir-delete-vs-modify/policy/chg-first          settled: view of b as expected (5 files)
+PASS  dir-delete-vs-modify/policy/chg-first          second run changes nothing
+PASS  dir-delete-vs-modify/policy/chg-first          unrelated delete carried out
+PASS  dir-delete-vs-modify/policy/chg-first          other files of the directory in the trash
+PASS  dir-delete-vs-modify/policy/chg-first          gone from master and both views
+PASS  dir-delete-vs-modify/policy/chg-first          original in the trash
+PASS  dir-delete-vs-modify/policy/chg-first          changed version in the trash beside it
+PASS  dir-delete-vs-modify/policy/chg-first          journal names the cause (policy)
+PASS  dir-delete-vs-modify/policy/chg-first          settled: every original and version still exists
+PASS  dir-delete-vs-modify/policy/chg-first          settled: view of a as expected (4 files)
+PASS  dir-delete-vs-modify/policy/chg-first          settled: view of b as expected (4 files)
+PASS  dir-delete-vs-modify/policy/chg-first          second run changes nothing
+PASS  dir-delete-vs-modify/decided/chg-first         unrelated delete carried out
+PASS  dir-delete-vs-modify/decided/chg-first         other files of the directory in the trash
+PASS  dir-delete-vs-modify/decided/chg-first         file stays in the master as d/1.jpg
+PASS  dir-delete-vs-modify/decided/chg-first         deleting app sees it again
+PASS  dir-delete-vs-modify/decided/chg-first         original not in the trash
+PASS  dir-delete-vs-modify/decided/chg-first         journal names the cause (decision of)
+PASS  dir-delete-vs-modify/decided/chg-first         settled: every original and version still exists
+PASS  dir-delete-vs-modify/decided/chg-first         settled: view of a as expected (5 files)
+PASS  dir-delete-vs-modify/decided/chg-first         settled: view of b as expected (5 files)
+PASS  dir-delete-vs-modify/decided/chg-first         second run changes nothing
+PASS  dir-delete-vs-modify/decided/chg-first         decision used up
+PASS  dir-delete-vs-modify/decided/chg-first         unrelated delete carried out
+PASS  dir-delete-vs-modify/decided/chg-first         other files of the directory in the trash
+PASS  dir-delete-vs-modify/decided/chg-first         gone from master and both views
+PASS  dir-delete-vs-modify/decided/chg-first         original in the trash
+PASS  dir-delete-vs-modify/decided/chg-first         changed version in the trash beside it
+PASS  dir-delete-vs-modify/decided/chg-first         journal names the cause (decision of)
+PASS  dir-delete-vs-modify/decided/chg-first         settled: every original and version still exists
+PASS  dir-delete-vs-modify/decided/chg-first         settled: view of a as expected (4 files)
+PASS  dir-delete-vs-modify/decided/chg-first         settled: view of b as expected (4 files)
+PASS  dir-delete-vs-modify/decided/chg-first         second run changes nothing
+PASS  dir-delete-vs-modify/decided/chg-first         decision used up
+PASS  opaque-vs-modify/policy/del-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first              conflict reported and skipped
+PASS  opaque-vs-modify/policy/del-first              originals of the conflict untouched
+PASS  opaque-vs-modify/policy/del-first              deleting app's write layer untouched
+PASS  opaque-vs-modify/policy/del-first              changed version still in the write layer
+PASS  opaque-vs-modify/policy/del-first              open: every original and version still exists (repo or write layer)
+PASS  opaque-vs-modify/policy/del-first              open: view of a as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first              open: view of b as expected (6 files)
+PASS  opaque-vs-modify/policy/del-first              second run changes nothing
+PASS  opaque-vs-modify/policy/del-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first              other files of the directory in the trash
+PASS  opaque-vs-modify/policy/del-first              file stays in the master as d/1.jpg
+PASS  opaque-vs-modify/policy/del-first              deleting app sees it again
+PASS  opaque-vs-modify/policy/del-first              original not in the trash
+PASS  opaque-vs-modify/policy/del-first              journal names the cause (policy)
+PASS  opaque-vs-modify/policy/del-first              settled: every original and version still exists
+PASS  opaque-vs-modify/policy/del-first              settled: view of a as expected (6 files)
+PASS  opaque-vs-modify/policy/del-first              settled: view of b as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first              second run changes nothing
+PASS  opaque-vs-modify/policy/del-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first              other files of the directory in the trash
+PASS  opaque-vs-modify/policy/del-first              gone from master and both views
+PASS  opaque-vs-modify/policy/del-first              original in the trash
+PASS  opaque-vs-modify/policy/del-first              changed version in the trash beside it
+PASS  opaque-vs-modify/policy/del-first              journal names the cause (policy)
+PASS  opaque-vs-modify/policy/del-first              settled: every original and version still exists
+PASS  opaque-vs-modify/policy/del-first              settled: view of a as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first              settled: view of b as expected (4 files)
+PASS  opaque-vs-modify/policy/del-first              second run changes nothing
+PASS  opaque-vs-modify/decided/del-first             unrelated delete carried out
+PASS  opaque-vs-modify/decided/del-first             other files of the directory in the trash
+PASS  opaque-vs-modify/decided/del-first             file stays in the master as d/1.jpg
+PASS  opaque-vs-modify/decided/del-first             deleting app sees it again
+PASS  opaque-vs-modify/decided/del-first             original not in the trash
+PASS  opaque-vs-modify/decided/del-first             journal names the cause (decision of)
+PASS  opaque-vs-modify/decided/del-first             settled: every original and version still exists
+PASS  opaque-vs-modify/decided/del-first             settled: view of a as expected (6 files)
+PASS  opaque-vs-modify/decided/del-first             settled: view of b as expected (5 files)
+PASS  opaque-vs-modify/decided/del-first             second run changes nothing
+PASS  opaque-vs-modify/decided/del-first             decision used up
+PASS  opaque-vs-modify/decided/del-first             unrelated delete carried out
+PASS  opaque-vs-modify/decided/del-first             other files of the directory in the trash
+PASS  opaque-vs-modify/decided/del-first             gone from master and both views
+PASS  opaque-vs-modify/decided/del-first             original in the trash
+PASS  opaque-vs-modify/decided/del-first             changed version in the trash beside it
+PASS  opaque-vs-modify/decided/del-first             journal names the cause (decision of)
+PASS  opaque-vs-modify/decided/del-first             settled: every original and version still exists
+PASS  opaque-vs-modify/decided/del-first             settled: view of a as expected (5 files)
+PASS  opaque-vs-modify/decided/del-first             settled: view of b as expected (4 files)
+PASS  opaque-vs-modify/decided/del-first             second run changes nothing
+PASS  opaque-vs-modify/decided/del-first             decision used up
+PASS  opaque-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/chg-first              conflict reported and skipped
+PASS  opaque-vs-modify/policy/chg-first              originals of the conflict untouched
+PASS  opaque-vs-modify/policy/chg-first              deleting app's write layer untouched
+PASS  opaque-vs-modify/policy/chg-first              changed version still in the write layer
+PASS  opaque-vs-modify/policy/chg-first              open: every original and version still exists (repo or write layer)
+PASS  opaque-vs-modify/policy/chg-first              open: view of a as expected (6 files)
+PASS  opaque-vs-modify/policy/chg-first              open: view of b as expected (5 files)
+PASS  opaque-vs-modify/policy/chg-first              second run changes nothing
+PASS  opaque-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/chg-first              other files of the directory in the trash
+PASS  opaque-vs-modify/policy/chg-first              file stays in the master as d/1.jpg
+PASS  opaque-vs-modify/policy/chg-first              deleting app sees it again
+PASS  opaque-vs-modify/policy/chg-first              original not in the trash
+PASS  opaque-vs-modify/policy/chg-first              journal names the cause (policy)
+PASS  opaque-vs-modify/policy/chg-first              settled: every original and version still exists
+PASS  opaque-vs-modify/policy/chg-first              settled: view of a as expected (5 files)
+PASS  opaque-vs-modify/policy/chg-first              settled: view of b as expected (6 files)
+PASS  opaque-vs-modify/policy/chg-first              second run changes nothing
+PASS  opaque-vs-modify/policy/chg-first              unrelated delete carried out
+PASS  opaque-vs-modify/policy/chg-first              other files of the directory in the trash
+PASS  opaque-vs-modify/policy/chg-first              gone from master and both views
+PASS  opaque-vs-modify/policy/chg-first              original in the trash
+PASS  opaque-vs-modify/policy/chg-first              changed version in the trash beside it
+PASS  opaque-vs-modify/policy/chg-first              journal names the cause (policy)
+PASS  opaque-vs-modify/policy/chg-first              settled: every original and version still exists
+PASS  opaque-vs-modify/policy/chg-first              settled: view of a as expected (4 files)
+PASS  opaque-vs-modify/policy/chg-first              settled: view of b as expected (5 files)
+PASS  opaque-vs-modify/policy/chg-first              second run changes nothing
+PASS  opaque-vs-modify/decided/chg-first             unrelated delete carried out
+PASS  opaque-vs-modify/decided/chg-first             other files of the directory in the trash
+PASS  opaque-vs-modify/decided/chg-first             file stays in the master as d/1.jpg
+PASS  opaque-vs-modify/decided/chg-first             deleting app sees it again
+PASS  opaque-vs-modify/decided/chg-first             original not in the trash
+PASS  opaque-vs-modify/decided/chg-first             journal names the cause (decision of)
+PASS  opaque-vs-modify/decided/chg-first             settled: every original and version still exists
+PASS  opaque-vs-modify/decided/chg-first             settled: view of a as expected (5 files)
+PASS  opaque-vs-modify/decided/chg-first             settled: view of b as expected (6 files)
+PASS  opaque-vs-modify/decided/chg-first             second run changes nothing
+PASS  opaque-vs-modify/decided/chg-first             decision used up
+PASS  opaque-vs-modify/decided/chg-first             unrelated delete carried out
+PASS  opaque-vs-modify/decided/chg-first             other files of the directory in the trash
+PASS  opaque-vs-modify/decided/chg-first             gone from master and both views
+PASS  opaque-vs-modify/decided/chg-first             original in the trash
+PASS  opaque-vs-modify/decided/chg-first             changed version in the trash beside it
+PASS  opaque-vs-modify/decided/chg-first             journal names the cause (decision of)
+PASS  opaque-vs-modify/decided/chg-first             settled: every original and version still exists
+PASS  opaque-vs-modify/decided/chg-first             settled: view of a as expected (4 files)
+PASS  opaque-vs-modify/decided/chg-first             settled: view of b as expected (5 files)
+PASS  opaque-vs-modify/decided/chg-first             second run changes nothing
+PASS  opaque-vs-modify/decided/chg-first             decision used up
+PASS  opaque-vs-modify/policy/del-first/userxattr    unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first/userxattr    conflict reported and skipped
+PASS  opaque-vs-modify/policy/del-first/userxattr    originals of the conflict untouched
+PASS  opaque-vs-modify/policy/del-first/userxattr    deleting app's write layer untouched
+PASS  opaque-vs-modify/policy/del-first/userxattr    changed version still in the write layer
+PASS  opaque-vs-modify/policy/del-first/userxattr    open: every original and version still exists (repo or write layer)
+PASS  opaque-vs-modify/policy/del-first/userxattr    open: view of a as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    open: view of b as expected (6 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    second run changes nothing
+PASS  opaque-vs-modify/policy/del-first/userxattr    unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first/userxattr    other files of the directory in the trash
+PASS  opaque-vs-modify/policy/del-first/userxattr    file stays in the master as d/1.jpg
+PASS  opaque-vs-modify/policy/del-first/userxattr    deleting app sees it again
+PASS  opaque-vs-modify/policy/del-first/userxattr    original not in the trash
+PASS  opaque-vs-modify/policy/del-first/userxattr    journal names the cause (policy)
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: every original and version still exists
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: view of a as expected (6 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: view of b as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    second run changes nothing
+PASS  opaque-vs-modify/policy/del-first/userxattr    unrelated delete carried out
+PASS  opaque-vs-modify/policy/del-first/userxattr    other files of the directory in the trash
+PASS  opaque-vs-modify/policy/del-first/userxattr    gone from master and both views
+PASS  opaque-vs-modify/policy/del-first/userxattr    original in the trash
+PASS  opaque-vs-modify/policy/del-first/userxattr    changed version in the trash beside it
+PASS  opaque-vs-modify/policy/del-first/userxattr    journal names the cause (policy)
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: every original and version still exists
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: view of a as expected (5 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    settled: view of b as expected (4 files)
+PASS  opaque-vs-modify/policy/del-first/userxattr    second run changes nothing
+PASS  outdated-decision                              not used
+PASS  outdated-decision                              reported as outdated
+PASS  outdated-decision                              not used (policy delete neither)
+PASS  outdated-decision                              reported as outdated
+PASS  outdated-decision                              not used (policy keep neither)
+PASS  outdated-decision                              reported as outdated
+PASS  outdated-decision                              listing says OUTDATED
+PASS  outdated-decision                              old state id refused
+PASS  outdated-decision                              open: every original and version still exists (repo or write layer)
+PASS  outdated-decision                              open: view of a as expected (6 files)
+PASS  outdated-decision                              open: view of b as expected (7 files)
+PASS  outdated-decision                              new decision carried out
+PASS  outdated-decision                              settled: every original and version still exists
+PASS  outdated-decision                              settled: view of a as expected (6 files)
+PASS  outdated-decision                              settled: view of b as expected (6 files)
+PASS  outdated-decision                              second run changes nothing
+PASS  decision-conflict-gone                         reported and removed
+PASS  decision-conflict-gone                         plain delete goes to trash
+PASS  decision-conflict-gone                         settled: every original and version still exists
+PASS  decision-conflict-gone                         settled: view of a as expected (6 files)
+PASS  decision-conflict-gone                         settled: view of b as expected (6 files)
+PASS  clear-decision                                 withdrawn decision not carried out
+PASS  clear-decision                                 open: every original and version still exists (repo or write layer)
+PASS  clear-decision                                 open: view of a as expected (6 files)
+PASS  clear-decision                                 open: view of b as expected (7 files)
+PASS  decision-beats-policy                          decided file kept, other one by policy
+PASS  decision-beats-policy                          settled: every original and version still exists
+PASS  decision-beats-policy                          settled: view of a as expected (6 files)
+PASS  decision-beats-policy                          settled: view of b as expected (6 files)
+PASS  threshold/policy-delete                        blocked
+PASS  threshold/policy-delete                        nothing changed
+PASS  threshold/policy-delete                        open: every original and version still exists (repo or write layer)
+PASS  threshold/policy-delete                        open: view of a as expected (4 files)
+PASS  threshold/policy-delete                        open: view of b as expected (7 files)
+PASS  threshold/policy-delete                        confirmed: carried out, decision survived the block
+PASS  threshold/policy-delete                        settled: every original and version still exists
+PASS  threshold/policy-delete                        settled: view of a as expected (4 files)
+PASS  threshold/policy-delete                        settled: view of b as expected (4 files)
+PASS  threshold/policy-delete                        second run changes nothing
+PASS  threshold/policy-keep                          blocked
+PASS  threshold/policy-keep                          nothing changed
+PASS  threshold/policy-keep                          open: every original and version still exists (repo or write layer)
+PASS  threshold/policy-keep                          open: view of a as expected (4 files)
+PASS  threshold/policy-keep                          open: view of b as expected (7 files)
+PASS  threshold/policy-keep                          confirmed: carried out, decision survived the block
+PASS  threshold/policy-keep                          settled: every original and version still exists
+PASS  threshold/policy-keep                          settled: view of a as expected (6 files)
+PASS  threshold/policy-keep                          settled: view of b as expected (6 files)
+PASS  threshold/policy-keep                          second run changes nothing
+PASS  two-in-one-directory/dir-delete                one open conflict holds the directory
+PASS  two-in-one-directory/dir-delete                open: every original and version still exists (repo or write layer)
+PASS  two-in-one-directory/dir-delete                open: view of a as expected (4 files)
+PASS  two-in-one-directory/dir-delete                open: view of b as expected (7 files)
+PASS  two-in-one-directory/dir-delete                decision is still there
+PASS  two-in-one-directory/dir-delete                both carried out
+PASS  two-in-one-directory/dir-delete                settled: every original and version still exists
+PASS  two-in-one-directory/dir-delete                settled: view of a as expected (5 files)
+PASS  two-in-one-directory/dir-delete                settled: view of b as expected (5 files)
+PASS  two-in-one-directory/dir-delete                second run changes nothing
+PASS  two-in-one-directory/opaque                    one open conflict holds the directory
+PASS  two-in-one-directory/opaque                    open: every original and version still exists (repo or write layer)
+PASS  two-in-one-directory/opaque                    open: view of a as expected (5 files)
+PASS  two-in-one-directory/opaque                    open: view of b as expected (7 files)
+PASS  two-in-one-directory/opaque                    decision is still there
+PASS  two-in-one-directory/opaque                    both carried out
+PASS  two-in-one-directory/opaque                    settled: every original and version still exists
+PASS  two-in-one-directory/opaque                    settled: view of a as expected (6 files)
+PASS  two-in-one-directory/opaque                    settled: view of b as expected (6 files)
+PASS  two-in-one-directory/opaque                    second run changes nothing
+PASS  rename-out-of-deleted-dir/manual               nothing touched
+PASS  rename-out-of-deleted-dir/manual               open: every original and version still exists (repo or write layer)
+PASS  rename-out-of-deleted-dir/manual               open: view of a as expected (6 files)
+PASS  rename-out-of-deleted-dir/manual               open: view of b as expected (5 files)
+PASS  rename-out-of-deleted-dir/keep                 moved file kept at its new place
+PASS  rename-out-of-deleted-dir/keep                 settled: every original and version still exists
+PASS  rename-out-of-deleted-dir/keep                 settled: view of a as expected (5 files)
+PASS  rename-out-of-deleted-dir/keep                 settled: view of b as expected (5 files)
+PASS  rename-out-of-deleted-dir/delete               moved file gone, original in trash
+PASS  rename-out-of-deleted-dir/delete               settled: every original and version still exists
+PASS  rename-out-of-deleted-dir/delete               settled: view of a as expected (4 files)
+PASS  rename-out-of-deleted-dir/delete               settled: view of b as expected (4 files)
+PASS  own-library-delete/manual                      nothing touched
+PASS  own-library-delete/manual                      open: every original and version still exists (repo or write layer)
+PASS  own-library-delete/manual                      open: view of a as expected (8 files)
+PASS  own-library-delete/manual                      open: view of b as expected (8 files)
+PASS  own-library-delete/manual                      second run changes nothing
+PASS  own-library-delete/keep                        upload kept
+PASS  own-library-delete/keep                        settled: every original and version still exists
+PASS  own-library-delete/keep                        settled: view of a as expected (8 files)
+PASS  own-library-delete/keep                        settled: view of b as expected (8 files)
+PASS  own-library-delete/keep                        second run changes nothing
+PASS  own-library-delete/delete                      upload and changed version in trash
+PASS  own-library-delete/delete                      settled: every original and version still exists
+PASS  own-library-delete/delete                      settled: view of a as expected (7 files)
+PASS  own-library-delete/delete                      settled: view of b as expected (7 files)
+PASS  own-library-delete/delete                      second run changes nothing
+PASS  cycle-of-one-app                               conflict with the running app stays open
+PASS  cycle-of-one-app                               other delete carried out
+PASS  cycle-of-one-app                               running app's write layer untouched
+PASS  cycle-of-one-app                               open: every original and version still exists (repo or write layer)
+PASS  cycle-of-one-app                               open: view of a as expected (5 files)
+PASS  cycle-of-one-app                               open: view of b as expected (6 files)
+PASS  cycle-of-one-app                               carried out once both take part
+PASS  cycle-of-one-app                               settled: every original and version still exists
+PASS  cycle-of-one-app                               settled: view of a as expected (5 files)
+PASS  cycle-of-one-app                               settled: view of b as expected (5 files)
+PASS  same-path-trashed-twice                        the deleted one in the trash, the new one in the master
+PASS  same-path-trashed-twice                        settled: every original and version still exists
+PASS  same-path-trashed-twice                        settled: view of a as expected (5 files)
+PASS  same-path-trashed-twice                        settled: view of b as expected (5 files)
+PASS  same-path-trashed-twice                        settled: view of c as expected (5 files)
+PASS  same-path-trashed-twice                        the trash never overwrites
+PASS  same-path-trashed-twice                        settled: every original and version still exists
+PASS  same-path-trashed-twice                        settled: view of a as expected (5 files)
+PASS  same-path-trashed-twice                        settled: view of b as expected (5 files)
+PASS  same-path-trashed-twice                        settled: view of c as expected (5 files)
+PASS  rename-dir/plain                               master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/plain                               trash: empty
+PASS  rename-dir/plain                               app sees what it saw before
+PASS  rename-dir/plain                               no delete request counted
+PASS  rename-dir/plain                               settled: every original and version still exists
+PASS  rename-dir/plain                               settled: view of a as expected (7 files)
+PASS  rename-dir/plain                               settled: view of b as expected (7 files)
+PASS  rename-dir/plain                               second run changes nothing
+PASS  rename-dir/add-inside                          master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg d-new/n.jpg
+PASS  rename-dir/add-inside                          trash: empty
+PASS  rename-dir/add-inside                          app sees what it saw before
+PASS  rename-dir/add-inside                          settled: every original and version still exists
+PASS  rename-dir/add-inside                          settled: view of a as expected (8 files)
+PASS  rename-dir/add-inside                          settled: view of b as expected (8 files)
+PASS  rename-dir/add-inside                          second run changes nothing
+PASS  rename-dir/delete-inside                       master in one cycle: d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/delete-inside                       trash: d/1.jpg
+PASS  rename-dir/delete-inside                       app sees what it saw before
+PASS  rename-dir/delete-inside                       settled: every original and version still exists
+PASS  rename-dir/delete-inside                       settled: view of a as expected (6 files)
+PASS  rename-dir/delete-inside                       settled: view of b as expected (6 files)
+PASS  rename-dir/delete-inside                       second run changes nothing
+PASS  rename-dir/change-inside                       master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/change-inside                       trash: d/2.jpg
+PASS  rename-dir/change-inside                       app sees what it saw before
+PASS  rename-dir/change-inside                       settled: every original and version still exists
+PASS  rename-dir/change-inside                       settled: view of a as expected (7 files)
+PASS  rename-dir/change-inside                       settled: view of b as expected (7 files)
+PASS  rename-dir/change-inside                       second run changes nothing
+PASS  rename-dir/then-new-directory-at-old-name      master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg d/1.jpg d/n.jpg
+PASS  rename-dir/then-new-directory-at-old-name      trash: empty
+PASS  rename-dir/then-new-directory-at-old-name      app sees what it saw before
+PASS  rename-dir/then-new-directory-at-old-name      settled: every original and version still exists
+PASS  rename-dir/then-new-directory-at-old-name      settled: view of a as expected (9 files)
+PASS  rename-dir/then-new-directory-at-old-name      settled: view of b as expected (9 files)
+PASS  rename-dir/then-new-directory-at-old-name      second run changes nothing
+PASS  rename-dir/other-app-same-rename               master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/other-app-same-rename               trash: empty
+PASS  rename-dir/other-app-same-rename               settled: every original and version still exists
+PASS  rename-dir/other-app-same-rename               settled: view of a as expected (7 files)
+PASS  rename-dir/other-app-same-rename               settled: view of b as expected (7 files)
+PASS  rename-dir/other-app-same-rename               second run changes nothing
+PASS  rename-dir/other-app-other-name                master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg d-b/1.jpg d-b/2.jpg d-b/sub/3.jpg
+PASS  rename-dir/other-app-other-name                trash: empty
+PASS  rename-dir/other-app-other-name                settled: every original and version still exists
+PASS  rename-dir/other-app-other-name                settled: view of a as expected (10 files)
+PASS  rename-dir/other-app-other-name                settled: view of b as expected (10 files)
+PASS  rename-dir/other-app-other-name                second run changes nothing
+PASS  rename-dir/other-app-changed-inside            master in one cycle: d-new/1.jpg d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/other-app-changed-inside            trash: empty
+PASS  rename-dir/other-app-changed-inside            other app sees its version and sidecar at the new place
+PASS  rename-dir/other-app-changed-inside            changed version in its write layer and in derived/
+PASS  rename-dir/other-app-changed-inside            settled: every original and version still exists
+PASS  rename-dir/other-app-changed-inside            settled: view of a as expected (7 files)
+PASS  rename-dir/other-app-changed-inside            settled: view of b as expected (8 files)
+PASS  rename-dir/other-app-changed-inside            second run changes nothing
+PASS  rename-dir/other-app-deleted-inside/policy-keep master in one cycle: d-new/2.jpg d-new/sub/3.jpg d-new/1.jpg
+PASS  rename-dir/other-app-deleted-inside/policy-keep trash: empty
+PASS  rename-dir/other-app-deleted-inside/policy-keep other app sees it again
+PASS  rename-dir/other-app-deleted-inside/policy-keep settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-inside/policy-keep settled: view of a as expected (7 files)
+PASS  rename-dir/other-app-deleted-inside/policy-keep settled: view of b as expected (7 files)
+PASS  rename-dir/other-app-deleted-inside/policy-keep second run changes nothing
+PASS  rename-dir/other-app-deleted-inside/policy-delete master in one cycle: d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/other-app-deleted-inside/policy-delete trash: d/1.jpg
+PASS  rename-dir/other-app-deleted-inside/policy-delete gone from both views
+PASS  rename-dir/other-app-deleted-inside/policy-delete settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-inside/policy-delete settled: view of a as expected (6 files)
+PASS  rename-dir/other-app-deleted-inside/policy-delete settled: view of b as expected (6 files)
+PASS  rename-dir/other-app-deleted-inside/policy-delete second run changes nothing
+PASS  rename-dir/other-app-deleted-inside/decided-keep master in one cycle: d-new/2.jpg d-new/sub/3.jpg d-new/1.jpg
+PASS  rename-dir/other-app-deleted-inside/decided-keep trash: empty
+PASS  rename-dir/other-app-deleted-inside/decided-keep other app sees it again
+PASS  rename-dir/other-app-deleted-inside/decided-keep settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-inside/decided-keep settled: view of a as expected (7 files)
+PASS  rename-dir/other-app-deleted-inside/decided-keep settled: view of b as expected (7 files)
+PASS  rename-dir/other-app-deleted-inside/decided-keep second run changes nothing
+PASS  rename-dir/other-app-deleted-inside/decided-delete master in one cycle: d-new/2.jpg d-new/sub/3.jpg
+PASS  rename-dir/other-app-deleted-inside/decided-delete trash: d/1.jpg
+PASS  rename-dir/other-app-deleted-inside/decided-delete gone from both views
+PASS  rename-dir/other-app-deleted-inside/decided-delete settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-inside/decided-delete settled: view of a as expected (6 files)
+PASS  rename-dir/other-app-deleted-inside/decided-delete settled: view of b as expected (6 files)
+PASS  rename-dir/other-app-deleted-inside/decided-delete second run changes nothing
+PASS  rename-dir/other-app-deleted-inside/manual     master in one cycle: d-new/2.jpg d-new/sub/3.jpg d/1.jpg
+PASS  rename-dir/other-app-deleted-inside/manual     trash: empty
+PASS  rename-dir/other-app-deleted-inside/manual     open conflict
+PASS  rename-dir/other-app-deleted-inside/manual     renaming app still sees it at the new place only
+PASS  rename-dir/other-app-deleted-inside/manual     settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-inside/manual     settled: view of a as expected (7 files)
+PASS  rename-dir/other-app-deleted-inside/manual     settled: view of b as expected (6 files)
+PASS  rename-dir/other-app-deleted-inside/manual     second run changes nothing
+PASS  rename-dir/other-app-deleted-directory/delete  master in one cycle: 
+PASS  rename-dir/other-app-deleted-directory/delete  trash: d/1.jpg d/2.jpg d/sub/3.jpg
+PASS  rename-dir/other-app-deleted-directory/delete  settled: every original and version still exists
+PASS  rename-dir/other-app-deleted-directory/delete  settled: view of a as expected (4 files)
+PASS  rename-dir/other-app-deleted-directory/delete  settled: view of b as expected (4 files)
+PASS  rename-dir/other-app-deleted-directory/delete  second run changes nothing
+PASS  moved-out-new-file-at-old-name                 new file is in the master
+PASS  moved-out-new-file-at-old-name                 settled: every original and version still exists
+PASS  moved-out-new-file-at-old-name                 settled: view of a as expected (6 files)
+PASS  moved-out-new-file-at-old-name                 settled: view of b as expected (6 files)
+PASS  moved-out-new-file-at-old-name                 second run changes nothing
+PASS  rename-target-taken/by-a-rename                second original stays where it was
+PASS  rename-target-taken/by-a-rename                second app keeps its version
+PASS  rename-target-taken/by-a-rename                open: every original and version still exists (repo or write layer)
+PASS  rename-target-taken/by-a-rename                open: view of a as expected (7 files)
+PASS  rename-target-taken/by-a-rename                open: view of b as expected (7 files)
+PASS  rename-target-taken/by-a-rename                settled: every original and version still exists
+PASS  rename-target-taken/by-a-rename                settled: view of a as expected (7 files)
+PASS  rename-target-taken/by-a-rename                settled: view of b as expected (7 files)
+PASS  rename-target-taken/by-a-rename                second run changes nothing
+PASS  rename-target-taken/by-a-new-file              rename carried out, the other file stays in the write layer
+PASS  rename-target-taken/by-a-new-file              open: every original and version still exists (repo or write layer)
+PASS  rename-target-taken/by-a-new-file              open: view of a as expected (7 files)
+PASS  rename-target-taken/by-a-new-file              open: view of b as expected (7 files)
+PASS  rename-target-taken/by-a-new-file              settled: every original and version still exists
+PASS  rename-target-taken/by-a-new-file              settled: view of a as expected (7 files)
+PASS  rename-target-taken/by-a-new-file              settled: view of b as expected (7 files)
+PASS  rename-target-taken/by-a-new-file              second run changes nothing
+PASS  file-replaced-by-directory                     reported, the rest is carried out
+PASS  file-replaced-by-directory                     open: every original and version still exists (repo or write layer)
+PASS  file-replaced-by-directory                     open: view of a as expected (8 files)
+PASS  file-replaced-by-directory                     open: view of b as expected (8 files)
+PASS  redirect-refused                               refused 
+PASS  redirect-refused                               refused --on-conflict delete
+PASS  redirect-refused                               refused --confirm-deletes
+PASS  redirect-refused                               nothing changed for any app
+PASS  redirect-refused                               journal says so
+PASS  redirect-refused                               plan refuses too
+PASS  redirect-refused                               conflicts refuses too
+PASS  redirect-refused                               also if the app with the redirect is only watched
+PASS  rename-while-other-app-runs                    files the running app has changes for wait
+PASS  rename-while-other-app-runs                    open: every original and version still exists (repo or write layer)
+PASS  rename-while-other-app-runs                    open: view of a as expected (7 files)
+PASS  rename-while-other-app-runs                    open: view of b as expected (8 files)
+PASS  rename-while-other-app-runs                    carried out once both take part
+PASS  rename-while-other-app-runs                    settled: every original and version still exists
+PASS  rename-while-other-app-runs                    settled: view of a as expected (7 files)
+PASS  rename-while-other-app-runs                    settled: view of b as expected (8 files)
+SUMMARY 673 checks, 0 failed

@@ -1,0 +1,4 @@
+views on rclone, apps frozen 12.37 s; nothing to carry over
+read : --read-only --allow-other --default-permissions --uid 0 --gid 0 --umask 022 --dir-cache-time 87600h --attr-timeout 0s --contimeout 5s --timeout 10s --low-level-retries 2 --rc --rc-addr unix:///run/pglab-live/rc.sock --rc-no-auth
+write: --allow-other --default-permissions --vfs-cache-mode off --dir-cache-time 0s --contimeout 5s --timeout 10s --low-level-retries 2
+write mount restarted with --dir-cache-time 100ms, see p6b-rw-hang.log

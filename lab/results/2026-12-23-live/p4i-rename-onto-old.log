@@ -1,0 +1,8 @@
+## name of a deleted photo, index without cleanup
+  A uid=ptqijcfvjxt3yj3t fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+  B uid=ptqijcft7vh60a90 fav=1 albums=0 people=['BSG4X6'] title='' caption='state of B'
+  B at A's name: uid=ptqijcfvjxt3yj3t fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+## name of a deleted photo, index with cleanup
+  A uid=ptqijcgc4te5aji3 fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+  B uid=ptqijcg1oqnocrf9 fav=1 albums=0 people=['BSG4X6'] title='' caption='state of B'
+  B at A's name: uid=ptqijcg1oqnocrf9 fav=1 albums=0 people=['BSG4X6'] title='' caption='state of B'

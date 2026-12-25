@@ -1,0 +1,48 @@
+
+### A the raw rw mount passed into the unprivileged container
+
+--- rw mount: --allow-other 
+  uid 0 in the container: read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  uid 1000 in the container: read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: REFUSED (No such file or directory);chmod: ok;
+  uid 1000 on the host:    read: ok;create: ok;overwrite: ok;delete: ok;mkdir: REFUSED (File exists);delete a directory: REFUSED (No such file or directory);chmod: ok;
+  NAS tree: CHANGED
+
+--- rw mount: --allow-other --default-permissions
+  uid 0 in the container: read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (Permission denied);chmod: REFUSED (Operation not permitted);
+  uid 1000 in the container: read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (Permission denied);chmod: REFUSED (Operation not permitted);
+  uid 1000 on the host:    read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (Permission denied);chmod: REFUSED (Operation not permitted);
+  NAS tree: unchanged
+
+--- rw mount: --allow-other --default-permissions --umask 077
+  uid 0 in the container: sh: 1: cd: can't cd to /rcl;read: REFUSED (No such file or directory);create: REFUSED (Directory nonexistent);overwrite: REFUSED (Directory nonexistent);delete: ok;mkdir: REFUSED (No such file or directory);delete a directory: REFUSED (No such file or directory);chmod: REFUSED (No such file or directory);
+  uid 1000 in the container: sh: 1: cd: can't cd to /rcl;read: REFUSED (No such file or directory);create: REFUSED (Directory nonexistent);overwrite: REFUSED (Directory nonexistent);delete: ok;mkdir: REFUSED (No such file or directory);delete a directory: REFUSED (No such file or directory);chmod: REFUSED (No such file or directory);
+  uid 1000 on the host:    sh: 1: cd: can't cd to /mnt/pglab/t-dp/dperm;read: REFUSED (No such file or directory);create: REFUSED (Directory nonexistent);overwrite: REFUSED (Directory nonexistent);delete: ok;mkdir: REFUSED (No such file or directory);delete a directory: REFUSED (No such file or directory);chmod: REFUSED (No such file or directory);
+  NAS tree: unchanged
+
+--- rw mount: --allow-other --default-permissions --uid 1000000 --gid 1000000
+  uid 0 in the container: read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  uid 1000 in the container: read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (No such file or directory);chmod: REFUSED (Operation not permitted);
+  uid 1000 on the host:    read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (No such file or directory);chmod: REFUSED (Operation not permitted);
+  NAS tree: CHANGED
+
+### B overlay on a read-only mount with --default-permissions
+
+--- docker, app uid 1000; ro mount: --default-permissions --uid 1000 --gid 1000 --umask 022
+  read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  NAS tree: unchanged
+
+--- docker, app uid 1000; ro mount: --default-permissions (root:root)
+  read: ok;create: REFUSED (Permission denied);overwrite: REFUSED (Permission denied);delete: REFUSED (Permission denied);mkdir: REFUSED (Permission denied);delete a directory: REFUSED (Permission denied);chmod: REFUSED (Operation not permitted);
+  NAS tree: unchanged
+
+--- docker, app uid 0; ro mount: --default-permissions (root:root)
+  read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  NAS tree: unchanged
+
+--- lxc, app uid 1000; ro mount: --default-permissions --uid 1001000 --gid 1001000 --umask 022
+  read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  NAS tree: unchanged
+
+--- lxc, app uid 0; ro mount: --default-permissions --uid 1001000 --gid 1001000 --umask 022
+  read: ok;create: ok;overwrite: ok;delete: ok;mkdir: ok;delete a directory: ok;chmod: ok;
+  NAS tree: unchanged

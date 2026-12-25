@@ -1,0 +1,72 @@
+INFO  PRE  kernel 7.0.0-56-generic, uid=0, OVL_OPTS=''
+INFO  PRE  lower parent fs: nfs (/srv/pglab/nas/nfs4-ext4/pgo-test-39268.lower)   upper parent fs: ext2/ext3 (/srv/pglab/local/ext4/pgo-test-39268.upper)
+INFO  PRE  overlay module defaults: check_copy_up=N index=N metacopy=N nfs_export=N redirect_always_follow=Y redirect_dir=N redirect_max=256 xino_auto=Y 
+PASS  PRE  overlay mount works with this lower/upper combination
+INFO  PRE  effective mount options: rw,relatime,lowerdir=<L>/PRE,upperdir=<U>/PRE/upper,workdir=<U>/PRE/work,uuid=on,xino=off,nouserxattr
+PASS  T1  deleted file is gone from merged view
+PASS  T1  upper holds only a whiteout marker for it
+INFO  T1  whiteout looks like: character special file rdev=0:0 size=0
+PASS  T1  lower file still present
+PASS  T1  lower layer byte-identical (content, mode, size, mtime)
+PASS  T2  overwrite: new content lives in upper
+PASS  T2  append: upper copy = lower bytes + appended tail
+PASS  T2  lower layer byte-identical (content, mode, size, mtime)
+PASS  T3  chmod: metadata-only change copies the WHOLE file up (50 MiB, identical content) in 0.126 s
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+PASS  T3  utimes: metadata-only change copies the WHOLE file up (50 MiB, identical content) in 0.137 s
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+PASS  T3  setxattr: metadata-only change copies the WHOLE file up (50 MiB, identical content) in 0.156 s
+PASS  T3  lower layer byte-identical (content, mode, size, mtime)
+PASS  T4  rename(2) of a lower file within a directory succeeds
+PASS  T4  rename(2) of a lower file across directories succeeds
+PASS  T4  old names are whiteouts in upper
+PASS  T4  new names are full copies in upper (rename = copy-up + whiteout)
+INFO  T4  rename of the 50 MiB lower file took 0.153 s (cost = full copy from lower)
+INFO  T4  origin xattr on renamed file: trusted.overlay.origin=0x00fb3500080000000000000000000000000
+FAIL  T4  lower layer CHANGED: 9c9 < . 755 4096 1798017493.8020572010 --- 
+PASS  T5  rename(2) of a lower directory returns EXDEV (redirect_dir off)
+PASS  T5  mv falls back to copy+delete and succeeds
+PASS  T5  upper: whiteout at old dir name
+PASS  T5  upper: new dir holds full copies of the files
+INFO  T5  copied files carry origin xattr: no (plain new files -> rename only detectable by content hash)
+PASS  T5  lower layer byte-identical (content, mode, size, mtime)
+PASS  T5r  with redirect_dir=on rename(2) of a lower directory succeeds
+PASS  T5r  upper dir carries a redirect xattr and no file copies
+INFO  T5r  trusted.overlay.redirect=trip  (NOTE: redirect_dir makes offline lower changes unsupported)
+PASS  T5r  lower layer byte-identical (content, mode, size, mtime)
+PASS  T6  new file, new sidecar and new directory exist only in upper
+PASS  T6  new files carry no origin xattr (distinguishable from copy-ups)
+PASS  T6  sidecar creation did not copy up the photo next to it
+PASS  T6  lower layer byte-identical (content, mode, size, mtime)
+PASS  T7  rm -r of a directory with lower files succeeds
+PASS  T7  upper holds ONE whiteout for the whole directory (no per-file markers)
+PASS  T7  lower layer byte-identical (content, mode, size, mtime)
+PASS  T8  recreated file: plain regular file in upper, whiteout replaced
+PASS  T8  recreated file has no origin xattr (looks like 'modified', not like a copy-up)
+PASS  T8  recreated directory is marked opaque and hides the lower files
+PASS  T8  lower layer byte-identical (content, mode, size, mtime)
+PASS  T9  read-only open does not copy up
+PASS  T9  O_RDWR open WITHOUT a write already copies the file up (identical content -> classifier must hash)
+PASS  T9  lower layer byte-identical (content, mode, size, mtime)
+INFO  T10  st_dev:st_ino lower=59:128 merged-before=72:128 after-copy-up=72:128 after-remount=70:114
+PASS  T10  file st_ino/st_dev unchanged by copy-up (same mount)
+FAIL  T10  copied-up file st_ino/st_dev NOT stable across remount: 72:128 -> 70:114 (origin file handle not usable: userxattr-in-userns or lower fs without file handles)
+PASS  T10  untouched lower file keeps st_ino/st_dev across remount
+INFO  T10  directory st_ino same after remount (54:3) - not guaranteed when layers are on different filesystems and xino is off
+PASS  T11  remount after offline lower change + upper cleanup succeeds
+PASS  T11  merged listing is exactly the expected set
+PASS  T11  offline-added files readable with correct content
+PASS  T11  ingested file now served from lower with identical content
+PASS  T11  pending modification (still in upper) is still served
+PASS  T11  applied delete stays deleted
+PASS  T11  view is still fully writable (append to offline-added file, delete another)
+PASS  T11  every file in merged is readable
+INFO  T11  dmesg: overlayfs: null uuid in non-single lower fs 'pgo-test-39268.lower/T11', falling back to xino=off,index=off,nfs_export=off.;overlayfs: null uuid in non-single lower fs 'pgo-test-39268.lower/T11', falling back to xino=off,index=off,nfs_export=off.;
+PASS  T12a  (a) lower file deleted offline, upper copy-up left behind: file STAYS VISIBLE (served from upper) -> service must purge upper entries when it deletes in lower
+PASS  T12b  (b) stale whiteout (name gone from lower) is invisible and harmless by itself
+PASS  T12b  (b) ...but it HIDES a new lower file that later re-uses the name -> stale whiteouts must be removed
+PASS  T12c  (c) lower file replaced offline, nothing in upper: merged shows the NEW lower content
+PASS  T12c2  (c2) lower file replaced offline while upper holds a (metadata-only) copy-up: merged serves the STALE upper copy, new master version is hidden
+PASS  T12d  (d) opaque upper dir hides files added offline to the same lower dir
+----
+SUMMARY  pass=56 fail=2 info=12   (kernel 7.0.0-56-generic, lower fs nfs, upper fs ext2/ext3, opts '')

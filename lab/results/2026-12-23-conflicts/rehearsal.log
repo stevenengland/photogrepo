@@ -1,0 +1,119 @@
+source digest before: 73e85d0e33ee0e07
+
+### keep: the copy (same digest as the source: whiteouts and markers came along)
+  copy digest: 73e85d0e33ee0e07
+  f 2022/11/IMG_0080.jpg.xmp
+  f 2022/03/IMG_0020.jpg.xmp
+  c 2023/07/IMG_0140.jpg
+  f 2023/07/IMG_0140.jpg
+
+### keep: list
+  2023/07/IMG_0140.jpg   [state 39d06ac23f81]
+    original    dcb22abe3592ab20  195361 bytes  2023-07-19T13:44:00+00:00
+                <copy>/keep/master/originals/2023/07/IMG_0140.jpg
+    immich      delete  2026-12-23T10:07:48+00:00
+    photoprism  modified
+                d55220af47c58e96  198175 bytes  2026-12-23T10:07:47+00:00
+                <copy>/keep/photoprism/upper/2023/07/IMG_0140.jpg
+    decision    none
+    decide with --path '2023/07/IMG_0140.jpg' --state 39d06ac23f81 --take keep|delete
+  1 open conflict(s)
+
+### keep: a cycle without a decision
+    "on_conflict": "manual",
+    "conflicts": [
+    "applied": 2,
+      "conflict"
+      "conflict"
+    "blocked": null,
+  view of immich: 273 files, as expected; 2023/07/IMG_0140.jpg: absent
+  view of photoprism: 273 files, as expected; 2023/07/IMG_0140.jpg: d55220af47c58e96
+
+### keep: decide and apply
+  recorded: 2023/07/IMG_0140.jpg -> keep (carried out by the next apply)
+   "result": {
+    "applied": 4,
+    "skipped": [],
+    "blocked": null,
+    "resolved": [
+     [
+      "2023/07/IMG_0140.jpg",
+      "keep",
+      "decision of 2026-12-23T16:26:37+00:00"
+     ]
+    ]
+   }
+  }
+  view of immich: 274 files, as expected; 2023/07/IMG_0140.jpg: dcb22abe3592ab20
+  view of photoprism: 273 files, as expected; 2023/07/IMG_0140.jpg: d55220af47c58e96
+  journal: {"ts": "2026-12-23T16:26:37+00:00", "cycle": "20261223T162637Z", "app": "-", "action": "conflict", "path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "status": "keep", "by": "decision of 2026-12-23T16:26:37+00:00"}
+  journal: {"ts": "2026-12-23T16:26:37+00:00", "cycle": "20261223T162637Z", "app": "immich", "action": "sidecar-to-meta", "path": "2022/03/IMG_0020.jpg.xmp", "sha256": "86c6986b880e78379137bd96cbcb017beb0582f8d6bf57b91b04902bb249810b", "kept_in_write_layer": true, "replaces_master_sidecar": false}
+  journal: {"ts": "2026-12-23T16:26:37+00:00", "cycle": "20261223T162637Z", "app": "immich", "action": "sidecar-to-meta", "path": "2022/11/IMG_0080.jpg.xmp", "sha256": "46dded3e6bdc2011939f1f441bd622330f7b53be3435f52eb48a323360357d71", "kept_in_write_layer": true, "replaces_master_sidecar": true}
+  journal: {"ts": "2026-12-23T16:26:37+00:00", "cycle": "20261223T162637Z", "app": "immich", "action": "drop-delete", "path": "2023/07/IMG_0140.jpg", "conflict": "keep", "by": "decision of 2026-12-23T16:26:37+00:00"}
+  journal: {"ts": "2026-12-23T16:26:37+00:00", "cycle": "20261223T162637Z", "app": "photoprism", "action": "derived", "path": "2023/07/IMG_0140.jpg", "sha256": "d55220af47c58e96818e040ce939313286b5586df701d0c7776a02badb3ca11f", "derived_from": "dcb22abe3592ab20922cccab0b799ae4ce4cccd11ad5353c96f2591b86856b0d", "kept_in_write_layer": true, "conflict": "keep", "by": "decision of 2026-12-23T16:26:37+00:00"}
+  derived/d55220af47c58e96818e040ce939313286b5586df701d0c7776a02badb3ca11f/IMG_0140.jpg  198175 bytes
+  originals/2023/07/IMG_0140.jpg  195361 bytes
+  contents (sha256) that no longer exist anywhere: 0
+
+### keep: list afterwards
+  0 open conflict(s)
+
+### delete: the copy (same digest as the source: whiteouts and markers came along)
+  copy digest: 73e85d0e33ee0e07
+  f 2022/11/IMG_0080.jpg.xmp
+  f 2022/03/IMG_0020.jpg.xmp
+  c 2023/07/IMG_0140.jpg
+  f 2023/07/IMG_0140.jpg
+
+### delete: list
+  2023/07/IMG_0140.jpg   [state 39d06ac23f81]
+    original    dcb22abe3592ab20  195361 bytes  2023-07-19T13:44:00+00:00
+                <copy>/delete/master/originals/2023/07/IMG_0140.jpg
+    immich      delete  2026-12-23T10:07:48+00:00
+    photoprism  modified
+                d55220af47c58e96  198175 bytes  2026-12-23T10:07:47+00:00
+                <copy>/delete/photoprism/upper/2023/07/IMG_0140.jpg
+    decision    none
+    decide with --path '2023/07/IMG_0140.jpg' --state 39d06ac23f81 --take keep|delete
+  1 open conflict(s)
+
+### delete: a cycle without a decision
+    "on_conflict": "manual",
+    "conflicts": [
+    "applied": 2,
+      "conflict"
+      "conflict"
+    "blocked": null,
+  view of immich: 273 files, as expected; 2023/07/IMG_0140.jpg: absent
+  view of photoprism: 273 files, as expected; 2023/07/IMG_0140.jpg: d55220af47c58e96
+
+### delete: decide and apply
+  recorded: 2023/07/IMG_0140.jpg -> delete (carried out by the next apply)
+   "result": {
+    "applied": 4,
+    "skipped": [],
+    "blocked": null,
+    "resolved": [
+     [
+      "2023/07/IMG_0140.jpg",
+      "delete",
+      "decision of 2026-12-23T16:26:41+00:00"
+     ]
+    ]
+   }
+  }
+  view of immich: 273 files, as expected; 2023/07/IMG_0140.jpg: absent
+  view of photoprism: 272 files, as expected; 2023/07/IMG_0140.jpg: absent
+  journal: {"ts": "2026-12-23T16:26:41+00:00", "cycle": "20261223T162641Z", "app": "-", "action": "conflict", "path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "status": "delete", "by": "decision of 2026-12-23T16:26:41+00:00"}
+  journal: {"ts": "2026-12-23T16:26:41+00:00", "cycle": "20261223T162641Z", "app": "immich", "action": "sidecar-to-meta", "path": "2022/03/IMG_0020.jpg.xmp", "sha256": "86c6986b880e78379137bd96cbcb017beb0582f8d6bf57b91b04902bb249810b", "kept_in_write_layer": true, "replaces_master_sidecar": false}
+  journal: {"ts": "2026-12-23T16:26:41+00:00", "cycle": "20261223T162641Z", "app": "immich", "action": "sidecar-to-meta", "path": "2022/11/IMG_0080.jpg.xmp", "sha256": "46dded3e6bdc2011939f1f441bd622330f7b53be3435f52eb48a323360357d71", "kept_in_write_layer": true, "replaces_master_sidecar": true}
+  journal: {"ts": "2026-12-23T16:26:41+00:00", "cycle": "20261223T162641Z", "app": "immich", "action": "trash", "path": "2023/07/IMG_0140.jpg", "to": "trash/20261223T162641Z/2023/07/IMG_0140.jpg", "sha256": "dcb22abe3592ab20922cccab0b799ae4ce4cccd11ad5353c96f2591b86856b0d", "conflict": "delete", "by": "decision of 2026-12-23T16:26:41+00:00"}
+  journal: {"ts": "2026-12-23T16:26:41+00:00", "cycle": "20261223T162641Z", "app": "photoprism", "action": "trash-changed-version", "path": "2023/07/IMG_0140.jpg", "sha256": "d55220af47c58e96818e040ce939313286b5586df701d0c7776a02badb3ca11f", "to": "trash/20261223T162641Z/2023/07/IMG_0140.changed-by-photoprism.jpg", "changed_from": "dcb22abe3592ab20922cccab0b799ae4ce4cccd11ad5353c96f2591b86856b0d", "conflict": "delete", "by": "decision of 2026-12-23T16:26:41+00:00"}
+  trash/20261223T162641Z/2023/07/IMG_0140.jpg  195361 bytes
+  trash/20261223T162641Z/2023/07/IMG_0140.changed-by-photoprism.jpg  198175 bytes
+  contents (sha256) that no longer exist anywhere: 0
+
+### delete: list afterwards
+  0 open conflict(s)
+
+source digest after:  73e85d0e33ee0e07

@@ -1,0 +1,10 @@
+overlay /root/t/m overlay rw,relatime,lowerdir=l,upperdir=u,workdir=w,redirect_dir=nofollow,uuid=on,userxattr 0 0
+rm -r rc=0
+mkdir rc=0
+total 12
+drwxr-xr-x 3 root root 4096 Dec 23 09:38 .
+drwxr-xr-x 6 root root 4096 Dec 23 09:38 ..
+drwxr-xr-x 2 root root 4096 Dec 23 09:38 d
+# file: u/d
+user.overlay.opaque="y"
+

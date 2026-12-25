@@ -1,0 +1,59 @@
+names layer: 8 KiB for 5 x 300 KB; master owned by 4242, mode 600
+== trusted   [metacopy=off,redirect_dir=nofollow]
+   listing: ./app/del.jpg ./app/edit.jpg ./app/old.jpg ./app/ren.jpg ./app/touch.jpg 
+   app/old.jpg size 300000 owner 1000 mtime 2026-12-24 08:03:51.015227074 +0000
+   content identical under another name
+   app user reads it although the master is mode 600 of another owner
+   delete ok
+   file rename ok
+   edit ok (copy-up has data)
+   touch ok, content complete
+   directory rename: Invalid cross-device link
+dapp:4096 capp/ren.jpg:0 fapp/ren2.jpg:300000 fapp/touch.jpg:300000 capp/del.jpg:0 fapp/edit.jpg:300007 
+      2 trusted.overlay.impure="y"
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brCwAQADJY9mg=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDQAQAGgN8Dk=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDgAQAMR2x1w=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDwAQAImCMW4=
+      1 trusted.overlay.uuid=0stzN9/b21RZutMc5Nu7tFYA==
+   master unchanged
+   data file moved away under the view: No such file or directory
+== user xattr   [userxattr]
+   listing: ./app/del.jpg ./app/edit.jpg ./app/old.jpg ./app/ren.jpg ./app/touch.jpg 
+   app/old.jpg size 300000 owner 1000 mtime 2026-12-24 08:03:51.015227074 +0000
+   content identical under another name
+   app user reads it although the master is mode 600 of another owner
+   delete ok
+   file rename ok
+   edit ok (copy-up has data)
+   touch ok, content complete
+   directory rename: Invalid cross-device link
+dapp:4096 capp/ren.jpg:0 fapp/ren2.jpg:300000 fapp/touch.jpg:300000 capp/del.jpg:0 fapp/edit.jpg:300007 
+      2 user.overlay.impure="y"
+      1 user.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brEgAQACondsA=
+      1 user.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brFAAQAJZA+a8=
+      1 user.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brFQAQAIFs2rw=
+      1 user.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brFgAQAD855Rg=
+      1 user.overlay.uuid=0sGxdiJG6HQKaJU71hM27JiQ==
+   master unchanged
+   data file moved away under the view: No such file or directory
+== trusted, no other options   [redirect_dir=off]
+   listing: ./app/del.jpg ./app/edit.jpg ./app/old.jpg ./app/ren.jpg ./app/touch.jpg 
+   app/old.jpg size 300000 owner 1000 mtime 2026-12-24 08:03:51.015227074 +0000
+   content identical under another name
+   app user reads it although the master is mode 600 of another owner
+   delete ok
+   file rename ok
+   edit ok (copy-up has data)
+   touch ok, content complete
+   directory rename: Invalid cross-device link
+dapp:4096 capp/ren.jpg:0 fapp/ren2.jpg:300000 fapp/touch.jpg:300000 capp/del.jpg:0 fapp/edit.jpg:300007 
+      2 trusted.overlay.impure="y"
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brCwAQADJY9mg=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDQAQAGgN8Dk=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDgAQAMR2x1w=
+      1 trusted.overlay.origin=0sAPsdAAFKWJ5OeidF7LHWLhkbp9brDwAQAImCMW4=
+      1 trusted.overlay.uuid=0sfQEV1JCCTR60cqvcM6g86g==
+   master unchanged
+   data file moved away under the view: No such file or directory
+leftover: /srv/pglab/scratch/names2.9L6u /srv/pglab/local/ext4/names2.yq6y

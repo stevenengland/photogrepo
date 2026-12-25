@@ -1,0 +1,51 @@
+(the watcher was tested twice; in this first run steps 1 and 2 used a directory that was new in the master and had no inotify watch yet)
+watcher on: [Nest] 7  - 12/23/2026, 7:17:38 PM     LOG [Microservices:LibraryService] Starting to watch library 30af4ff0-d8e8-4113-953d-f9c834cee18f with import path(s) /mn
+1 new file in the master, view not renewed:   Immich NOT within 15 s; visible in the view: yes
+2 new file written through Immich's own view: Immich NOT within 25 s
+3 view renewed (swap), no scan:               Immich after 5.5 s; visible in the view: yes
+4 file written through the view after a swap:  Immich after 5.1 s
+5 same, after switching the watcher off and on: Immich after 5.2 s; the file of step 3: after 0.0 s
+6 watcher off, one scan: master seen, view seen, swap seen, view2 seen, view3 seen
+2025/06/PORTRAIT_01_2.jpg -> 2025/06/PORTRAIT_01_2-new.jpg
+  before: id=3f3752a1 fav=False albums=0 people=['559e5d'] desc='im m_rename' rating=4
+  copy (sidecar:false): HTTP 204 
+  after:  id=3f3752a1 fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4; sidecar file changed: False
+2025/06/PORTRAIT_01_3.jpg -> 2025/moved/PORTRAIT_01_3.jpg
+  before: id=3a7a0d58 fav=False albums=0 people=['559e5d'] desc='im m_move' rating=4
+  copy (sidecar:false): HTTP 204 
+  after:  id=3a7a0d58 fav=True albums=1 people=['559e5d'] desc='im m_move' rating=4; sidecar file changed: False
+2024/05/IMG_0212.jpg -> 2024/05-trip/IMG_0212.jpg
+  before: id=41a62e34 fav=False albums=0 people=[] desc='im m_rendir0' rating=4
+  copy (sidecar:false): HTTP 204 
+  after:  id=41a62e34 fav=True albums=1 people=[] desc='im m_rendir0' rating=4; sidecar file changed: False
+before:               id=f690f464 fav=False albums=0 people=['a06472'] desc='' rating=None
+library scan:         id=f690f464 fav=False albums=0 people=['a06472'] desc='' rating=None
+sidecar job, missing: HTTP 200, after 10.9 s: id=f690f464 fav=False albums=0 people=['a06472'] desc='fromsidecar' rating=3
+content of the same sidecar changed, library scan: id=f690f464 fav=False albums=0 people=['a06472'] desc='fromsidecar' rating=3
+  sidecar job, missing: id=f690f464 fav=False albums=0 people=['a06472'] desc='fromsidecar' rating=3
+  sidecar job, all:     id=f690f464 fav=False albums=0 people=['a06472'] desc='changedsidecar' rating=3
+  refresh-metadata for this photo: id=f690f464 fav=False albums=0 people=['a06472'] desc='changedsidecar' rating=3
+
+### watcher, second run: existing directory, inotify watches counted
+   watches on the current view: 44, on other mounts: 0
+watcher on
+1 new file in the master, view not renewed:     Immich NOT within 15 s; in the view: yes
+2 new file through Immich's own view:           Immich after 5.2 s
+3.0 new file in the master, then swap:          Immich after 5.4 s; in the view: yes; watches on the current view: 44, on other mounts: 0
+4.0 new file through the view after that swap:   Immich after 5.3 s
+3.1 new file in the master, then swap:          Immich after 5.3 s; in the view: yes; watches on the current view: 44, on other mounts: 0
+4.1 new file through the view after that swap:   Immich after 5.3 s
+3.2 new file in the master, then swap:          Immich after 5.4 s; in the view: yes; watches on the current view: 44, on other mounts: 0
+4.2 new file through the view after that swap:   Immich after 5.3 s
+5 watcher switched off and on, file through view: Immich after 5.2 s; watches on the current view: 44, on other mounts: 0
+6 watcher off, one scan: seen 9 of 9
+
+### watcher plus view renewal, no scan
+delete a file                                  Immich after 0.3 s
+rename a file                                  Immich after 5.3 s
+move a file into a new directory               Immich after 5.6 s
+rename a directory                             Immich after 5.3 s
+replace a picture                              Immich NOT within 20 s
+5 more swaps in 5 s: untouched photos marked offline or trashed at any time: 0; rows of untouched photos rewritten: 0 of 306
+a scan afterwards still changes: []
+a replaced picture was picked up by the scan at the end (file size in Immich = size of the file)

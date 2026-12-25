@@ -1,0 +1,20 @@
+views on rclone now
+  [pass and swap: 0.27 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  counts after the move to rclone                            SAME  Immich: 265 in the timeline, 14 offline, 0 in trash | PhotoPrism files: 272 present, 1 missing; photos: 268 of 269 visible
+
+### read rclone killed (SIGKILL), views not renewed
+  immich sees 285 files; reading one: sha256sum: /mnt/view/2025/06/PORTRAIT_05_1.jpg: Transport endpoint is not connected
+  photoprism sees 272 files; reading one: sha256sum: /live/view/2025/06/PORTRAIT_05_1.jpg: Not connected
+  counts after 2 Immich scans and 1 PhotoPrism index         DIFFERENT
+      Immich: 265 in the timeline, 14 offline, 0 in trash | PhotoPrism files: 272 present, 1 missing; photos: 268 of 269 visible
+      Immich: 264 in the timeline, 15 offline, 0 in trash | PhotoPrism files: 272 present, 1 missing; photos: 268 of 269 visible
+  counts after PhotoPrism index with cleanup                 DIFFERENT
+      Immich: 265 in the timeline, 14 offline, 0 in trash | PhotoPrism files: 272 present, 1 missing; photos: 268 of 269 visible
+      Immich: 264 in the timeline, 15 offline, 0 in trash | PhotoPrism files: 272 present, 0 missing; photos: 268 of 268 visible
+  [pass and swap: 0.18 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  counts after rclone is back and one renewal                DIFFERENT
+      Immich: 265 in the timeline, 14 offline, 0 in trash | PhotoPrism files: 272 present, 1 missing; photos: 268 of 269 visible
+      Immich: 265 in the timeline, 14 offline, 0 in trash | PhotoPrism files: 272 present, 0 missing; photos: 268 of 268 visible
+  Immich                                                     SAME  id=08b2674b fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+  PhotoPrism                                                 SAME  uid=ptqhtboi68vgitt7 fav=1 albums=1 people=['BSG4X6'] title='' caption='pp keep'
+  reading works: True

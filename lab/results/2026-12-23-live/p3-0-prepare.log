@@ -1,0 +1,49 @@
+m_rename     2025/06/PORTRAIT_01_2.jpg
+   immich     id=69fdee5a fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4
+   photoprism uid=ptqhtbiiap5ztza6 fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_rename'
+m_move       2025/06/PORTRAIT_01_3.jpg
+   immich     id=9e0ec837 fav=True albums=1 people=['559e5d'] desc='im m_move' rating=4
+   photoprism uid=ptqhtbijpsyt3cvl fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_move'
+m_replace    2025/06/PORTRAIT_01_4.jpg
+   immich     id=a14dae02 fav=True albums=1 people=['559e5d'] desc='im m_replace' rating=4
+   photoprism uid=ptqhtbj12vqjyrnv fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_replace'
+m_delete     2025/06/PORTRAIT_01_5.jpg
+   immich     id=6c29ded3 fav=True albums=1 people=['559e5d'] desc='im m_delete' rating=4
+   photoprism uid=ptqhtbjh49jtf0vw fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_delete'
+i_delete     2025/06/PORTRAIT_02_1.jpg
+   immich     id=990c2d0e fav=True albums=1 people=['cdf2c8'] desc='im i_delete' rating=4
+   photoprism uid=ptqhtbj1yh19u65s fav=1 albums=1 people=['RGVAE2'] title='' caption='pp i_delete'
+p_delete     2025/06/PORTRAIT_02_2.jpg
+   immich     id=25e9b43f fav=True albums=1 people=['cdf2c8'] desc='im p_delete' rating=4
+   photoprism uid=ptqhtbkhmjk01id2 fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_delete'
+p_rename     2025/06/PORTRAIT_02_3.jpg
+   immich     id=197a99e3 fav=True albums=1 people=['cdf2c8'] desc='im p_rename' rating=4
+   photoprism uid=ptqhtbkbphsucata fav=1 albums=1 people=['RGVAE2'] title='' caption='pp p_rename'
+m_touchmeta  2025/06/PORTRAIT_03_1.jpg
+   immich     id=83ee497e fav=True albums=1 people=['0fd824'] desc='im m_touchmeta' rating=4
+   photoprism uid=ptqhtblpg4c44428 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp m_touchmeta'
+p_meta       2025/06/PORTRAIT_03_2.jpg
+   immich     id=290d7e2e fav=True albums=1 people=['0fd824'] desc='im p_meta' rating=4
+   photoprism uid=ptqhtbmn5uosgby6 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp p_meta'
+i_meta       2025/06/PORTRAIT_03_3.jpg
+   immich     id=5c506650 fav=True albums=1 people=['0fd824'] desc='im i_meta' rating=4
+   photoprism uid=ptqhtbmi8lf10tkn fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp i_meta'
+m_gone_back  2025/06/PORTRAIT_03_4.jpg
+   immich     id=da921e08 fav=True albums=1 people=['0fd824'] desc='im m_gone_back' rating=4
+   photoprism uid=ptqhtbn8gzk0kwa8 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp m_gone_back'
+m_expire     2025/06/PORTRAIT_03_5.jpg
+   immich     id=6536f698 fav=True albums=1 people=['0fd824'] desc='im m_expire' rating=4
+   photoprism uid=ptqhtbnbwphiwo3d fav=1 albums=1 people=['Lab Person One'] title='Lab Person One / 2025' caption='pp m_expire'
+m_ex_moved   2025/06/PORTRAIT_05_2.jpg
+   immich     id=dbec168c fav=True albums=1 people=['a06472'] desc='im m_ex_moved' rating=4
+   photoprism uid=ptqhtbof6e9u846t fav=1 albums=1 people=['BSG4X6'] title='' caption='pp m_ex_moved'
+keep         2025/06/PORTRAIT_05_1.jpg
+   immich     id=08b2674b fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+   photoprism uid=ptqhtboi68vgitt7 fav=1 albums=1 people=['BSG4X6'] title='' caption='pp keep'
+m_rendir0    2024/05/IMG_0212.jpg
+   immich     id=2ce24ced fav=True albums=1 people=[] desc='im m_rendir0' rating=4
+   photoprism uid=ptqhtb77s04wpk4b fav=1 albums=1 people=[] title='' caption='pp m_rendir0'
+m_rendir1    2024/05/IMG_0213.jpg
+   immich     id=095bcffc fav=True albums=1 people=[] desc='im m_rendir1' rating=4
+   photoprism uid=ptqhtb8tdxso0ml2 fav=1 albums=1 people=[] title='Everswinkel / Germany / 2024' caption='pp m_rendir1'
+first refresh: apps frozen 1.12 s; {'derived': 1, 'meta': 18}

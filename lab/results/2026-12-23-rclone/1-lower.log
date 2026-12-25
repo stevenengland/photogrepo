@@ -1,0 +1,66 @@
+/mnt/pglab/rclone-ro/ovltest:
+
+/mnt/pglab/t-fresh/ovltest:
+
+### T1-T12, write layer on ext4, options xino=off,index=off,metacopy=off,redirect_dir=nofollow
+ro-mount-changed-on-nas |  | failed:  1 PRE 
+ro-mount-changed-via-rw |  | failed:  1 PRE 
+ro-nocache-changed-on-nas | SUMMARY  pass=29 fail=23 info=13    | failed:  1 T1 2 T10 4 T11 1 T12a 1 T12c 1 T2 2 T3 4 T4 1 T5 1 T5r 1 T6 2 T7 2 T8 
+same-mount-cache-writes | SUMMARY  pass=58 fail=1 info=11    | failed:  1 T10 
+same-mount-cache-off | SUMMARY  pass=58 fail=1 info=11    | failed:  1 T10 
+$ rclone mount pgnas:<tree> <mnt>/t-noallow --read-only
+
+### Docker volume of type overlay; lower mount with and without allow_other
+$ docker volume create -d local -o type=overlay -o device=overlay -o o=lowerdir=/mnt/pglab/rclone-ro/master/originals,upperdir=/srv/pglab/local/ext4/rclone_1_lower/u,workdir=/srv/pglab/local/ext4/rclone_1_lower/k,xino=off,index=off,metacopy=off,redirect_dir=nofollow pgr-view
+  pgr-view
+  [rc=0]
+$ docker run --rm -v pgr-view:/v alpine:3 sh -c 'find /v -type f | wc -l; find /v -type f -exec cat {} + | wc -c; rm /v/2023/02/IMG_0104.jpg && echo delete ok; echo x > /v/2023/02/NEW.jpg && echo create ok; echo x >> /v/2023/02/IMG_0102.jpg && echo change ok'
+  273
+  65305606
+  delete ok
+  create ok
+  change ok
+  [rc=0]
+$ docker run --rm -u 1000:1000 -v pgr-view:/v alpine:3 sh -c 'id -u; cat /v/2023/02/IMG_0103.jpg | wc -c'
+  1000
+  227022
+  [rc=0]
+$ docker volume create -d local -o type=overlay -o device=overlay -o o=lowerdir=/mnt/pglab/t-noallow/master/originals,upperdir=/srv/pglab/local/ext4/rclone_1_lower/u,workdir=/srv/pglab/local/ext4/rclone_1_lower/k,xino=off,index=off,metacopy=off,redirect_dir=nofollow pgr-view
+  pgr-view
+  [rc=0]
+$ docker run --rm -v pgr-view:/v alpine:3 sh -c 'find /v -type f | wc -l; find /v -type f -exec cat {} + | wc -c; rm /v/2023/02/IMG_0104.jpg && echo delete ok; echo x > /v/2023/02/NEW.jpg && echo create ok; echo x >> /v/2023/02/IMG_0102.jpg && echo change ok'
+  273
+  65305606
+  delete ok
+  create ok
+  change ok
+  [rc=0]
+$ docker run --rm -u 1000:1000 -v pgr-view:/v alpine:3 sh -c 'id -u; cat /v/2023/02/IMG_0103.jpg | wc -c'
+  1000
+  227022
+  [rc=0]
+
+### the same read by uid 1000 directly on the two mounts, no overlay
+$ setpriv --reuid 1000 --regid 1000 --clear-groups ls /mnt/pglab/rclone-ro/master/originals
+  2022
+  2023
+  2024
+  2025
+  2026
+  dav-in-renamed
+  eingang
+  [rc=0]
+$ setpriv --reuid 1000 --regid 1000 --clear-groups ls /mnt/pglab/t-noallow/master/originals
+  ls: cannot open file '/mnt/pglab/t-noallow/master/originals': Permission denied
+  [rc=2]
+
+### nothing of this reached the NAS
+$ ls /srv/pglab/nasdisk/ext4/rclone-lab/master/originals/2023/02 | grep -cE 'IMG_010[234].jpg'; ls /srv/pglab/nasdisk/ext4/rclone-lab/master/originals/2023/02 | grep -c NEW
+  3
+  0
+  [rc=1]
+
+### sequential read, 300 MB file (page cache dropped before each run)
+nasdisk/ext4/rclone-lab/ovltest/big.bin: 314572800 bytes (315 MB, 300 MiB) copied, 0.230644 s, 1.4 GB/s
+/mnt/pglab/rclone-ro/ovltest/big.bin: 314572800 bytes (315 MB, 300 MiB) copied, 1.87698 s, 168 MB/s
+local/ext4/rclone_1_lower/m/big.bin: 314572800 bytes (315 MB, 300 MiB) copied, 1.91318 s, 164 MB/s

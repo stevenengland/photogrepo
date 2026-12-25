@@ -1,0 +1,179 @@
+
+### 0 one-time: give the master the repo layout (originals/, trash/, ...) and point the view at originals/
+  $ python3 state.py IMG_0010.jpg IMG_0020.jpg IMG_0030.jpg IMG_0031.jpg IMG_0040.jpg IMG_0050.jpg IMG_0080.jpg PORTRAIT_01_1.jpg IMG_0001.jpg IMG_0002.jpg NEW_0001.jpg
+    assets total=270 images=268 videos=2
+    trashed total=0
+    album 'Lab album' id=5e2c63ff assets=4
+    person id=0fd82419 assets=6
+    person id=559e5d17 assets=6
+    person id=a0647229 assets=6
+    person id=cdf2c8bd assets=6
+    asset IMG_0010.jpg: NOT FOUND
+    asset IMG_0020.jpg id=2c70bf2d path=/mnt/view/2022/03/IMG_0020.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='edited in Immich' rating=4 date=2021-05-05 tags=['holiday'] people=0
+    asset IMG_0030.jpg id=5fdaeec3 path=/mnt/view/2022/05/IMG_0030.jpg trashed=False offline=False fav=True vis=timeline edited=False desc='' rating=None date=2022-05-05 tags=[] people=0
+    asset IMG_0031.jpg id=5adf6911 path=/mnt/view/2022/05/IMG_0031.jpg trashed=False offline=False fav=False vis=archive edited=False desc='' rating=None date=2022-05-09 tags=[] people=0
+    asset IMG_0040.jpg: NOT FOUND
+    asset IMG_0050.jpg id=137f414b path=/mnt/view/2022/07/IMG_0050.jpg trashed=False offline=False fav=False vis=timeline edited=True desc='' rating=None date=2022-07-24 tags=[] people=0
+    asset IMG_0080.jpg id=1c243fe8 path=/mnt/view/2022/11/IMG_0080.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='overwrites the old sidecar' rating=None date=2022-11-21 tags=[] people=0
+    asset PORTRAIT_01_1.jpg id=0e504a94 path=/mnt/view/2025/06/PORTRAIT_01_1.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2025-06-01 tags=[] people=1
+    asset IMG_0001.jpg id=18f715a9 path=/data/upload/befe228a-1fb9-4a30-b804-d101fab67fe5/05/ed/05ed342a-eb1c-4d6b-b5fc-b3edde0b9146.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2022-01-09 tags=[] people=0
+    asset IMG_0002.jpg id=455b87b9 path=/mnt/view/2022/01/IMG_0002.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2022-01-13 tags=[] people=0
+    asset NEW_0001.jpg: NOT FOUND
+    [rc=0]
+$ docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env stop -t 30 2>&1 | tail -1; grep -c pg-immich_view /proc/mounts
+   Container pg_immich_redis Stopped 
+  0
+  [rc=1]
+$ sudo mkdir -p /srv/pglab/nasdisk/ext4/master/originals && cd /srv/pglab/nasdisk/ext4/master && sudo mv 2022 2023 2024 2025 originals/ && ls
+  originals
+  [rc=0]
+$ sed -i 's#^PG_LOWER=.*#PG_LOWER=/srv/pglab/nas/nfs4ro-ext4/master/originals#' ../../apps/immich/.env ../../apps/immich/example.env; docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env rm -f immich-server >/dev/null 2>&1; docker volume rm pg-immich_view
+  pg-immich_view
+  [rc=0]
+$ im call PATCH /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f {"exclusionPatterns":["**/eingang/immich/**"]}
+  [python traceback shortened: Immich was stopped at this point, connection refused]
+  [rc=1]
+
+### 1 the write layer before the cycle
+$ sudo python3 ../../reconciler/reconcile.py plan --repo /srv/pglab/nas/nfs4-ext4/master --upper immich=/srv/pglab/local/ext4/views/immich/upper --landing immich=/srv/pglab/apps/immich/library/upload | sed 's#[0-9a-f-]\{36\}/#<user-id>/#'
+  immich     delete         2022/02/IMG_0010.jpg
+  immich     new_file       2022/03/IMG_0020.jpg.xmp
+  immich     delete         2022/06/IMG_0040.jpg
+  immich     delete         2022/06/IMG_0040.jpg.xmp
+  immich     modified       2022/11/IMG_0080.jpg.xmp
+  immich     delete         2022/11/VID_0080.mp4
+  immich     landing-new    <user-id>/05/ed/05ed342a-eb1c-4d6b-b5fc-b3edde0b9146.jpg
+  immich     landing-new    <user-id>/b1/16/b1164393-635a-4ae4-a5e7-77dd647c3e52.jpg
+  {"deletes": 4, "conflicts": [], "apps": {"immich": {"summary": {"delete": 4, "new_file": 1, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 2, "gone": 0}}}
+  [rc=0]
+
+### 2 the cycle; while the view is down, 5 new photos are ingested into the master (as the core's ingest would)
+  [cycle 09:58:35] apps:immich
+  [cycle 09:58:36] apps stopped after 0.4 s
+  [cycle 09:58:36] views unmounted
+    plan: {"deletes": 4, "conflicts": [], "apps": {"immich": {"summary": {"delete": 4, "new_file": 1, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 2, "gone": 0}}}
+    result: applied=8 skipped=0 blocked=None
+  [cycle 09:58:36] reconcile done after 0.7 s (rc=0)
+  [cycle 09:58:36] hook: python3 -I <repo>/lab/setup/30-testdata.py /srv/pglab/scratch/newphotos --count 5 --seed 99 >/dev/null && cd /srv/pglab/scratch/newphotos && for f in $(find . -name '*.jpg'); do n=$(basename $f | sed 's/IMG/NEW/'); sudo install -D -m 644 $f /srv/pglab/nas/nfs4-ext4/master/originals/2026/01/$n; done; echo '  ingested: '$(ls /srv/pglab/nas/nfs4-ext4/master/originals/2026/01 | tr '\n' ' ')
+    ingested: NEW_0001.jpg NEW_0002.jpg NEW_0003.jpg NEW_0004.jpg NEW_0005.jpg
+  [cycle 09:58:38] NAS client cache dropped (drop_caches=2)
+  [cycle 09:58:40] VIEW OF immich DIFFERS from the expected listing:
+  1,281d0
+  < 2022/01/IMG_0001.jpg
+  < 2022/01/IMG_0002.jpg
+  < 2022/01/IMG_0003.jpg
+  < 2022/01/IMG_0004.jpg
+  < 2022/01/IMG_0005.jpg
+  < 2022/01/IMG_0006.jpg
+  < 2022/02/IMG_0007.jpg
+  < 2022/02/IMG_0008.jpg
+  < 2022/02/IMG_0009.jpg
+  [cycle 09:58:40] ABORT: apps stay stopped (a wrong view would make them drop assets)
+
+### 3 master after the cycle (checked on the NAS disk)
+$ diff <(sort -k2 /srv/pglab/scratch/originals.before) <(sort -k2 /srv/pglab/scratch/originals.after) | sed 's#[0-9a-f-]\{36\}#<uuid>#g; s/^\([<>]\) [0-9a-f]\{52\}/\1 /' 
+  10d9
+  < <uuid>6e3010b9c4f9063e5c3ccc5668da  2022/02/IMG_0010.jpg
+  40,41d38
+  < <uuid>d8b20a2e9ec323893f84d8d39094  2022/06/IMG_0040.jpg
+  < <uuid>55715dde37a6cf0f37957f56c8e2  2022/06/IMG_0040.jpg.xmp
+  86d82
+  < <uuid>7191f668936f0cbb5b8ac2e293c5  2022/11/VID_0080.mp4
+  277a274,280
+  > <uuid>66c5b408f3d6029184688d495012  2026/01/NEW_0001.jpg
+  > <uuid>ab479822e28ea178578616e25aa1  2026/01/NEW_0002.jpg
+  > <uuid>117bed7ec5f141b7ab4c1c90c5fa  2026/01/NEW_0003.jpg
+  > <uuid>e700a1f8e1ed072fedcda19715e7  2026/01/NEW_0004.jpg
+  > <uuid>a47e4614a7f129863a3f39b5fe80  2026/01/NEW_0005.jpg
+  > <uuid>5fba25285119cd2f53af3c239f49  eingang/immich/<uuid>/05/ed/<uuid>.jpg
+  > <uuid>d2f2232f6c90d8326f65f0df67e0  eingang/immich/<uuid>/b1/16/<uuid>.jpg
+  [rc=0]
+$ cd /srv/pglab/nasdisk/ext4/master && sudo find trash derived meta -type f | sed 's#[0-9a-f-]\{36\}#<uuid>#g'
+  trash/20261223T095836Z/2022/02/IMG_0010.jpg
+  trash/20261223T095836Z/2022/06/IMG_0040.jpg
+  trash/20261223T095836Z/2022/06/IMG_0040.jpg.xmp
+  trash/20261223T095836Z/2022/11/VID_0080.mp4
+  meta/immich/2022/03/IMG_0020.jpg.xmp
+  meta/immich/2022/11/IMG_0080.jpg.xmp
+  [rc=0]
+$ sudo cat /srv/pglab/nasdisk/ext4/master/state/journal.jsonl | python3 -c "import json,sys; [print(' ', r['app'], r['action'], r['path'][:60].replace(r['path'][15:51],'<uuid>') if 'eingang' in r['path'] else r['path'], r.get('via','')) for r in map(json.loads, sys.stdin)]"
+    immich trash 2022/02/IMG_0010.jpg 
+    immich sidecar-to-meta 2022/03/IMG_0020.jpg.xmp 
+    immich trash 2022/06/IMG_0040.jpg 
+    immich trash 2022/06/IMG_0040.jpg.xmp 
+    immich sidecar-to-meta 2022/11/IMG_0080.jpg.xmp 
+    immich trash 2022/11/VID_0080.mp4 
+    immich ingest eingang/immich/<uuid>/05/ed/05 
+    immich ingest eingang/immich/<uuid>/b1/16/b1 
+  [rc=0]
+
+### 4 the write layer after the cycle
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/03
+  FILE                   1475  0:0       0o644  2022/03/IMG_0020.jpg.xmp
+  DIR                       -  1000:1000 0o775  2022/11
+  FILE                    713  1000:1000 0o664  2022/11/IMG_0080.jpg.xmp
+  -- write layer now: 5 entries, 2 files, 0 whiteouts, 2.1 KiB in files
+
+
+### 2b the first cycle run above stopped at the verification: the test script had removed the Docker volume, and 'docker run -v pg-immich_view:/v' silently created an EMPTY plain volume of that name (type=''). cycle.sh now checks the volume type. Second run:
+  [cycle 09:58:59] apps:immich
+  [cycle 09:58:59] apps stopped after 0.2 s
+  [cycle 09:58:59] views unmounted
+    plan: {"deletes": 0, "conflicts": [], "apps": {"immich": {"summary": {"new_file": 1, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 0, "gone": 0}}}
+    result: applied=2 skipped=0 blocked=None
+  [cycle 09:58:59] reconcile done after 0.3 s (rc=0)
+  [cycle 09:59:00] NAS client cache dropped (drop_caches=2)
+  [cycle 09:59:01] view of immich verified: 281 files, identical to the expected listing
+  [cycle 09:59:16] apps answer again: downtime 16.9 s (stop 0.2, reconcile 0.3, verify 1.4, start 15.0)
+
+### 5 exclude the ingested app uploads from the external library, then rescan
+$ python3 ./immich.py call PATCH /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f '{"exclusionPatterns":["**/eingang/immich/**"]}' | grep -A2 -E 'HTTP|exclusionPatterns' | grep -v ownerId
+  HTTP 200
+  {
+   "id": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+  --
+   "exclusionPatterns": [
+    "**/eingang/immich/**"
+   ]
+  [rc=0]
+$ im call POST /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/scan
+  HTTP 204
+  
+  [rc=0]
+$ im wait 1800
+  queues idle after 10 s
+  [rc=0]
+
+### 6 Immich state after the cycle and rescan, compared with before (< before, > after)
+$ diff /srv/pglab/scratch/immich-state.b /srv/pglab/scratch/immich-state.after
+  1c1
+  < assets total=270 images=268 videos=2
+  ---
+  > assets total=275 images=273 videos=2
+  18c18
+  < asset NEW_0001.jpg: NOT FOUND
+  ---
+  > asset NEW_0001.jpg id=fbaa98c5 path=/mnt/view/2026/01/NEW_0001.jpg trashed=False offline=False fav=False vis=timeline edited=False desc='' rating=None date=2022-01-09 tags=[] people=0
+  [rc=1]
+$ python3 ./immich.py call GET /libraries/30af4ff0-d8e8-4113-953d-f9c834cee18f/statistics | grep -E 'photos|videos|total'
+   "photos": 271,
+   "videos": 2,
+   "total": 273
+  [rc=0]
+$ docker exec pg_immich_server sh -c 'ls /mnt/view | tr "\n" " "; ls /mnt/view/2026/01 | wc -l; ls /mnt/view/eingang/immich/*/*/* | wc -l'
+  2022 2023 2024 2025 2026 eingang 5
+  5
+  [rc=0]
+
+### 7 write layer after the rescan
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/03
+  FILE                   1475  0:0       0o644  2022/03/IMG_0020.jpg.xmp
+  DIR                       -  1000:1000 0o775  2022/11
+  FILE                    713  1000:1000 0o664  2022/11/IMG_0080.jpg.xmp
+  -- write layer now: 5 entries, 2 files, 0 whiteouts, 2.1 KiB in files
+
+(log edited after the run: one absolute path is shortened to <repo>/...)

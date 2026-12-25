@@ -1,0 +1,54 @@
+
+### master: add a photo
+  Immich     after 1.8 s       id=312089fc fav=False albums=0 people=['a06472'] desc='' rating=None
+  PhotoPrism after 7.0 s       uid=ptqie1jlkjh6p9de fav=0 albums=0 people=['BSG4X6'] title='LIVE Add / 2026' caption=''
+
+### master: delete
+  before: Immich     id=6c29ded3 fav=True albums=1 people=['559e5d'] desc='im m_delete' rating=4
+          PhotoPrism uid=ptqhtbjh49jtf0vw fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_delete'
+  Immich     after 1.6 s       id=6c29ded3 TRASHED OFFLINE fav=True albums=1 people=['559e5d'] desc='im m_delete' rating=4
+  PhotoPrism after 1.8 s       absent
+
+### master: rename a file
+  before: Immich     id=69fdee5a fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4
+          PhotoPrism uid=ptqhtbiiap5ztza6 fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_rename'
+  Immich     after 1.5 s       id=3f3752a1 fav=False albums=0 people=['559e5d'] desc='im m_rename' rating=4
+  PhotoPrism after 3.0 s       uid=ptqhtbiiap5ztza6 fav=1 albums=1 people=['Z24XZN'] title='PORTRAIT 2 New / 2025' caption='pp m_rename'
+  old path:  Immich id=69fdee5a TRASHED OFFLINE fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4 | PhotoPrism absent
+
+### master: move a file to another directory
+  before: Immich     id=9e0ec837 fav=True albums=1 people=['559e5d'] desc='im m_move' rating=4
+          PhotoPrism uid=ptqhtbijpsyt3cvl fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_move'
+  Immich     after 2.4 s       id=3a7a0d58 fav=False albums=0 people=['559e5d'] desc='im m_move' rating=4
+  PhotoPrism after 4.8 s       uid=ptqhtbijpsyt3cvl fav=1 albums=1 people=['Z24XZN'] title='Moved / 2025' caption='pp m_move'
+  old path:  Immich id=9e0ec837 TRASHED OFFLINE fav=True albums=1 people=['559e5d'] desc='im m_move' rating=4 | PhotoPrism absent
+
+### master: rename a directory (8 files)
+  before: Immich     id=2ce24ced fav=True albums=1 people=[] desc='im m_rendir0' rating=4
+          PhotoPrism uid=ptqhtb77s04wpk4b fav=1 albums=1 people=[] title='' caption='pp m_rendir0'
+  Immich     after 5.1 s       id=41a62e34 fav=False albums=0 people=[] desc='im m_rendir0' rating=4
+  PhotoPrism after 4.8 s       uid=ptqhtb77s04wpk4b fav=1 albums=1 people=[] title='' caption='pp m_rendir0'
+
+### master: replace the picture (edited in another program)
+  before: Immich     id=a14dae02 fav=True albums=1 people=['559e5d'] desc='im m_replace' rating=4
+          PhotoPrism uid=ptqhtbj12vqjyrnv fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_replace'
+  Immich     after 2.2 s       id=a14dae02 fav=True albums=1 people=['559e5d'] desc='im m_replace' rating=4
+  PhotoPrism after 3.5 s       uid=ptqhtbj12vqjyrnv fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_replace'
+
+### master: change metadata inside the file (exiftool: rating, description, keyword), photo with user edits in both apps
+  before: Immich     id=83ee497e fav=True albums=1 people=['0fd824'] desc='im m_touchmeta' rating=4
+          PhotoPrism uid=ptqhtblpg4c44428 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp m_touchmeta'
+  Immich     NOT seen in time  id=83ee497e fav=True albums=1 people=['0fd824'] desc='im m_touchmeta' rating=4
+  PhotoPrism NOT seen in time  uid=ptqhtblpg4c44428 fav=1 albums=1 people=['5TUTHU'] title='Lab Person One / 2025' caption='pp m_touchmeta'
+
+### master: change metadata inside the file (exiftool: rating, description, keyword), photo without user edits
+  before: Immich     id=b6db0a4d fav=False albums=0 people=['a06472'] desc='' rating=None
+          PhotoPrism uid=ptqhtbpsjj1af63s fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+  Immich     after 1.9 s       id=b6db0a4d fav=False albums=0 people=['a06472'] desc='frommaster' rating=2
+  PhotoPrism after 4.0 s       uid=ptqhtbpsjj1af63s fav=0 albums=0 people=['BSG4X6'] title='' caption='frommaster'
+
+### master: add an XMP sidecar
+  before: Immich     id=f690f464 fav=False albums=0 people=['a06472'] desc='' rating=None
+          PhotoPrism uid=ptqhtbp28nohg0ia fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+  Immich     NOT seen in time  id=f690f464 fav=False albums=0 people=['a06472'] desc='' rating=None
+  PhotoPrism after 2.3 s       uid=ptqhtbp28nohg0ia fav=0 albums=0 people=['BSG4X6'] title='' caption='fromsidecar'

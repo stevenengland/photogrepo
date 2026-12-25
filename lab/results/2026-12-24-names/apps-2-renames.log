@@ -1,0 +1,19 @@
+
+### master: rename a file, move a file, rename a directory; Immich is scanned twice, PhotoPrism indexed once
+  [pass and swap: 0.36 s; {'version': [('photoprism', '2023/07/IMG_0140.jpg')]}]
+  m_rename: Immich, old name still, id/favourite/albums/people SAME
+  m_rename: PhotoPrism under the new name                    DIFFERENT
+      uid=ptqhtbiiap5ztza6 fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_rename'
+      uid=ptqhtbiiap5ztza6 fav=1 albums=1 people=['Z24XZN'] title='PORTRAIT 2 New / 2025' caption='pp m_rename'
+  m_move: Immich, old name still, id/favourite/albums/people SAME
+  m_move: PhotoPrism under the new name                      DIFFERENT
+      uid=ptqhtbijpsyt3cvl fav=1 albums=1 people=['Z24XZN'] title='' caption='pp m_move'
+      uid=ptqhtbijpsyt3cvl fav=1 albums=1 people=['Z24XZN'] title='Moved / 2025' caption='pp m_move'
+  m_rendir0: Immich, old name still, id/favourite/albums/people SAME
+  m_rendir0: PhotoPrism under the new name                   SAME
+  photos in both apps, none offline or missing by the renames SAME
+  Immich: 266 in the timeline, 13 offline, 0 in trash | PhotoPrism files: 273 present, 0 missing; photos: 269 of 269 visible
+  Immich's names that differ from the master: 10
+
+### picture data arrives through the renamed entry (Immich makes a new thumbnail)
+  original through Immich equals the master file: True

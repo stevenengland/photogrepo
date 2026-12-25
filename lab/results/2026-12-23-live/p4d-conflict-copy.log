@@ -1,0 +1,14 @@
+cycle 1: B deletes p, A changes p
+   conflicts: ['2023/p.jpg'] | skipped: [['A', 'modified', '2023/p.jpg'], ['B', 'delete', '2023/p.jpg']] | applied: 0
+   master: ./2023/p.jpg ./2023/twin.jpg 
+cycle 2: nothing new
+   conflicts: ['2023/p.jpg'] | skipped: [['A', 'modified', '2023/p.jpg'], ['B', 'delete', '2023/p.jpg']] | applied: 0
+   master: ./2023/p.jpg ./2023/twin.jpg 
+cycle 3: B copies twin.jpg to copy.jpg (p is not touched by anybody)
+   conflicts: [] | skipped: [] | applied: 2
+   master: ./2023/copy.jpg ./2023/twin.jpg 
+   A sees: ./2023/copy.jpg ./2023/twin.jpg 
+44Z", "app": "A", "action": "follow-rename", "path": "2023/copy.jpg", "from": "2023/p.jpg", "renamed_by": "B"}
+44Z", "app": "B", "action": "rename", "path": "2023/copy.jpg", "from": "2023/p.jpg", "sha256": "e4426b0f9b874d2680311b3931a30e9e2667f2b512bb1194d3ec798404e3f4ba"}
+44Z", "app": "A", "action": "derived", "path": "2023/copy.jpg", "sha256": "34cd4b2b763ac5fdeb63102b7d7375eb1647ba3b4c52b7b61e9566138d3f6f25", "derived_from": "e4426b0f9b87
+44Z", "app": "-", "action": "apply-end", "path": "-"}

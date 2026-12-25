@@ -1,0 +1,2 @@
+# The root .gitignore excludes lib/ (Python template); this one is test code.
+!lib/

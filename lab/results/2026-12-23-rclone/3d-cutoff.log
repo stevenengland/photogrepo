@@ -1,0 +1,40 @@
+
+--- cache mode off
+  small  grows          PIECE of the new file (5000 of 10007 bytes), no error
+  small  one byte more  error: Input/output error after 4096 bytes
+  small  same size      NEW file, complete
+  small  shrinks        error: Input/output error
+  photo  grows          PIECE of the new file (3000000 of 6000007 bytes), no error
+  photo  one byte more  error: Input/output error after 2998272 bytes
+  photo  same size      NEW file, complete
+  photo  shrinks        error: Input/output error after 1499136 bytes
+
+--- cache mode full, file read before
+  small  grows          old file, complete
+  small  one byte more  old file, complete
+  small  same size      old file, complete
+  small  shrinks        old file, complete
+  photo  grows          old file, complete
+  photo  one byte more  old file, complete
+  photo  same size      old file, complete
+  photo  shrinks        old file, complete
+
+--- cache mode full, file not read before
+  small  grows          PIECE of the new file (5000 of 10007 bytes), no error
+  small  one byte more  PIECE of the new file (5000 of 5001 bytes), no error
+  small  same size      NEW file, complete
+  small  shrinks        HANGS (no answer within 6 s; reader state D)
+  photo  grows          PIECE of the new file (3000000 of 6000007 bytes), no error
+  photo  one byte more  PIECE of the new file (3000000 of 3000001 bytes), no error
+  photo  same size      NEW file, complete
+  photo  shrinks        HANGS (no answer within 6 s; reader state D)
+
+--- cache mode off, --direct-io
+  small  grows          PIECE of the new file (5000 of 10007 bytes), no error
+  small  one byte more  error: Input/output error after 4096 bytes
+  small  same size      NEW file, complete
+  small  shrinks        error: Input/output error
+  photo  grows          PIECE of the new file (3000000 of 6000007 bytes), no error
+  photo  one byte more  error: Input/output error after 2998272 bytes
+  photo  same size      NEW file, complete
+  photo  shrinks        error: Input/output error after 1499136 bytes

@@ -1,0 +1,3 @@
+# Generated passwords stay out of git; the templates are committed.
+.env
+!example.env

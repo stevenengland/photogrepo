@@ -1,0 +1,83 @@
+### re-created directory with an open conflict: the cycle must not end in ABORT
+$  cycle.sh appa appb
+  [cycle 17:22:27] apps:appa appb
+  [cycle 17:22:27] apps stopped after 0.0 s
+  [cycle 17:22:27] views unmounted
+    plan: {"deletes": 2, "on_conflict": "manual", "outdated_decisions": [], "conflicts": [{"path": "d/1.jpg", "apps": {"appa": "delete", "appb": "modified"}, "state": "c336ca874393", "take": null, "by": null, "waits": true}], "apps": {"appa": {"summary": {"opaque_dir": 1, "new_file": 1}, "warnings": []}, "appb": {"summary": {"modified": 1}, "warnings": []}}, "landing": {}}
+    result: applied=0 skipped=3 blocked=None
+    skipped: ['appa', 'opaque_dir', 'd', 'conflict']
+    skipped: ['appa', 'new_file', 'd/new.jpg', 'conflict']
+    skipped: ['appb', 'modified', 'd/1.jpg', 'conflict']
+    OPEN CONFLICT: d/1.jpg (see: cycle.sh conflicts)
+  [cycle 17:22:28] reconcile done after 0.3 s (rc=0)
+  [cycle 17:22:28] NAS client cache NOT synced
+  [cycle 17:22:28] view of appa verified: 1 files, identical to the expected listing
+  [cycle 17:22:28] view of appb verified: 2 files, identical to the expected listing
+  [cycle 17:22:28] apps answer again: downtime 0.9 s (stop 0.0, reconcile 0.3, verify 0.5, start 0.0)
+### ON_CONFLICT is passed through
+$ ON_CONFLICT=keep cycle.sh appa appb
+  [cycle 17:22:28] apps:appa appb
+  [cycle 17:22:29] apps stopped after 0.0 s
+  [cycle 17:22:29] views unmounted
+    plan: {"deletes": 2, "on_conflict": "keep", "outdated_decisions": [], "conflicts": [{"path": "d/1.jpg", "apps": {"appa": "delete", "appb": "modified"}, "state": "c336ca874393", "take": "keep", "by": "policy", "waits": false}], "apps": {"appa": {"summary": {"opaque_dir": 1, "new_file": 1}, "warnings": []}, "appb": {"summary": {"modified": 1}, "warnings": []}}, "landing": {}}
+    result: applied=3 skipped=0 blocked=None
+  [cycle 17:22:29] reconcile done after 0.3 s (rc=0)
+  [cycle 17:22:29] NAS client cache NOT synced
+  [cycle 17:22:29] view of appa verified: 2 files, identical to the expected listing
+  [cycle 17:22:29] view of appb verified: 2 files, identical to the expected listing
+  [cycle 17:22:30] apps answer again: downtime 1.1 s (stop 0.0, reconcile 0.3, verify 0.7, start 0.0)
+### threshold with a policy, re-created directory
+$ ON_CONFLICT=delete MAX_DELETES=1 cycle.sh appa appb
+  [cycle 17:22:30] apps:appa appb
+  [cycle 17:22:30] apps stopped after 0.0 s
+  [cycle 17:22:30] views unmounted
+    plan: {"deletes": 2, "on_conflict": "delete", "outdated_decisions": [], "conflicts": [{"path": "d/1.jpg", "apps": {"appa": "delete", "appb": "modified"}, "state": "c336ca874393", "take": "delete", "by": "policy", "waits": false}], "apps": {"appa": {"summary": {"opaque_dir": 1, "new_file": 1}, "warnings": []}, "appb": {"summary": {"modified": 1}, "warnings": []}}, "landing": {}}
+    result: applied=0 skipped=0 blocked=2 delete requests exceed the threshold of 1: nothing applied, confirmation needed
+  [cycle 17:22:30] reconcile done after 0.3 s (rc=1)
+  [cycle 17:22:30] NAS client cache NOT synced
+  [cycle 17:22:31] view of appa verified: 1 files, identical to the expected listing
+  [cycle 17:22:31] view of appb verified: 2 files, identical to the expected listing
+  [cycle 17:22:31] apps answer again: downtime 0.9 s (stop 0.0, reconcile 0.3, verify 0.5, start 0.0)
+### a write layer with a redirect (made under redirect_dir=on): refused, apps stay stopped
+$  cycle.sh appa appb
+  [cycle 17:22:31] apps:appa appb
+  [cycle 17:22:31] apps stopped after 0.0 s
+  [cycle 17:22:31] views unmounted
+    plan: {"deletes": 0, "on_conflict": "manual", "conflicts": [], "outdated_decisions": [], "redirects": {"appa": ["d-new"]}}
+    result: applied=0 skipped=0 blocked=REFUSED, nothing changed for any app: the write layer of appa contains directories renamed under redirect_dir=on (d-new). This reconciler does not support that option; do not mount this write layer with another option either, the app would lose files from its view.
+  [cycle 17:22:32] reconcile done after 0.3 s (rc=1)
+  [cycle 17:22:32] NAS client cache NOT synced
+  [cycle 17:22:32] VIEW OF appa DIFFERS from the expected listing:
+  1d0
+  < 
+  [cycle 17:22:32] view of appb verified: 1 files, identical to the expected listing
+  [cycle 17:22:32] ABORT: apps stay stopped (a wrong view would make them drop assets)
+### conflicts and decide with the default app list
+$  cycle.sh conflicts
+  d/1.jpg   [state 8376934de643]
+    original    4355a46b19d348dc  2 bytes  2026-12-23T17:22:32+00:00
+                <tmp>/pg/master/originals/d/1.jpg
+    immich      delete  2026-12-23T17:22:32+00:00
+    photoprism  modified
+                7f8b1dfc466b6249  8 bytes  2026-12-23T17:22:32+00:00
+                <tmp>/pg/local/ext4/views/photoprism/upper/d/1.jpg
+    decision    none
+    decide with --path 'd/1.jpg' --state 8376934de643 --take keep|delete
+  1 open conflict(s)
+$  cycle.sh decide d/1.jpg 8376934de643 keep
+  recorded: d/1.jpg -> keep (carried out by the next apply)
+$  cycle.sh conflicts
+  d/1.jpg   [state 8376934de643]
+    original    4355a46b19d348dc  2 bytes  2026-12-23T17:22:32+00:00
+                <tmp>/pg/master/originals/d/1.jpg
+    immich      delete  2026-12-23T17:22:32+00:00
+    photoprism  modified
+                7f8b1dfc466b6249  8 bytes  2026-12-23T17:22:32+00:00
+                <tmp>/pg/local/ext4/views/photoprism/upper/d/1.jpg
+    decision    keep, recorded 2026-12-23T17:22:33+00:00
+    decide with --path 'd/1.jpg' --state 8376934de643 --take keep|delete
+  1 open conflict(s)
+$  cycle.sh decide d/1.jpg - clear
+  decision on d/1.jpg withdrawn
+$  cycle.sh decide d/1.jpg 000000000000 delete
+  not recorded: d/1.jpg is now in state 8376934de643, not 000000000000; list it again

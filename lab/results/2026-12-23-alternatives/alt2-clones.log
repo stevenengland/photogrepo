@@ -1,0 +1,97 @@
+
+### A btrfs: master subvolume, read-only snapshot, writable snapshot as the app's view
+$ sudo btrfs subvolume create /srv/pglab/nasdisk/btrfs/alt/master >/dev/null && sudo cp -a /srv/pglab/nasdisk/ext4/master/originals/2022 /srv/pglab/nasdisk/btrfs/alt/master/ && sudo btrfs subvolume snapshot -r /srv/pglab/nasdisk/btrfs/alt/master /srv/pglab/nasdisk/btrfs/alt/snap1 && sudo btrfs subvolume snapshot /srv/pglab/nasdisk/btrfs/alt/snap1 /srv/pglab/nasdisk/btrfs/alt/view-app
+  Create readonly snapshot of '/srv/pglab/nasdisk/btrfs/alt/master' in '/srv/pglab/nasdisk/btrfs/alt/snap1'
+  Create snapshot of '/srv/pglab/nasdisk/btrfs/alt/snap1' in '/srv/pglab/nasdisk/btrfs/alt/view-app'
+  [rc=0]
+$ sudo btrfs filesystem du -s /srv/pglab/nasdisk/btrfs/alt/master /srv/pglab/nasdisk/btrfs/alt/view-app | tail -2
+    19.83MiB       0.00B    19.83MiB  /srv/pglab/nasdisk/btrfs/alt/master
+    19.83MiB       0.00B    19.83MiB  /srv/pglab/nasdisk/btrfs/alt/view-app
+  [rc=0]
+$ sudo env V=/srv/pglab/nasdisk/btrfs/alt/view-app bash -c 'rm $V/2022/01/IMG_0001.jpg; rm -r $V/2022/02; python3 -c "import os,sys; os.rename(sys.argv[1]+\"/2022/03\", sys.argv[1]+\"/2022/03-renamed\")" $V && echo "rename(2) of a directory ok"; chmod 600 $V/2022/04/IMG_0022.jpg; touch -d 2020-01-01 $V/2022/04/IMG_0023.jpg; echo x >> $V/2022/04/IMG_0024.jpg; echo new > $V/2022/04/NEW.jpg; mv $V/2022/05/IMG_0030.jpg $V/2022/05/IMG_0030_renamed.jpg'
+  rename(2) of a directory ok
+  [rc=0]
+
+### A1 what the app did, read back as a send stream against the snapshot (no data)
+$ sudo btrfs subvolume snapshot -r /srv/pglab/nasdisk/btrfs/alt/view-app /srv/pglab/nasdisk/btrfs/alt/view-app.ro >/dev/null && sudo btrfs send -q --no-data -p /srv/pglab/nasdisk/btrfs/alt/snap1 /srv/pglab/nasdisk/btrfs/alt/view-app.ro | sudo btrfs receive --dump | awk '{print $1, $2, $3, $4}' | sed 's#\./view-app.ro/##g' | grep -v '^utimes' | cut -c1-150
+  snapshot ./view-app.ro uuid=ec3e7b73-2993-b647-84a3-bc0198528542 transid=140
+  unlink 2022/01/IMG_0001.jpg  
+  rename 2022/02 dest=o270-138-0 
+  unlink o270-138-0/IMG_0007.jpg  
+  unlink o270-138-0/IMG_0008.jpg  
+  unlink o270-138-0/IMG_0009.jpg  
+  unlink o270-138-0/IMG_0011.jpg  
+  unlink o270-138-0/IMG_0012.jpg  
+  unlink o270-138-0/IMG_0013.jpg  
+  rmdir o270-138-0  
+  rename 2022/03 dest=2022/03-renamed 
+  chmod 2022/04/IMG_0022.jpg mode=600 
+  update_extent 2022/04/IMG_0024.jpg offset=200704 len=2660
+  link 2022/05/IMG_0030_renamed.jpg dest=2022/05/IMG_0030.jpg 
+  unlink 2022/05/IMG_0030.jpg  
+  mkfile o365-140-0  
+  rename o365-140-0 dest=2022/04/NEW.jpg 
+  update_extent 2022/04/NEW.jpg offset=0 len=4
+  chown 2022/04/NEW.jpg gid=0 uid=0
+  chmod 2022/04/NEW.jpg mode=644 
+  [rc=0]
+
+### A2 the master subvolume and its snapshot are untouched; space used by the view
+$ cd /srv/pglab/nasdisk/btrfs/alt && sudo sh -c 'cd master && find . -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum'; sudo sh -c 'cd /srv/pglab/nasdisk/ext4/master/originals && find ./2022 -type f -print0 | sort -z | xargs -0 sha256sum | sed "s#  \./#  ./#" | sha256sum'
+  8d4cf8cc2c22ed0f551d6f718c32efeb6c247652aefa342ffe7c1b76012cb5b6  -
+  8d4cf8cc2c22ed0f551d6f718c32efeb6c247652aefa342ffe7c1b76012cb5b6  -
+  [rc=0]
+$ sudo btrfs filesystem du -s /srv/pglab/nasdisk/btrfs/alt/master /srv/pglab/nasdisk/btrfs/alt/view-app | tail -2
+    19.83MiB       0.00B    19.83MiB  /srv/pglab/nasdisk/btrfs/alt/master
+    18.39MiB       0.00B    18.39MiB  /srv/pglab/nasdisk/btrfs/alt/view-app
+  [rc=0]
+
+### A3 the clone through NFS: can the app host use it? (the NAS would have to create snapshots on request)
+$ ls /srv/pglab/nas/nfs4-btrfs/alt/ | tr '\n' ' '; ls /srv/pglab/nas/nfs4-btrfs/alt/view-app 2>&1 | head -2 | tr '\n' ' '
+  master snap1 view-app view-app.ro 2022   [rc=0]
+
+### B ZFS: dataset, snapshot, clone as the app's view, zfs diff
+$ sudo zpool create -m /srv/pglab/scratch/pgalt pgalt /srv/pglab/img/alt-zfs.img && sudo zfs create pgalt/master && sudo cp -a /srv/pglab/nasdisk/ext4/master/originals/2022 /srv/pglab/scratch/pgalt/master/ && sudo zfs snapshot pgalt/master@s1 && sudo zfs clone pgalt/master@s1 pgalt/view-app && zfs version | head -1
+  zfs-2.4.1-1ubuntu5.1
+  [rc=0]
+$ sudo env V=/srv/pglab/scratch/pgalt/view-app bash -c 'rm $V/2022/01/IMG_0001.jpg; rm -r $V/2022/02; python3 -c "import os,sys; os.rename(sys.argv[1]+\"/2022/03\", sys.argv[1]+\"/2022/03-renamed\")" $V && echo "rename(2) of a directory ok"; chmod 600 $V/2022/04/IMG_0022.jpg; touch -d 2020-01-01 $V/2022/04/IMG_0023.jpg; echo x >> $V/2022/04/IMG_0024.jpg; echo new > $V/2022/04/NEW.jpg; mv $V/2022/05/IMG_0030.jpg $V/2022/05/IMG_0030_renamed.jpg'
+  rename(2) of a directory ok
+  [rc=0]
+
+### B1 zfs diff of the clone against the snapshot
+$ sudo zfs diff -F pgalt/master@s1 pgalt/view-app | sed 's#/srv/pglab/scratch/pgalt/view-app/##g' | cut -c1-150
+  M	/	2022
+  M	/	2022/01
+  -	F	2022/01/IMG_0001.jpg
+  -	/	2022/02
+  -	F	2022/02/IMG_0007.jpg
+  -	F	2022/02/IMG_0008.jpg
+  -	F	2022/02/IMG_0009.jpg
+  -	F	2022/02/IMG_0011.jpg
+  -	F	2022/02/IMG_0012.jpg
+  -	F	2022/02/IMG_0013.jpg
+  R	/	2022/03 -> 2022/03-renamed
+  M	/	2022/04
+  M	F	2022/04/IMG_0022.jpg
+  M	F	2022/04/IMG_0023.jpg
+  M	F	2022/04/IMG_0024.jpg
+  M	/	2022/05
+  R	F	2022/05/IMG_0030.jpg -> 2022/05/IMG_0030_renamed.jpg
+  +	F	2022/04/NEW.jpg
+  [rc=0]
+
+### B2 space: the clone holds only what changed
+$ sudo zfs list -o name,used,refer -r pgalt | sed 's/^/ /'
+   NAME             USED  REFER
+   pgalt           20.1M    25K
+   pgalt/master    19.8M  19.8M
+   pgalt/view-app   102K  18.4M
+  [rc=0]
+
+### B3 overlay on top of a ZFS lower and with a ZFS upper
+$ sudo mount -t overlay overlay -o lowerdir=/srv/pglab/scratch/pgalt/master,upperdir=/srv/pglab/scratch/pgalt/upper/u,workdir=/srv/pglab/scratch/pgalt/upper/w,xino=off,index=off,metacopy=off,redirect_dir=nofollow /srv/pglab/scratch/zm && sudo rm /srv/pglab/scratch/zm/2022/01/IMG_0002.jpg && sudo python3 ../lib/upper_ls.py /srv/pglab/scratch/pgalt/upper/u | head -4; sudo umount /srv/pglab/scratch/zm
+    DIR                       -  1000:1000 0o775  2022
+    DIR                       -  1000:1000 0o775  2022/01
+    WHITEOUT                  -  0:0       0o0    2022/01/IMG_0002.jpg
+    -- write layer now: 3 entries, 0 files, 1 whiteouts, 0.0 KiB in files
+  [rc=0]

@@ -1,0 +1,254 @@
+copies: 452 files in the master
+
+### cycle.sh: nothing changed, apps come up on the copies
+  [cycle 20:49:28] apps: immich photoprism
+  [cycle 20:49:28] apps stopped after 0.2 s
+  [cycle 20:49:28] views unmounted
+    plan: {"deletes": 1, "on_conflict": "manual", "outdated_decisions": [], "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "take": null, "by": null, "waits": true}], "apps": {"immich": {"summary": {"metadata_only": 13, "new_file": 30, "modified": 1, "delete": 1}, "warnings": []}, "photoprism": {"summary": {"metadata_only": 2, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 161, "gone": 0}}}
+    result: applied=207 skipped=2 blocked=None
+    skipped: ['immich', 'delete', '2023/07/IMG_0140.jpg', 'conflict']
+    skipped: ['photoprism', 'modified', '2023/07/IMG_0140.jpg', 'conflict']
+    OPEN CONFLICT: 2023/07/IMG_0140.jpg (see: cycle.sh conflicts)
+  [cycle 20:49:31] reconcile done after 2.7 s (rc=0)
+  [cycle 20:49:31] NAS client cache dropped (drop_caches=2)
+  [cycle 20:49:32] view of immich verified: 635 files, identical to the expected listing
+  [cycle 20:49:33] view of photoprism verified: 611 files, identical to the expected listing
+  [cycle 20:49:44] apps answer again: downtime 16.3 s (stop 0.2, reconcile 2.7, verify 2.4, start 11.0)
+  HTTP 204
+  queues idle after 6 s
+  time="2026-12-23T20:49:54Z" level=info msg="cleanup: deleted 2,208 files in total [494.715288ms]"
+  time="2026-12-23T20:49:54Z" level=info msg="library: indexed 937 files in 2.519324245s"
+  [cycle 20:49:54] rescan finished 10.3 s after start
+  
+  rc=0, 27 s
+  immich, listing inside the running app against the expected one: identical
+  photoprism, listing inside the running app against the expected one: identical
+
+PhotoPrism by WebDAV: move 201, upload 201
+mv of a master directory inside PhotoPrism's view: mv: cannot stat '/photoprism/originals/2023/12': No such file or directory
+
+### cycle.sh: changes in the master and in both apps
+  [cycle 20:50:06] apps: immich photoprism
+  [cycle 20:50:10] apps stopped after 4.1 s
+  [cycle 20:50:10] views unmounted
+    plan: {"deletes": 3, "on_conflict": "manual", "outdated_decisions": [], "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "take": null, "by": null, "waits": true}], "apps": {"immich": {"summary": {"metadata_only": 12, "new_file": 24, "modified": 1, "delete": 2, "new_dir": 1}, "warnings": []}, "photoprism": {"summary": {"metadata_only": 2, "modified": 1, "rename": 1, "delete": 1, "new_file": 1}, "warnings": []}}, "landing": {"immich": {"new": 1, "gone": 0}}}
+    result: applied=44 skipped=2 blocked=None
+    skipped: ['immich', 'delete', '2023/07/IMG_0140.jpg', 'conflict']
+    skipped: ['photoprism', 'modified', '2023/07/IMG_0140.jpg', 'conflict']
+    OPEN CONFLICT: 2023/07/IMG_0140.jpg (see: cycle.sh conflicts)
+  [cycle 20:50:11] reconcile done after 0.4 s (rc=0)
+  [cycle 20:50:11] NAS client cache dropped (drop_caches=2)
+  [cycle 20:50:11] view of immich verified: 631 files, identical to the expected listing
+  [cycle 20:50:12] view of photoprism verified: 611 files, identical to the expected listing
+  [cycle 20:50:22] apps answer again: downtime 15.7 s (stop 4.1, reconcile 0.4, verify 1.5, start 9.7)
+  HTTP 204
+  queues idle after 12 s
+  time="2026-12-23T20:50:39Z" level=info msg="cleanup: deleted 36 files in total [88.66748ms]"
+  time="2026-12-23T20:50:39Z" level=info msg="library: indexed 939 files in 3.070460133s"
+  [cycle 20:50:39] rescan finished 16.9 s after start
+  
+  rc=0, 33 s
+  immich, listing inside the running app against the expected one: identical
+  photoprism, listing inside the running app against the expected one: identical
+
+m_add
+  2026/05/CY_madd.jpg
+    Immich     before absent
+               after  id=1d66fc53 fav=False albums=0 people=['a06472'] desc='' rating=None
+    PhotoPrism before absent
+               after  uid=ptqin8emc9zqq7w7 fav=0 albums=0 people=['SQ23MI'] title='' caption=''
+    master: yes
+
+m_delete
+  2025/06/PORTRAIT_01_1.jpg
+    Immich     before id=0e504a94 fav=False albums=0 people=['559e5d'] desc='' rating=None
+               after  id=0e504a94 TRASHED OFFLINE fav=False albums=0 people=['559e5d'] desc='' rating=None
+    PhotoPrism before uid=ptqin16xcpvz9ooc fav=0 albums=0 people=['Z24XZN'] title='' caption=''
+               after  absent
+    master: no
+
+m_rename
+  2025/06/PORTRAIT_01_2-new.jpg
+    Immich     before id=3f3752a1 fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4
+               after  id=3f3752a1 TRASHED OFFLINE fav=True albums=1 people=['559e5d'] desc='im m_rename' rating=4
+    PhotoPrism before uid=ptqin17tfonp5fsj fav=0 albums=0 people=['VTB323'] title='PORTRAIT 2 New / 2025' caption=''
+               after  absent
+    master: no
+  2025/06/PORTRAIT_01_2-again.jpg
+    Immich     before absent
+               after  id=59ce4780 fav=False albums=0 people=['559e5d'] desc='' rating=None
+    PhotoPrism before absent
+               after  uid=ptqin17tfonp5fsj fav=0 albums=0 people=['VTB323'] title='PORTRAIT 2 Again / 2025' caption=''
+    master: yes
+
+m_replace
+  2025/06/PORTRAIT_03_2.jpg
+    Immich     before id=290d7e2e fav=True albums=1 people=['0fd824'] desc='im p_meta' rating=4
+               after  id=290d7e2e fav=True albums=1 people=['a06472'] desc='im p_meta' rating=4
+    PhotoPrism before uid=ptqin18prf5zmqjf fav=0 albums=0 people=['5TUTHU'] title='' caption=''
+               after  uid=ptqin18prf5zmqjf fav=0 albums=0 people=['5TUTHU'] title='Lab Person One / 2026' caption=''
+    master: yes
+
+m_rendir
+  2024/05-trip/IMG_0212.jpg
+    Immich     before id=41a62e34 fav=True albums=1 people=[] desc='im m_rendir0' rating=4
+               after  id=41a62e34 TRASHED OFFLINE fav=True albums=1 people=[] desc='im m_rendir0' rating=4
+    PhotoPrism before uid=ptqin103c83w1lcv fav=0 albums=0 people=[] title='' caption=''
+               after  absent
+    master: no
+  2024/05-journey/IMG_0212.jpg
+    Immich     before absent
+               after  id=ac85c425 fav=False albums=0 people=[] desc='' rating=None
+    PhotoPrism before absent
+               after  uid=ptqin103c83w1lcv fav=0 albums=0 people=[] title='Journey / 2024' caption=''
+    master: yes
+
+i_delete
+  2025/06/PORTRAIT_03_3.jpg
+    Immich     before id=5c506650 fav=True albums=1 people=['0fd824'] desc='edited in immich' rating=1
+               after  absent
+    PhotoPrism before uid=ptqin18iie2w4r0a fav=0 albums=0 people=['C2QC3J'] title='' caption=''
+               after  absent
+    master: no
+
+i_rate
+  2025/06/PORTRAIT_05_1.jpg
+    Immich     before id=08b2674b fav=True albums=1 people=['a06472'] desc='im keep' rating=4
+               after  id=08b2674b fav=True albums=1 people=['a06472'] desc='cycle' rating=2
+    PhotoPrism before uid=ptqin18suzdxej0w fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+               after  uid=ptqin18suzdxej0w fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+    master: yes
+
+p_move
+  2025/06/PORTRAIT_03_4.jpg
+    Immich     before id=da921e08 fav=True albums=1 people=['0fd824'] desc='im m_gone_back' rating=4
+               after  id=da921e08 TRASHED OFFLINE fav=True albums=1 people=['0fd824'] desc='im m_gone_back' rating=4
+    PhotoPrism before uid=ptqin18q39i7lep0 fav=0 albums=0 people=['C2QC3J'] title='' caption=''
+               after  absent
+    master: no
+  2025/06/PORTRAIT_03_4-pp.jpg
+    Immich     before absent
+               after  id=028cc95c fav=False albums=0 people=['0fd824'] desc='im m_gone_back' rating=4
+    PhotoPrism before absent
+               after  uid=ptqin18q39i7lep0 fav=0 albums=0 people=['C2QC3J'] title='PORTRAIT 4 Pp / 2025' caption=''
+    master: yes
+
+p_upload
+  2026/05/CY_ppup.jpg
+    Immich     before absent
+               after  id=4fa1158d fav=False albums=0 people=['a06472'] desc='' rating=None
+    PhotoPrism before absent
+               after  uid=ptqin8eq9qc2lvdc fav=0 albums=0 people=['SQ23MI'] title='' caption=''
+    master: yes
+
+p_delete
+  2025/06/PORTRAIT_05_6.jpg
+    Immich     before id=e68d08c5 fav=False albums=0 people=['a06472'] desc='' rating=None
+               after  id=e68d08c5 TRASHED OFFLINE fav=False albums=0 people=['a06472'] desc='' rating=None
+    PhotoPrism before uid=ptqin1a61huwmimg fav=0 albums=0 people=['BSG4X6'] title='' caption=''
+               after  absent
+    master: no
+
+p_mvdir
+  2023/12/IMG_0181.jpg
+    Immich     before absent
+               after  absent
+    PhotoPrism before absent
+               after  absent
+    master: no
+  2023/12-mv/IMG_0181.jpg
+    Immich     before absent
+               after  absent
+    PhotoPrism before absent
+               after  absent
+    master: no
+
+conflict
+  2023/07/IMG_0140.jpg
+    Immich     before absent
+               after  absent
+    PhotoPrism before uid=ptqin0nqolyhya05 fav=0 albums=0 people=[] title='' caption=''
+               after  uid=ptqin0nqolyhya05 fav=0 albums=0 people=[] title='' caption=''
+    master: yes
+
+Immich's upload in the master: ./eingang/immich/befe228a-1fb9-4a30-b804-d101fab67fe5/19/04/1904fc62-38ef-42e1-ae54-8c54d3627f61.jpg
+trash/: trash/20261223T205010Z/2025/06/PORTRAIT_03_3.jpg trash/20261223T205010Z/2025/06/PORTRAIT_05_6.jpg
+open conflicts: 2023/07/IMG_0140.jpg   [state 39d06ac23f81]
+  original    dcb22abe3592ab20  195361 bytes  2023-07-19T13:44:00+00:00
+              /srv/pglab/nas/nfs4-ext4/live-cyc/originals/2023/07/IMG_0140.jpg
+  immich      delete  2026-12-23T20:49:14+00:00
+  photoprism  modified
+              d55220af47c58e96  198175 bytes  2026-12-23T10:07:47+00:00
+              /srv/pglab/scratch/cyc/local/ext4/views/photoprism/upper/2023/07/IMG_0140.jpg
+  decision    none
+  decide with --path '2023/07/IMG_0140.jpg' --state 39d06ac23f81 --take keep|delete
+1 open conflict(s)
+
+### cycle.sh: again, nothing changed since
+  [cycle 20:50:44] apps: immich photoprism
+  [cycle 20:50:48] apps stopped after 4.1 s
+  [cycle 20:50:48] views unmounted
+    plan: {"deletes": 1, "on_conflict": "manual", "outdated_decisions": [], "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "take": null, "by": null, "waits": true}], "apps": {"immich": {"summary": {"metadata_only": 12, "new_file": 21, "modified": 1, "delete": 1, "new_dir": 1}, "warnings": []}, "photoprism": {"summary": {"metadata_only": 2, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 0, "gone": 0}}}
+    result: applied=36 skipped=2 blocked=None
+    skipped: ['immich', 'delete', '2023/07/IMG_0140.jpg', 'conflict']
+    skipped: ['photoprism', 'modified', '2023/07/IMG_0140.jpg', 'conflict']
+    OPEN CONFLICT: 2023/07/IMG_0140.jpg (see: cycle.sh conflicts)
+  [cycle 20:50:48] reconcile done after 0.3 s (rc=0)
+  [cycle 20:50:49] NAS client cache dropped (drop_caches=2)
+  [cycle 20:50:49] view of immich verified: 631 files, identical to the expected listing
+  [cycle 20:50:50] view of photoprism verified: 611 files, identical to the expected listing
+  [cycle 20:51:00] apps answer again: downtime 15.6 s (stop 4.1, reconcile 0.3, verify 1.5, start 9.7)
+  HTTP 204
+  queues idle after 4 s
+  time="2026-12-23T20:51:06Z" level=info msg="cleanup: deleted 0 files from cache [11.459727ms]"
+  time="2026-12-23T20:51:06Z" level=info msg="library: indexed 939 files in 766.719869ms"
+  [cycle 20:51:06] rescan finished 6.5 s after start
+  
+  rc=0, 22 s
+  immich, listing inside the running app against the expected one: identical
+  photoprism, listing inside the running app against the expected one: identical
+
+8 files in 2023/06; 2023/06/IMG_0128.jpg
+  Immich id=9316d9fe fav=True albums=0 people=[] desc='before mv' rating=5
+  PhotoPrism uid=ptqin0lzib1l4uak fav=0 albums=0 people=[] title='' caption=''
+second photo 2025/06/PORTRAIT_01_4.jpg
+  Immich id=a14dae02 fav=True albums=1 people=['559e5d'] desc='im m_replace' rating=4
+mv inside PhotoPrism's view: mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0128.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0129.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0130.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0131.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0132.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0133.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0134.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv/IMG_0135.jpg': Operation not supported
+mv: preserving permissions for '/photoprism/originals/2023/06-mv': Operation not supported
+
+### cycle.sh: directory renamed inside an app's view, photo with an Immich sidecar renamed in the master
+  [cycle 20:51:30] apps: immich photoprism
+  [cycle 20:51:34] apps stopped after 4.0 s
+  [cycle 20:51:34] views unmounted
+    plan: {"deletes": 1, "on_conflict": "manual", "outdated_decisions": [], "conflicts": [{"path": "2023/07/IMG_0140.jpg", "apps": {"immich": "delete", "photoprism": "modified"}, "state": "39d06ac23f81", "take": null, "by": null, "waits": true}], "apps": {"immich": {"summary": {"metadata_only": 12, "new_file": 22, "modified": 1, "delete": 1, "new_dir": 1}, "warnings": []}, "photoprism": {"summary": {"metadata_only": 2, "rename_dir": 1, "modified": 1}, "warnings": []}}, "landing": {"immich": {"new": 0, "gone": 0}}}
+    result: applied=46 skipped=2 blocked=None
+    skipped: ['immich', 'delete', '2023/07/IMG_0140.jpg', 'conflict']
+    skipped: ['photoprism', 'modified', '2023/07/IMG_0140.jpg', 'conflict']
+    OPEN CONFLICT: 2023/07/IMG_0140.jpg (see: cycle.sh conflicts)
+  [cycle 20:51:35] reconcile done after 0.5 s (rc=0)
+  [cycle 20:51:35] NAS client cache dropped (drop_caches=2)
+  [cycle 20:51:36] view of immich verified: 631 files, identical to the expected listing
+  [cycle 20:51:36] view of photoprism verified: 611 files, identical to the expected listing
+  [cycle 20:51:46] apps answer again: downtime 15.6 s (stop 4.0, reconcile 0.5, verify 1.5, start 9.7)
+  HTTP 204
+  queues idle after 10 s
+  time="2026-12-23T20:52:00Z" level=info msg="cleanup: deleted 0 files from cache [52.886773ms]"
+  time="2026-12-23T20:52:00Z" level=info msg="library: indexed 939 files in 2.168466155s"
+  [cycle 20:52:00] rescan finished 13.9 s after start
+  
+  rc=0, 30 s
+  immich, listing inside the running app against the expected one: identical
+  photoprism, listing inside the running app against the expected one: identical
+master: 2023/06 exists: False, 2023/06-mv: 8 files
+  Immich id=7e28e2e2 fav=False albums=0 people=[] desc='before mv' rating=5
+  PhotoPrism uid=ptqin0lzib1l4uak fav=0 albums=0 people=[] title='' caption=''
+second photo, now 2025/06/PORTRAIT_01_4-cyc.jpg
+  Immich id=035028a8 fav=False albums=0 people=['559e5d'] desc='' rating=None
+  sidecar at the old name in the write layer: False, at the new name: False

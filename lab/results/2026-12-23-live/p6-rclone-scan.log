@@ -1,0 +1,14 @@
+## lower nfs4: 497 files, 82M; app caches of the kernel and rclone's page cache dropped before every line
+  Immich: library scan (list and stat, nothing changed)        2.1 s
+  Immich: metadata of every photo again                        5.6 s
+  Immich: thumbnails of every photo again                     20.6 s
+  PhotoPrism: index, nothing changed                           0.4 s
+  PhotoPrism: complete rescan                                 60.5 s
+## lower rclone: 497 files, 82M; app caches of the kernel and rclone's page cache dropped before every line
+  Immich: library scan (list and stat, nothing changed)       69.4 s
+  Immich: metadata of every photo again                        9.8 s
+  Immich: thumbnails of every photo again                     33.4 s
+  PhotoPrism: index, nothing changed                           1.5 s
+  PhotoPrism: complete rescan                                 92.2 s
+  (second time) Immich: library scan                                   1.1 s
+  file time on the NAS disk 17:34:57.218713960, through rclone 17:34:57.000000000

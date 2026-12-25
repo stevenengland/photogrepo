@@ -1,0 +1,14 @@
+st_dev of the rw mount, of a ro mount of the same export, of the ro export: 89 189 135
+expected fresh state: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+same export, second mount ro | none | delegations held before change: 4 | t=0: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2 | t=40s: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2
+same export, second mount ro | drop2 | delegations held before change: 4 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+same export, second mount ro | drop3 | delegations held before change: 4 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+same export, second mount ro | remount | delegations held before change: 4 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+separate ro export of the same directory (lab topology) | none | delegations held before change: 4 | t=0: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2 | t=40s: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2
+separate ro export of the same directory (lab topology) | drop2 | delegations held before change: 6 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+same export, ro, actimeo=0 | none | delegations held before change: 5 | t=0: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2 | t=40s: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2
+same export, ro, lookupcache=none | none | delegations held before change: 3 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+same export, ro, noac | none | delegations held before change: 5 | t=0: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2 | t=40s: listing=[DELETED.jpg KEEP.jpg REPLACED.jpg] replaced=OLD-2
+same export, ro, NFSv3 | none | delegations held before change: 0 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2
+--- the same with leases (and so NFSv4 delegations) disabled on the server: fs.leases-enable=0
+same export, second mount ro, server without delegations | none | delegations held before change: 0 | t=0: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2 | t=40s: listing=[ADDED.jpg KEEP.jpg REPLACED.jpg] replaced=NEW-2

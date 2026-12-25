@@ -1,0 +1,143 @@
+
+### A Immich: second external library on a read-only bind mount of originals/2022/06
+$ docker compose -f ../../apps/immich/compose.yml -f ./alt4-immich-ro.override.yml --env-file ../../apps/immich/.env up -d immich-server 2>&1 | tail -1
+   Container pg_immich_server Started 
+  [rc=0]
+$ docker exec pg_immich_server sh -c 'ls /mnt/ro | wc -l; touch /mnt/ro/x 2>&1'
+  7
+  touch: cannot touch '/mnt/ro/x': Read-only file system
+  [rc=1]
+HTTP 204
+
+### A1 trash, then empty the trash
+$ im call DELETE /assets {"ids":["388ee674-baa0-4338-94d5-9876ad98a74c"]}
+  HTTP 204
+  
+  [rc=0]
+$ im call POST /trash/empty
+  HTTP 200
+  {
+   "count": 1
+  }
+  [rc=0]
+  asset: HTTP 400 Not found or no asset.read access
+$ ls /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg; docker logs --since 60s pg_immich_server 2>&1 | grep -iE 'EROFS|read-only|error|fail' | sed -E 's/\x1b\[[0-9;]*m//g' | cut -c1-250 | head -6
+  /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg
+  [Nest] 27  - 12/23/2026, 10:30:56 AM     LOG [Api:RouterExplorer] Mapped {/api/futo-backups/onboarding/report-error, POST} route
+  [Nest] 7  - 12/23/2026, 10:31:11 AM    WARN [Microservices:StorageService] Error: EROFS: read-only file system, unlink '/mnt/ro/IMG_0037.jpg'
+    code: 'EROFS',
+  [rc=0]
+
+### A2 rescan: does the deleted photo come back?
+HTTP 204
+$ python3 -c "import sys; sys.path.insert(0,'../block-c'); import immich; print([(a['id'][:8], a['originalPath'], 'trashed' if a['isTrashed'] else 'active') for a in immich.find('IMG_0037.jpg') if a['originalPath'].startswith('/mnt/ro/')], 'old id was', '388ee674-baa0-4338-94d5-9876ad98a74c'[:8])"
+  [('d53c185f', '/mnt/ro/IMG_0037.jpg', 'active')] old id was 388ee674
+  [rc=0]
+
+### A3 metadata edit (description, rating): the sidecar would go next to the photo
+$ im call PUT /assets/57fd5c65-a9e2-460c-8b63-e20d9a645a4f {"description":"edited on a read-only mount","rating":3}
+  HTTP 200
+  {
+   "id": "57fd5c65-a9e2-460c-8b63-e20d9a645a4f",
+   ... (asset JSON shortened; it contains "description": "edited on a read-only mount", "rating": 3) ...
+   "isEdited": false
+  }
+  [rc=0]
+$ python3 -c "import sys; sys.path.insert(0,'../block-c'); import immich; s,a=immich.call('GET','/assets/57fd5c65-a9e2-460c-8b63-e20d9a645a4f'); print('description in Immich:', repr(a['exifInfo'].get('description')), 'rating:', a['exifInfo'].get('rating'))"
+  description in Immich: '' rating: None
+  [rc=0]
+$ ls /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/ | grep -c xmp; docker logs --since 60s pg_immich_server 2>&1 | grep -iE 'EROFS|read-only|sidecar' | sed -E 's/\x1b\[[0-9;]*m//g' | cut -c1-250 | head -4
+  0
+  [Nest] 7  - 12/23/2026, 10:30:55 AM     LOG [Microservices:ServerService] Feature Flags: {"smartSearch":true,"facialRecognition":true,"duplicateDetection":true,"map":true,"reverseGeocoding":true,"importFaces":false,"sidecar":true,"search":true,"trash
+  [Nest] 27  - 12/23/2026, 10:30:56 AM     LOG [Api:ServerService] Feature Flags: {"smartSearch":true,"facialRecognition":true,"duplicateDetection":true,"map":true,"reverseGeocoding":true,"importFaces":false,"sidecar":true,"search":true,"trash":true,"o
+  [Nest] 27  - 12/23/2026, 10:30:56 AM     LOG [Api:RouterExplorer] Mapped {/api/uploads/:id/sidecar, PUT} route
+  [Nest] 7  - 12/23/2026, 10:31:11 AM    WARN [Microservices:StorageService] Error: EROFS: read-only file system, unlink '/mnt/ro/IMG_0037.jpg'
+  [rc=0]
+
+### A4 clean up the extra library
+$ im call DELETE /libraries/50908dc9-8c16-4883-913f-66e69ea20413
+  HTTP 204
+  
+  [rc=0]
+$ docker compose -f ../../apps/immich/compose.yml --env-file ../../apps/immich/.env up -d immich-server 2>&1 | tail -1
+   Container pg_immich_server Started 
+  [rc=0]
+
+### B PhotoPrism: throwaway instance (SQLite) with originals mounted read-only
+
+### B/false PHOTOPRISM_READONLY=false
+$ docker run -d --name pg_alt_pp -p 127.0.0.1:2343:2342 --env-file <password file> -e PHOTOPRISM_READONLY=false -e PHOTOPRISM_DATABASE_DRIVER=sqlite -e PHOTOPRISM_DISABLE_TLS=true -e PHOTOPRISM_DETECT_NSFW=false -v /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06:/photoprism/originals:ro -v /srv/pglab/scratch/alt4-pp:/photoprism/storage photoprism/photoprism:latest
+  8ceb204f7caa
+  [rc=0]
+$ docker exec pg_alt_pp photoprism index 2>&1 | grep -E 'indexed|level=(warn|error)' | cut -c1-200 | tail -3
+  time="2026-12-23T10:32:17Z" level=info msg="library: indexed 8 files in 8.82414267s"
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 -c "import sys; sys.path.insert(0,'../block-d'); import pp; s,c=pp.call('GET','/api/v1/config'); print('photos:', c['count']['photos'], 'readonly:', c.get('readonly'), 'features off:', sorted(k for k,v in c['settings']['features'].items() if not v))"
+  photos: 7 readonly: False features off: []
+  [rc=0]
+$ pp call POST /api/v1/batch/photos/delete {"photos":["ptqhulpgtzhfvri3"]}
+  HTTP 200 {"code": 200, "message": "Permanently deleted", "messageId": "Permanently deleted"}
+  [rc=0]
+$ ls /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg; PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py uid IMG_0037.jpg | sed 's/^$/(photo no longer in the index)/'; docker logs --since 30s pg_alt_pp 2>&1 | grep -iE 'read-only|delete|level=(warn|error)' | cut -c1-220 | tail -4
+  /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg
+  (photo no longer in the index)
+  time="2026-12-23T10:32:20Z" level=info msg="files: deleted cached metadata of IMG_0037.jpg"
+  time="2026-12-23T10:32:20Z" level=info msg="files: deleted sidecar IMG_0037.yml"
+  time="2026-12-23T10:32:20Z" level=error msg="files: failed to delete IMG_0037.jpg"
+  time="2026-12-23T10:32:20Z" level=info msg="archive: deleted 2 files and 1 photo [22.769325ms]"
+  [rc=0]
+$ docker exec pg_alt_pp photoprism index 2>&1 | grep -E 'indexed' | cut -c1-200; PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py uid IMG_0037.jpg | sed 's/^$/(photo not in the index after re-index)/; s/^p.*/photo is back in the index after re-index/'
+  time="2026-12-23T10:32:31Z" level=info msg="library: indexed 8 files in 3.690833533s"
+  photo is back in the index after re-index
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py call PUT /api/v1/photos/ptqhulpejopyo4pu '{"Title":"edited read-only","TitleSrc":"manual"}' | cut -c1-60; sudo find /srv/pglab/scratch/alt4-pp/sidecar -name 'IMG_0038*' | sed 's#/srv/pglab/scratch/alt4-pp/##'
+  HTTP 200 {"ID": 2, "TakenAt": "2022-06-06T13:43:00Z", "Taken
+  sidecar/IMG_0038.yml
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py upload /srv/pglab/scratch/alt4-upload.jpg | cut -c1-260; docker logs --since 20s pg_alt_pp 2>&1 | grep -iE 'read-only|upload|import|level=(warn|error)' | cut -c1-220 | tail -4
+  upload: HTTP 200 {"code": 200, "message": "1 files uploaded in 0 s", "messageId": "%d files uploaded in %d s", "messageParams": [1, 0]} | process: HTTP 500 {"code": 500, "error": "Upload failed", "messageId": "Upload failed"}
+  time="2026-12-23T10:32:34Z" level=info msg="import: moving main jpg file alt4-upload.jpg to 2022/07/20220724_182200_A0139ED1.jpg"
+  time="2026-12-23T10:32:34Z" level=error msg="move: could not create target directory (mkdir ***: read-only file system)"
+  time="2026-12-23T10:32:34Z" level=warning msg="import: could not move file to 2022/07/20220724_182200_A0139ED1.jpg"
+  time="2026-12-23T10:32:34Z" level=warning msg="upload: some files could not be imported (1)"
+  [rc=0]
+
+### B/true PHOTOPRISM_READONLY=true
+$ docker run -d --name pg_alt_pp -p 127.0.0.1:2343:2342 --env-file <password file> -e PHOTOPRISM_READONLY=true -e PHOTOPRISM_DATABASE_DRIVER=sqlite -e PHOTOPRISM_DISABLE_TLS=true -e PHOTOPRISM_DETECT_NSFW=false -v /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06:/photoprism/originals:ro -v /srv/pglab/scratch/alt4-pp:/photoprism/storage photoprism/photoprism:latest
+  5bc09d36fcbb
+  [rc=0]
+$ docker exec pg_alt_pp photoprism index 2>&1 | grep -E 'indexed|level=(warn|error)' | cut -c1-200 | tail -3
+  time="2026-12-23T10:32:55Z" level=info msg="library: indexed 8 files in 5.03788181s"
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 -c "import sys; sys.path.insert(0,'../block-d'); import pp; s,c=pp.call('GET','/api/v1/config'); print('photos:', c['count']['photos'], 'readonly:', c.get('readonly'), 'features off:', sorted(k for k,v in c['settings']['features'].items() if not v))"
+  photos: 7 readonly: True features off: ['import', 'upload']
+  [rc=0]
+$ pp call POST /api/v1/batch/photos/delete {"photos":["ptqhumt8mfo6cakd"]}
+  HTTP 403 {"code": 403, "error": "Feature disabled", "messageId": "Feature disabled"}
+  [rc=0]
+$ ls /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg; PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py uid IMG_0037.jpg | sed 's/^$/(photo no longer in the index)/'; docker logs --since 30s pg_alt_pp 2>&1 | grep -iE 'read-only|delete|level=(warn|error)' | cut -c1-220 | tail -4
+  /srv/pglab/nas/nfs4ro-ext4/master/originals/2022/06/IMG_0037.jpg
+  ptqhumt8mfo6cakd
+  time="2026-12-23T10:32:46Z" level=info msg="config: enabled read-only mode"
+  time="2026-12-23T10:32:46Z" level=info msg="webdav: shared /originals/ in read-only mode"
+  time="2026-12-23T10:32:46Z" level=info msg="webdav: shared /import/ in read-only mode"
+  [rc=0]
+$ docker exec pg_alt_pp photoprism index 2>&1 | grep -E 'indexed' | cut -c1-200; PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py uid IMG_0037.jpg | sed 's/^$/(photo not in the index after re-index)/; s/^p.*/photo is back in the index after re-index/'
+  time="2026-12-23T10:33:03Z" level=info msg="library: indexed 8 files in 574.457335ms"
+  photo is back in the index after re-index
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py call PUT /api/v1/photos/ptqhumts5aig7fnc '{"Title":"edited read-only","TitleSrc":"manual"}' | cut -c1-60; sudo find /srv/pglab/scratch/alt4-pp/sidecar -name 'IMG_0038*' | sed 's#/srv/pglab/scratch/alt4-pp/##'
+  HTTP 200 {"ID": 2, "TakenAt": "2022-06-06T13:43:00Z", "Taken
+  sidecar/IMG_0038.yml
+  [rc=0]
+$ PP_URL=http://127.0.0.1:2343 python3 ../block-d/pp.py upload /srv/pglab/scratch/alt4-upload.jpg | cut -c1-260; docker logs --since 20s pg_alt_pp 2>&1 | grep -iE 'read-only|upload|import|level=(warn|error)' | cut -c1-220 | tail -4
+  upload: HTTP 403 {"code": 403, "error": "Not available in read-only mode", "messageId": "Not available in read-only mode"} | process: HTTP 403 {"code": 403, "error": "Feature disabled", "messageId": "Feature disabled"}
+  time="2026-12-23T10:32:46Z" level=info msg="config: enabled read-only mode"
+  time="2026-12-23T10:32:46Z" level=info msg="webdav: shared /originals/ in read-only mode"
+  time="2026-12-23T10:32:46Z" level=info msg="webdav: shared /import/ in read-only mode"
+  [rc=0]
+
+### master part used here
+  originals/2022/06 digest before 12bbfbbef6e68617, after 12bbfbbef6e68617
+
+(log edited after the run: the long asset JSON of step A3 is shortened, and the docker run lines show '<password file>' in place of the path of the env file; step A3 is repeated with polling in alt4b-immich-ro-edit.log)

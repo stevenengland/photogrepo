@@ -1,0 +1,15 @@
+-- started
+no: running (exit 0), clean exit on stop: running (exit 0)
+on-failure: running (exit 0), clean exit on stop: running (exit 0)
+unless-stopped: running (exit 0), clean exit on stop: running (exit 0)
+always: running (exit 0), clean exit on stop: running (exit 0)
+-- docker daemon restarted
+no: exited (exit 137), clean exit on stop: exited (exit 143)
+on-failure: running (exit 0), clean exit on stop: running (exit 0)
+unless-stopped: running (exit 0), clean exit on stop: running (exit 0)
+always: running (exit 0), clean exit on stop: running (exit 0)
+-- LXC container restarted
+no: exited (exit 137), clean exit on stop: exited (exit 143)
+on-failure: running (exit 0), clean exit on stop: running (exit 0)
+unless-stopped: running (exit 0), clean exit on stop: running (exit 0)
+always: running (exit 0), clean exit on stop: running (exit 0)

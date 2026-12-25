@@ -1,0 +1,14 @@
+cycle 1: B deletes p, A changes p
+   conflicts: ['2023/p.jpg'] | skipped: [['A', 'modified', '2023/p.jpg'], ['B', 'delete', '2023/p.jpg']] | applied: 0
+   master: ./2023/p.jpg ./2023/twin.jpg 
+cycle 2: nothing new
+   conflicts: ['2023/p.jpg'] | skipped: [['A', 'modified', '2023/p.jpg'], ['B', 'delete', '2023/p.jpg']] | applied: 0
+   master: ./2023/p.jpg ./2023/twin.jpg 
+cycle 3: B copies twin.jpg to copy.jpg (p is not touched by anybody)
+   conflicts: ['2023/p.jpg'] | skipped: [['A', 'modified', '2023/p.jpg'], ['B', 'delete', '2023/p.jpg']] | applied: 1
+   master: ./2023/copy.jpg ./2023/p.jpg ./2023/twin.jpg 
+   A sees: ./2023/copy.jpg ./2023/p.jpg ./2023/twin.jpg 
+11Z", "app": "-", "action": "apply-start", "path": "-", "apps": ["A", "B"]}
+11Z", "app": "-", "action": "conflict", "path": "2023/p.jpg", "apps": {"A": "modified", "B": "delete"}, "state": "bbb06b4e0291", "status": "open", "by": null}
+11Z", "app": "B", "action": "ingest", "path": "2023/copy.jpg", "sha256": "e4426b0f9b874d2680311b3931a30e9e2667f2b512bb1194d3ec798404e3f4ba", "size": 5, "source": "write la
+11Z", "app": "-", "action": "apply-end", "path": "-"}

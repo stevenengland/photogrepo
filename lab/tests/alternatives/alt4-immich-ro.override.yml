@@ -1,0 +1,5 @@
+# Extra read-only bind mount for alt4-readonly.sh (a small part of the master, WITHOUT overlay).
+services:
+  immich-server:
+    volumes:
+      - ${PG_LOWER}/2022/06:/mnt/ro:ro

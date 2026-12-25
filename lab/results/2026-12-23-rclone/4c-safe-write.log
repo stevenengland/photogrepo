@@ -1,0 +1,76 @@
+Writers: mount    file operations on an rclone mount with --vfs-cache-mode off --dir-cache-time 0s --default-permissions
+         rclone   rclone copyto / cat / moveto, no mount
+         sftp     sftp -b: put with fsync, get, rename without overwriting
+         reconcile  lab/reconciler/reconcile.py unchanged; the repo is a local directory with the real state/ and
+                  symlinks originals, trash, derived, meta to the same kind of mount
+Every step order: upload under a temporary name, read back and hash, rename, only then remove from the write layer.
+Faults: kill = SIGKILL of the worker and its children; mount = SIGKILL of the rclone mount; server = the SFTP
+server and its connections are killed. Checked right after the fault: every file that is gone from the write
+layer is complete on the NAS disk, every deleted original is in originals/ or trash/. Then everything is
+started again and the same work is repeated: all files complete, write layer empty, no temporary files.
+
+### mount
+clean run: 7 files, 101 MB: rc=0, 3.3 s, all complete on the NAS, write layer empty
+kill   at  1.1 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  0.6 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  2.1 s: rc=1,  2 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  0.4 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  1.7 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  1.2 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  0.3 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  1.7 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  0.3 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.4 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  0.4 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  0.4 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+trials with a violation: 0 of 12
+
+### reconcile
+clean run: 7 files, 101 MB, 5 deletes: rc=0, 3.7 s, all complete on the NAS, write layer empty
+kill   at  1.3 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  0.7 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  2.4 s: rc=1,  2 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  0.4 s: rc=-9, 12 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  2.0 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  1.4 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  0.4 s: rc=-9, 12 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  1.9 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  0.3 s: rc=1,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.6 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  0.4 s: rc=1,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+mount  at  0.5 s: rc=1,  6 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+trials with a violation: 0 of 12
+
+### rclone
+clean run: 7 files, 101 MB: rc=0, 17.2 s, all complete on the NAS, write layer empty
+kill   at  5.9 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  3.2 s: rc=1,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at 10.9 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  2.0 s: rc=1,  6 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  9.2 s: rc=-9,  4 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  6.5 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.8 s: rc=-9,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  8.7 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.4 s: rc=-9,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  7.6 s: rc=1,  3 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.9 s: rc=-9,  6 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  2.3 s: rc=1,  6 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+trials with a violation: 0 of 12
+
+### sftp
+clean run: 7 files, 101 MB: rc=0, 12.9 s, all complete on the NAS, write layer empty
+kill   at  4.4 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  2.4 s: rc=1,  6 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  8.2 s: rc=-9,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  1.5 s: rc=1,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  6.9 s: rc=-9,  4 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  4.9 s: rc=1,  4 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.3 s: rc=-9,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  6.6 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.1 s: rc=-9,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  5.7 s: rc=1,  5 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+kill   at  1.5 s: rc=-9,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+server at  1.7 s: rc=1,  7 entries still in the write layer, nothing lost | repeated: rc=0, all complete
+trials with a violation: 0 of 12
+
+(Earlier run of mount and reconcile with the default --dir-cache-time and without --default-permissions: also 0 of 12 violations each.)

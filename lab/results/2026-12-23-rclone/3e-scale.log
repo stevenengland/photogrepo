@@ -1,0 +1,16 @@
+
+--- --attr-timeout 1s
+  rc vfs/refresh recursive, first time (everything listed on the NAS): 1819 ms
+  the same again (what a periodic check for foreign changes costs):    527 ms
+  rc vfs/refresh of one directory:                                    171 ms
+  view: find with size of all files, first / second time:             7669 ms / 8477 ms
+  view: read 2000 files:                                              10969 ms
+  rclone memory: 118 MB
+
+--- --attr-timeout 0s
+  rc vfs/refresh recursive, first time (everything listed on the NAS): 1745 ms
+  the same again (what a periodic check for foreign changes costs):    461 ms
+  rc vfs/refresh of one directory:                                    104 ms
+  view: find with size of all files, first / second time:             10149 ms / 10089 ms
+  view: read 2000 files:                                              9689 ms
+  rclone memory: 118 MB

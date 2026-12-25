@@ -1,0 +1,60 @@
+# PhotoPrism on the photogrepo view (lab). The originals folder is a Docker volume of type
+# overlay (lower = read-only master repo, upper = per-app write layer); storage and import
+# live below ${PG_STATE}; the port is bound to loopback only.
+name: pg-photoprism
+
+services:
+  photoprism:
+    container_name: pg_photoprism
+    image: photoprism/photoprism:${PHOTOPRISM_VERSION}
+    restart: always
+    stop_grace_period: 15s
+    depends_on:
+      - mariadb
+    ports:
+      - '127.0.0.1:2342:2342'
+    environment:
+      PHOTOPRISM_ADMIN_USER: admin
+      PHOTOPRISM_ADMIN_PASSWORD: ${PP_ADMIN_PASSWORD}
+      PHOTOPRISM_AUTH_MODE: password
+      PHOTOPRISM_SITE_URL: http://127.0.0.1:2342/
+      PHOTOPRISM_DISABLE_TLS: 'true'
+      PHOTOPRISM_ORIGINALS_LIMIT: 5000
+      PHOTOPRISM_HTTP_COMPRESSION: gzip
+      PHOTOPRISM_READONLY: 'false'
+      PHOTOPRISM_DETECT_NSFW: 'false'
+      PHOTOPRISM_UPLOAD_NSFW: 'true'
+      PHOTOPRISM_DATABASE_DRIVER: mysql
+      PHOTOPRISM_DATABASE_SERVER: mariadb:3306
+      PHOTOPRISM_DATABASE_NAME: photoprism
+      PHOTOPRISM_DATABASE_USER: photoprism
+      PHOTOPRISM_DATABASE_PASSWORD: ${PP_DB_PASSWORD}
+    working_dir: /photoprism
+    volumes:
+      - view:/photoprism/originals
+      - ${PG_STATE}/storage:/photoprism/storage
+      - ${PG_STATE}/import:/photoprism/import
+
+  mariadb:
+    container_name: pg_photoprism_mariadb
+    image: mariadb:11
+    restart: always
+    stop_grace_period: 15s
+    command: --innodb-buffer-pool-size=256M --transaction-isolation=READ-COMMITTED --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --max-connections=512
+    volumes:
+      - ${PG_STATE}/database:/var/lib/mysql
+    environment:
+      MARIADB_AUTO_UPGRADE: '1'
+      MARIADB_INITDB_SKIP_TZINFO: '1'
+      MARIADB_DATABASE: photoprism
+      MARIADB_USER: photoprism
+      MARIADB_PASSWORD: ${PP_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${PP_DB_PASSWORD}
+
+volumes:
+  view:
+    driver: local
+    driver_opts:
+      type: overlay
+      device: overlay
+      o: "lowerdir=${PG_LOWER},upperdir=${PG_UPPER},workdir=${PG_WORK},xino=off,index=off,metacopy=off,redirect_dir=nofollow"

@@ -1,0 +1,519 @@
+
+### A1 move a photo to the Immich trash (the delete button)
+$ im call DELETE /assets {"ids":["81fc2d3d-f17f-4668-8ddc-29ef3eefc4c4"]}
+  HTTP 204
+  
+  [rc=0]
+  asset /mnt/view/2022/02/IMG_0010.jpg | trashed=True offline=False favorite=False visibility=timeline
+  description='' rating=None dateTimeOriginal=2022-02-14T12:09:00+00:00 lat=None tags=[] people=0 edited=False
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 0 entries, 0 files, 0 whiteouts, 0.0 KiB in files
+
+### A2 empty the trash
+$ im call POST /trash/empty
+  HTTP 200
+  {
+   "count": 1
+  }
+  [rc=0]
+$ python3 ./immich.py find IMG_0010.jpg | sed 's/^/found: /'; docker exec pg_immich_server ls -la /mnt/view/2022/02/ | grep -c IMG_0010
+  0
+  [rc=1]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022
+  DIR                       -  1000:1000 0o775  2022/02
+  WHITEOUT                  -  0:0       0o0    2022/02/IMG_0010.jpg
+  -- write layer now: 3 entries, 0 files, 1 whiteouts, 0.0 KiB in files
+
+### A3 delete permanently in one step (force), a photo that has a pre-existing sidecar
+$ im call DELETE /assets {"ids":["fb7970b1-d271-4a66-9eaf-7e77c1b49a65"],"force":true}
+  HTTP 204
+  
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022/06
+  WHITEOUT                  -  0:0       0o0    2022/06/IMG_0040.jpg
+  WHITEOUT                  -  0:0       0o0    2022/06/IMG_0040.jpg.xmp
+  -- write layer now: 6 entries, 0 files, 3 whiteouts, 0.0 KiB in files
+
+### A4 delete a video permanently
+$ im call DELETE /assets {"ids":["6924c0a4-4965-4f99-a2ac-f6896b859cbd"],"force":true}
+  HTTP 204
+  
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022/11
+  WHITEOUT                  -  0:0       0o0    2022/11/VID_0080.mp4
+  -- write layer now: 8 entries, 0 files, 4 whiteouts, 0.0 KiB in files
+
+### B1 edit description and rating of a photo without sidecar
+$ im call PATCH /assets/2c70bf2d-6f46-4273-a0c4-9b58cf275d20 {"description":"edited in Immich","rating":4}
+  HTTP 200
+  {
+   "id": "2c70bf2d-6f46-4273-a0c4-9b58cf275d20",
+   "createdAt": "2026-12-23T09:42:30.373Z",
+   "ownerId": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+   "owner": {
+    "id": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+    "email": "admin@lab.invalid",
+    "name": "Lab Admin",
+    "profileImagePath": "",
+    "avatarColor": "orange",
+    "profileChangedAt": "2026-12-23T09:42:09.625883+00:00"
+   },
+   "libraryId": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+   "type": "IMAGE",
+   "originalPath": "/mnt/view/2022/03/IMG_0020.jpg",
+   "originalFileName": "IMG_0020.jpg",
+   "originalMimeType": "image/jpeg",
+   "thumbhash": "nwcCHYK43KmJyZifWKNblEBF6pQJ",
+   "fileCreatedAt": "2022-03-26T18:59:00.000Z",
+   "fileModifiedAt": "2022-03-26T18:59:00.000Z",
+   "localDateTime": "2022-03-26T18:59:00.000Z",
+   "updatedAt": "2026-12-23T09:42:33.634Z",
+   "isFavorite": false,
+   "isArchived": false,
+   "isTrashed": false,
+   "visibility": "timeline",
+   "duration": null,
+   "exifInfo": {
+    "make": "Synthetica",
+    "model": "S-100",
+    "exifImageWidth": 1600,
+    "exifImageHeight": 1200,
+    "fileSizeInByte": 231053,
+    "orientation": null,
+    "dateTimeOriginal": "2022-03-26T18:59:00+00:00",
+    "modifyDate": "2022-03-26T18:59:00+00:00",
+    "timeZone": null,
+    "lensModel": null,
+    "fNumber": null,
+    "focalLength": null,
+    "iso": null,
+    "exposureTime": null,
+    "latitude": null,
+    "longitude": null,
+    "city": null,
+    "state": null,
+    "country": null,
+    "description": "edited in Immich",
+    "projectionType": null,
+    "rating": 4
+   },
+   "livePhotoVideoId": null,
+   "tags": [],
+   "people": [],
+   "checksum": "9kVw5APdg1+xkGpHu4Cq+Ahh3AE=",
+   "stack": null,
+   "isOffline": false,
+   "hasMetadata": true,
+   "duplicateId": null,
+   "width": 1600,
+   "height": 1200,
+   "isEdited": false
+  }
+  [rc=0]
+  asset /mnt/view/2022/03/IMG_0020.jpg | trashed=False offline=False favorite=False visibility=timeline
+  description='edited in Immich' rating=4 dateTimeOriginal=2022-03-26T18:59:00+00:00 lat=None tags=[] people=0 edited=False
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  DIR                       -  1000:1000 0o775  2022/03
+  FILE                    818  0:0       0o644  2022/03/IMG_0020.jpg.xmp
+  -- write layer now: 10 entries, 1 files, 4 whiteouts, 0.8 KiB in files
+$ sudo cat /srv/pglab/local/ext4/views/immich/upper/2022/03/IMG_0020.jpg.xmp 2>/dev/null | head -30
+  <?xpacket begin='﻿' id='W5M0MpCehiHzreSzNTczkc9d'?>
+  <x:xmpmeta xmlns:x='adobe:ns:meta/' x:xmptk='Image::ExifTool 13.69'>
+  <rdf:RDF xmlns:rdf='http://www.w3.org/1999/02/22-rdf-syntax-ns#'>
+  
+   <rdf:Description rdf:about=''
+    xmlns:dc='http://purl.org/dc/elements/1.1/'>
+    <dc:description>
+     <rdf:Alt>
+      <rdf:li xml:lang='x-default'>edited in Immich</rdf:li>
+     </rdf:Alt>
+    </dc:description>
+   </rdf:Description>
+  
+   <rdf:Description rdf:about=''
+    xmlns:tiff='http://ns.adobe.com/tiff/1.0/'>
+    <tiff:ImageDescription>
+     <rdf:Alt>
+      <rdf:li xml:lang='x-default'>edited in Immich</rdf:li>
+     </rdf:Alt>
+    </tiff:ImageDescription>
+   </rdf:Description>
+  
+   <rdf:Description rdf:about=''
+    xmlns:xmp='http://ns.adobe.com/xap/1.0/'>
+    <xmp:Rating>4</xmp:Rating>
+   </rdf:Description>
+  </rdf:RDF>
+  </x:xmpmeta>
+  <?xpacket end='w'?>  [rc=0]
+
+### B2 change date and location
+$ im call PATCH /assets/2c70bf2d-6f46-4273-a0c4-9b58cf275d20 {"dateTimeOriginal":"2021-05-05T10:00:00.000Z","latitude":48.137,"longitude":11.575}
+  HTTP 200
+  {
+   "id": "2c70bf2d-6f46-4273-a0c4-9b58cf275d20",
+   "createdAt": "2026-12-23T09:42:30.373Z",
+   "ownerId": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+   "owner": {
+    "id": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+    "email": "admin@lab.invalid",
+    "name": "Lab Admin",
+    "profileImagePath": "",
+    "avatarColor": "orange",
+    "profileChangedAt": "2026-12-23T09:42:09.625883+00:00"
+   },
+   "libraryId": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+   "type": "IMAGE",
+   "originalPath": "/mnt/view/2022/03/IMG_0020.jpg",
+   "originalFileName": "IMG_0020.jpg",
+   "originalMimeType": "image/jpeg",
+   "thumbhash": "nwcCHYK43KmJyZifWKNblEBF6pQJ",
+   "fileCreatedAt": "2022-03-26T18:59:00.000Z",
+   "fileModifiedAt": "2022-03-26T18:59:00.000Z",
+   "localDateTime": "2022-03-26T18:59:00.000Z",
+   "updatedAt": "2026-12-23T09:49:27.426Z",
+   "isFavorite": false,
+   "isArchived": false,
+   "isTrashed": false,
+   "visibility": "timeline",
+   "duration": null,
+   "exifInfo": {
+    "make": "Synthetica",
+    "model": "S-100",
+    "exifImageWidth": 1600,
+    "exifImageHeight": 1200,
+    "fileSizeInByte": 231053,
+    "orientation": null,
+    "dateTimeOriginal": "2021-05-05T10:00:00+00:00",
+    "modifyDate": "2022-03-26T18:59:00+00:00",
+    "timeZone": "UTC",
+    "lensModel": null,
+    "fNumber": null,
+    "focalLength": null,
+    "iso": null,
+    "exposureTime": null,
+    "latitude": 48.137,
+    "longitude": 11.575,
+    "city": null,
+    "state": null,
+    "country": null,
+    "description": "edited in Immich",
+    "projectionType": null,
+    "rating": 4
+   },
+   "livePhotoVideoId": null,
+   "tags": [],
+   "people": [],
+   "checksum": "9kVw5APdg1+xkGpHu4Cq+Ahh3AE=",
+   "stack": null,
+   "isOffline": false,
+   "hasMetadata": true,
+   "duplicateId": null,
+   "width": 1600,
+   "height": 1200,
+   "isEdited": false
+  }
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  FILE                   1270  0:0       0o644  2022/03/IMG_0020.jpg.xmp  (changed)
+  -- write layer now: 10 entries, 1 files, 4 whiteouts, 1.2 KiB in files
+
+### B3 add a tag
+$ im call PUT /tags/assets {"assetIds":["2c70bf2d-6f46-4273-a0c4-9b58cf275d20"],"tagIds":["887a3fad-b6bf-4998-8ce6-892348d43283"]}
+  HTTP 200
+  {
+   "count": 1
+  }
+  [rc=0]
+  asset /mnt/view/2022/03/IMG_0020.jpg | trashed=False offline=False favorite=False visibility=timeline
+  description='edited in Immich' rating=4 dateTimeOriginal=2021-05-05T10:00:00+00:00 lat=48.137 tags=['holiday'] people=0 edited=False
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  FILE                   1475  0:0       0o644  2022/03/IMG_0020.jpg.xmp  (changed)
+  -- write layer now: 10 entries, 1 files, 4 whiteouts, 1.4 KiB in files
+
+### B4 edit the description of a photo that HAS a sidecar in the master
+$ im call PATCH /assets/1c243fe8-d29a-44d7-9fb9-468f35ec717d {"description":"overwrites the old sidecar"}
+  HTTP 200
+  {
+   "id": "1c243fe8-d29a-44d7-9fb9-468f35ec717d",
+   "createdAt": "2026-12-23T09:42:30.373Z",
+   "ownerId": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+   "owner": {
+    "id": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+    "email": "admin@lab.invalid",
+    "name": "Lab Admin",
+    "profileImagePath": "",
+    "avatarColor": "orange",
+    "profileChangedAt": "2026-12-23T09:42:09.625883+00:00"
+   },
+   "libraryId": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+   "type": "IMAGE",
+   "originalPath": "/mnt/view/2022/11/IMG_0080.jpg",
+   "originalFileName": "IMG_0080.jpg",
+   "originalMimeType": "image/jpeg",
+   "thumbhash": "XycGJYR/h2RzZomnd4h5N23gBZ6j",
+   "fileCreatedAt": "2022-11-21T17:20:00.000Z",
+   "fileModifiedAt": "2022-11-21T17:20:00.000Z",
+   "localDateTime": "2022-11-21T17:20:00.000Z",
+   "updatedAt": "2026-12-23T09:42:41.013Z",
+   "isFavorite": false,
+   "isArchived": false,
+   "isTrashed": false,
+   "visibility": "timeline",
+   "duration": null,
+   "exifInfo": {
+    "make": "Synthetica",
+    "model": "S-100",
+    "exifImageWidth": 1600,
+    "exifImageHeight": 1200,
+    "fileSizeInByte": 224826,
+    "orientation": null,
+    "dateTimeOriginal": "2022-11-21T17:20:00+00:00",
+    "modifyDate": "2022-11-21T17:20:00+00:00",
+    "timeZone": null,
+    "lensModel": null,
+    "fNumber": null,
+    "focalLength": null,
+    "iso": null,
+    "exposureTime": null,
+    "latitude": null,
+    "longitude": null,
+    "city": null,
+    "state": null,
+    "country": null,
+    "description": "overwrites the old sidecar",
+    "projectionType": null,
+    "rating": null
+   },
+   "livePhotoVideoId": null,
+   "tags": [],
+   "people": [],
+   "checksum": "dOazvhmqzIp+Z+CtntHBAzSq/vY=",
+   "stack": null,
+   "isOffline": false,
+   "hasMetadata": true,
+   "duplicateId": null,
+   "width": 1600,
+   "height": 1200,
+   "isEdited": false
+  }
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  FILE                    713  1000:1000 0o664  2022/11/IMG_0080.jpg.xmp
+  -- write layer now: 11 entries, 2 files, 4 whiteouts, 2.1 KiB in files
+$ sudo diff <(sudo cat /srv/pglab/nasdisk/ext4/master/2022/11/IMG_0080.jpg.xmp) <(sudo cat /srv/pglab/local/ext4/views/immich/upper/2022/11/IMG_0080.jpg.xmp) | cut -c1-200 | head -8
+  diff: /dev/fd/63: No such file or directory
+  diff: /dev/fd/62: No such file or directory
+  [rc=0]
+
+### B5 favourite, archive, album (database only?)
+$ im call PATCH /assets/5fdaeec3-ed5d-45e9-a8ee-783415c7db9d {"isFavorite":true}
+  HTTP 200
+  {
+   "id": "5fdaeec3-ed5d-45e9-a8ee-783415c7db9d",
+   "createdAt": "2026-12-23T09:42:30.373Z",
+   "ownerId": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+   "owner": {
+    "id": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+    "email": "admin@lab.invalid",
+    "name": "Lab Admin",
+    "profileImagePath": "",
+    "avatarColor": "orange",
+    "profileChangedAt": "2026-12-23T09:42:09.625883+00:00"
+   },
+   "libraryId": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+   "type": "IMAGE",
+   "originalPath": "/mnt/view/2022/05/IMG_0030.jpg",
+   "originalFileName": "IMG_0030.jpg",
+   "originalMimeType": "image/jpeg",
+   "thumbhash": "4QgGNYaAhXd3d4jDh5eZiQV3AV1m",
+   "fileCreatedAt": "2022-05-05T07:57:00.000Z",
+   "fileModifiedAt": "2022-05-05T09:57:00.000Z",
+   "localDateTime": "2022-05-05T09:57:00.000Z",
+   "updatedAt": "2026-12-23T09:49:59.209Z",
+   "isFavorite": true,
+   "isArchived": false,
+   "isTrashed": false,
+   "visibility": "timeline",
+   "duration": null,
+   "exifInfo": {
+    "make": "LabCam",
+    "model": "Model A",
+    "exifImageWidth": 1600,
+    "exifImageHeight": 1200,
+    "fileSizeInByte": 200028,
+    "orientation": null,
+    "dateTimeOriginal": "2022-05-05T07:57:00+00:00",
+    "modifyDate": "2022-05-05T09:57:00+00:00",
+    "timeZone": "Europe/Berlin",
+    "lensModel": null,
+    "fNumber": null,
+    "focalLength": null,
+    "iso": null,
+    "exposureTime": null,
+    "latitude": 49.590847,
+    "longitude": 8.09365,
+    "city": "Lautersheim",
+    "state": "Rheinland-Pfalz",
+    "country": "Germany",
+    "description": "",
+    "projectionType": null,
+    "rating": null
+   },
+   "livePhotoVideoId": null,
+   "tags": [],
+   "people": [],
+   "checksum": "8UB+GOF13cULBDAtI6qkOoPWETI=",
+   "stack": null,
+   "isOffline": false,
+   "hasMetadata": true,
+   "duplicateId": null,
+   "width": 1600,
+   "height": 1200,
+   "isEdited": false
+  }
+  [rc=0]
+$ im call PATCH /assets/5adf6911-438c-4cdd-addc-012d9913fdcc {"visibility":"archive"}
+  HTTP 200
+  {
+   "id": "5adf6911-438c-4cdd-addc-012d9913fdcc",
+   "createdAt": "2026-12-23T09:42:30.373Z",
+   "ownerId": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+   "owner": {
+    "id": "befe228a-1fb9-4a30-b804-d101fab67fe5",
+    "email": "admin@lab.invalid",
+    "name": "Lab Admin",
+    "profileImagePath": "",
+    "avatarColor": "orange",
+    "profileChangedAt": "2026-12-23T09:42:09.625883+00:00"
+   },
+   "libraryId": "30af4ff0-d8e8-4113-953d-f9c834cee18f",
+   "type": "IMAGE",
+   "originalPath": "/mnt/view/2022/05/IMG_0031.jpg",
+   "originalFileName": "IMG_0031.jpg",
+   "originalMimeType": "image/jpeg",
+   "thumbhash": "ICgCFYihk9ygvEd+aE3JWK+W8As5",
+   "fileCreatedAt": "2022-05-09T15:23:00.000Z",
+   "fileModifiedAt": "2022-05-09T15:23:00.000Z",
+   "localDateTime": "2022-05-09T15:23:00.000Z",
+   "updatedAt": "2026-12-23T09:49:59.346Z",
+   "isFavorite": false,
+   "isArchived": true,
+   "isTrashed": false,
+   "visibility": "archive",
+   "duration": null,
+   "exifInfo": {
+    "make": "LabCam",
+    "model": "Model B",
+    "exifImageWidth": 1600,
+    "exifImageHeight": 1200,
+    "fileSizeInByte": 212364,
+    "orientation": null,
+    "dateTimeOriginal": "2022-05-09T15:23:00+00:00",
+    "modifyDate": "2022-05-09T15:23:00+00:00",
+    "timeZone": null,
+    "lensModel": null,
+    "fNumber": null,
+    "focalLength": null,
+    "iso": null,
+    "exposureTime": null,
+    "latitude": null,
+    "longitude": null,
+    "city": null,
+    "state": null,
+    "country": null,
+    "description": "",
+    "projectionType": null,
+    "rating": null
+   },
+   "livePhotoVideoId": null,
+   "tags": [],
+   "people": [],
+   "checksum": "szlKPd3hZId3fNhAOIhV2jG9p5M=",
+   "stack": null,
+   "isOffline": false,
+   "hasMetadata": true,
+   "duplicateId": null,
+   "width": 1600,
+   "height": 1200,
+   "isEdited": false
+  }
+  [rc=0]
+  album 5e2c63ff-8e2e-4db3-b5c3-d1c78dcfbae5
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 11 entries, 2 files, 4 whiteouts, 2.1 KiB in files
+
+### C1 non-destructive edit: crop + rotate
+$ im call PUT /assets/137f414b-097c-4cff-b052-f5f4f7cf9757/edits {"edits":[{"action":"crop","parameters":{"x":100,"y":100,"width":800,"height":600}},{"action":"rotate","parameters":{"angle":90}}]}
+  HTTP 200
+  {
+   "assetId": "137f414b-097c-4cff-b052-f5f4f7cf9757",
+   "edits": [
+    {
+     "id": "197041bd-55d4-4b7d-8af9-d5f449d06692",
+     "action": "crop",
+     "parameters": {
+      "x": 100,
+      "y": 100,
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "id": "657d3aa9-4b37-4bea-abf0-c67fe92daf61",
+     "action": "rotate",
+     "parameters": {
+      "angle": 90
+     }
+    }
+   ]
+  }
+  [rc=0]
+  asset /mnt/view/2022/07/IMG_0050.jpg | trashed=False offline=False favorite=False visibility=timeline
+  description='' rating=None dateTimeOriginal=2022-07-24T18:22:00+00:00 lat=None tags=[] people=0 edited=True
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 11 entries, 2 files, 4 whiteouts, 2.1 KiB in files
+$ sudo find /srv/pglab/apps/immich/library -newer /srv/pglab/scratch/immich-upper.snap -type f | sed 's#/srv/pglab/apps/immich/library/##' | head -8
+  [rc=0]
+
+### D1 upload through the API (what the mobile app and the web upload do)
+$ im upload /srv/pglab/scratch/upl/2022/01/IMG_0001.jpg
+  HTTP 201 {"id": "18f715a9-3a64-4260-9aca-e1cb3b4aae86", "status": "created"}
+  [rc=0]
+
+### D2 upload through a public shared link with allowUpload
+$ python3 ./immich.py upload '/srv/pglab/scratch/upl/2022/01/IMG_0002.jpg' '<link key>' >/dev/null 2>&1; python3 ./immich.py upload '/srv/pglab/scratch/upl/2022/01/IMG_0002.jpg' '<link key>' | cut -c1-120
+  HTTP 201 {"id": "f7a3a395-6f36-4625-bb64-fe83f3dbddbb", "status": "created"}
+  [rc=0]
+$ upper_ls.py /srv/pglab/local/ext4/views/immich/upper   # changes since the previous step
+  (no change in the write layer)
+  -- write layer now: 11 entries, 2 files, 4 whiteouts, 2.1 KiB in files
+$ sudo find /srv/pglab/apps/immich/library/upload /srv/pglab/apps/immich/library/library -type f 2>/dev/null | sed 's#/srv/pglab/apps/immich/library/##; s#/[0-9a-f-]\{36\}/#/<user-id>/#'
+  upload/<user-id>/05/ed/05ed342a-eb1c-4d6b-b5fc-b3edde0b9146.jpg
+  upload/<user-id>/b1/16/b1164393-635a-4ae4-a5e7-77dd647c3e52.jpg
+  upload/.immich
+  library/.immich
+  [rc=0]
+
+### master after all actions
+  MASTER UNCHANGED (content + metadata digest f4541218118d24dd 5b9981681ab5f797 )
+
+### classifier on the write layer
+$ sudo python3 ../../cloud-lab-2026-12-23/overlay/classify_upper.py --lower /srv/pglab/nas/nfs4ro-ext4/master --upper /srv/pglab/local/ext4/views/immich/upper --short-hashes | python3 -c "import json,sys; d=json.load(sys.stdin); print(json.dumps(d['summary'])); [print(' ', c['type'], c['path'], c.get('changed','')) for c in d['changes']]; print(' warnings:', d['warnings'])"
+  {"delete": 4, "new_file": 1, "modified": 1}
+    delete 2022/02/IMG_0010.jpg 
+    new_file 2022/03/IMG_0020.jpg.xmp 
+    delete 2022/06/IMG_0040.jpg 
+    delete 2022/06/IMG_0040.jpg.xmp 
+    modified 2022/11/IMG_0080.jpg.xmp 
+    delete 2022/11/VID_0080.mp4 
+   warnings: []
+  [rc=0]
+
+(log edited after the run: the shared-link key in step D2 is replaced by '<link key>')

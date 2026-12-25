@@ -1,0 +1,45 @@
+
+### container is unprivileged
+$ sudo incus exec pgb-lxc -- cat /proc/self/uid_map
+           0    1000000 1000000000
+  [rc=0]
+
+### 1 userxattr,redirect_dir=on
+$ (in the container) mount -t overlay -o ...,userxattr,redirect_dir=on
+  mount: /rd-merged: wrong fs type, bad option, bad superblock on overlay, missing codepage or helper program, or other error.
+         dmesg(1) may have more information after failed mount system call.
+  mount rc=32
+
+### 2 redirect_dir=on without userxattr
+$ (in the container) mount -t overlay -o ...,redirect_dir=on
+  mount: /rd-merged: wrong fs type, bad option, bad superblock on overlay, missing codepage or helper program, or other error.
+         dmesg(1) may have more information after failed mount system call.
+  mount rc=32
+
+### 3 userxattr,redirect_dir=nofollow (the recommended options)
+$ (in the container) mount -t overlay -o ...,userxattr,redirect_dir=nofollow
+  mount rc=0
+  redirect_dir=nofollow,uuid=on,xino=off,userxattr 0 0
+  OSError: [Errno 18] Invalid cross-device link: '/rd-merged/2023/05' -> '/rd-merged/2023/05-new'
+  05 
+$ sudo dmesg --since '1 min ago' | grep -i overlayfs | grep -vi 'null uuid' | sed -E 's/^\[[^]]*\] //' | sort | uniq -c
+        3 overlayfs: conflicting options: userxattr,redirect_dir=on
+        8 overlayfs: refusing to follow redirect for (/2023-new)
+        6 overlayfs: refusing to follow redirect for (2023/05)
+        3 overlayfs: refusing to follow redirect for (2023/05-c)
+       30 overlayfs: refusing to follow redirect for (2023/05-new)
+        4 overlayfs: refusing to follow redirect for (2023/06)
+        5 overlayfs: refusing to follow redirect for (2024/05)
+  [rc=0]
+
+### 4 the HOST mounts the view with redirect_dir=on and passes it in
+$ sudo mount -t overlay overlay -o lowerdir=/srv/pglab/nasdisk/ext4/_rd_lxc,upperdir=/srv/pglab/local/ext4/_rd_lxc/hu,workdir=/srv/pglab/local/ext4/_rd_lxc/hk,xino=off,index=off,metacopy=off,redirect_dir=on /srv/pglab/local/ext4/_rd_lxc/hostview
+  [rc=0]
+$ sudo incus exec pgb-lxc -- setpriv --reuid 1000 --regid 1000 --clear-groups python3 -c 'import os; os.rename("/rd-view/2023/05","/rd-view/2023/05-new"); print(sorted(os.listdir("/rd-view/2023/05-new")))'
+  ['a.jpg', 'b.jpg', 'c.jpg', 'sub']
+  [rc=0]
+$ sudo getfattr -h -d -m trusted.overlay.redirect /srv/pglab/local/ext4/_rd_lxc/hu/2023/05-new 2>/dev/null | grep redirect; sudo ls -l /srv/pglab/local/ext4/_rd_lxc/hu/2023 | grep -v ^total | awk '{print $1, $5, $6, $NF}'
+  trusted.overlay.redirect="05"
+  c--------- 0, 0 05
+  drwxr-xr-x+ 4096 Dec 05-new
+  [rc=0]

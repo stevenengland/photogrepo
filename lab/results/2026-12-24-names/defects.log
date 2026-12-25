@@ -1,0 +1,9 @@
+== 8  a.jpg renamed to z.jpg in the master, another picture saved as a.jpg, then one pass
+   stable app now sees: {'a.jpg': 'ANOTHER PICTURE', 'b.jpg': 'photo b', 'c.jpg': 'photo c', 'z.jpg': 'photo a'}
+== 9  open conflict, then the app that deleted saves a file under that name
+   pass: {'version': [('y', 'a.jpg')], 'held': [('x', 'a.jpg')]}
+   FAILS: FileExistsError: [Errno 17] File exists
+== 6  upload as .part, taken in, then renamed
+   master: ['a.jpg', 'b.jpg', 'c.jpg', 'up.jpg.part']
+== 10 pass counter goes back, same path trashed again
+   pass: {'trash': [('x', 'a.jpg')]}  in the trash: ['second a'] (two were deleted)

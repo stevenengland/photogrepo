@@ -8,6 +8,10 @@
 #   BASE=/path          scratch dir (default: /var/tmp/photogrepo-ovl-test)
 #   LOWER_PARENT=/path  where the synthetic "master repo" (lowerdir) is created.
 #                       Point this at an NFS/SMB mount to test a network lower.
+#   LOWER_VIEW_PARENT=/path  optional: a second path to the SAME directory as
+#                       LOWER_PARENT, used as lowerdir of every mount (e.g. a read-only,
+#                       root-squashed NFS mount of the export that LOWER_PARENT writes to).
+#                       The script keeps writing the lower through LOWER_PARENT.
 #   UPPER_PARENT=/path  where upperdir+workdir are created (must be a local fs:
 #                       ext4/xfs/btrfs/tmpfs; NOT overlayfs, NOT NFS/SMB/FUSE).
 #   OVL_OPTS=...        extra overlay mount options for every mount, e.g. userxattr
@@ -27,7 +31,9 @@ LOWER_PARENT=${LOWER_PARENT:-$BASE}
 UPPER_PARENT=${UPPER_PARENT:-$BASE}
 OVL_OPTS=${OVL_OPTS:-}
 BIG_MB=${BIG_MB:-50}
+LOWER_VIEW_PARENT=${LOWER_VIEW_PARENT:-$LOWER_PARENT}
 LROOT=$LOWER_PARENT/$RUN.lower
+LVROOT=$LOWER_VIEW_PARENT/$RUN.lower
 UROOT=$UPPER_PARENT/$RUN.upper
 MROOT=$BASE/$RUN.merged
 NP=0; NF=0; NI=0; T=T0
@@ -89,11 +95,11 @@ mk_lower() { local L=$1 f; mkdir -p "$L/2024/trip" "$L/2023"
   for f in 2024/IMG_1.jpg 2024/IMG_2.jpg 2024/IMG_3.jpg 2024/trip/a.jpg 2024/trip/b.jpg 2023/old.jpg; do head -c 4096 /dev/urandom > "$L/$f"; done
   echo sidecar > "$L/2024/IMG_2.jpg.xmp"; }
 manifest() { ( cd "$1" && find . -type f -print0 | sort -z | xargs -0 sha256sum; find . -printf '%p %m %s %T@\n' | sort ); }
-new_case() { # sets L U W M
-  T=$1; L=$LROOT/$1; U=$UROOT/$1/upper; W=$UROOT/$1/work; M=$MROOT/$1
+new_case() { # sets L LV U W M
+  T=$1; L=$LROOT/$1; LV=$LVROOT/$1; U=$UROOT/$1/upper; W=$UROOT/$1/work; M=$MROOT/$1
   mkdir -p "$L" "$U" "$W" "$M"; mk_lower "$L"; [ "${2:-}" = big ] && head -c $((BIG_MB*1048576)) /dev/urandom > "$L/big.bin"
   manifest "$L" > "$UROOT/$1/lower.before"; }
-ovm() { mount -t overlay overlay -o "lowerdir=$L,upperdir=$U,workdir=$W${OVL_OPTS:+,$OVL_OPTS}${1:+,$1}" "$M"; }
+ovm() { mount -t overlay overlay -o "lowerdir=$LV,upperdir=$U,workdir=$W${OVL_OPTS:+,$OVL_OPTS}${1:+,$1}" "$M"; }
 ovu() { cd /; umount "$M"; }
 lower_same() { manifest "$L" > "$UROOT/$T/lower.after"; if cmp -s "$UROOT/$T/lower.before" "$UROOT/$T/lower.after"; then pass "lower layer byte-identical (content, mode, size, mtime)"; else fail "lower layer CHANGED: $(diff "$UROOT/$T/lower.before" "$UROOT/$T/lower.after" | head -3 | tr '\n' ' ')"; fi; }
 DMESG_OK=1; dmesg >/dev/null 2>&1 || DMESG_OK=0
@@ -104,14 +110,15 @@ dmesg_new() { [ $DMESG_OK = 1 ] && dmesg | tail -n +$((DM0+1)) | grep -i 'overla
 T=PRE
 mkdir -p "$BASE" "$LROOT" "$UROOT" "$MROOT" || { echo "FAIL  PRE  cannot create scratch dirs"; exit 2; }
 info "kernel $(uname -r), uid=$(id -u), OVL_OPTS='${OVL_OPTS}'"
-info "lower parent fs: $(stat -f -c %T "$LROOT") ($LROOT)   upper parent fs: $(stat -f -c %T "$UROOT") ($UROOT)"
+[ "$LVROOT" != "$LROOT" ] && info "lower is written via $LROOT ($(stat -f -c %T "$LROOT")) and mounted via $LVROOT: $(findmnt -no FSTYPE,OPTIONS -T "$LVROOT" | cut -c1-60)"
+info "lower parent fs: $(stat -f -c %T "$LVROOT") ($LVROOT)   upper parent fs: $(stat -f -c %T "$UROOT") ($UROOT)"
 if [ -d /sys/module/overlay/parameters ]; then
   info "overlay module defaults: $(cd /sys/module/overlay/parameters && for f in *; do printf '%s=%s ' "$f" "$(cat "$f")"; done)"
 else info "/sys/module/overlay/parameters not visible (module not loaded yet or sysfs restricted)"; fi
 new_case PRE
 if ovm 2>"$UROOT/PRE/err"; then
   pass "overlay mount works with this lower/upper combination"
-  info "effective mount options: $(grep " $M " /proc/mounts | awk '{print $4}' | sed "s#$LROOT#<L>#g; s#$UROOT#<U>#g")"
+  info "effective mount options: $(grep " $M " /proc/mounts | awk '{print $4}' | sed "s#$LVROOT#<L>#g; s#$LROOT#<L>#g; s#$UROOT#<U>#g")"
   ovu
 else
   fail "overlay mount failed: $(tr '\n' ' ' < "$UROOT/PRE/err")"; exit 1
@@ -268,5 +275,5 @@ else info "(d) offline-added file visible through opaque dir: $(ls "$M/2024/trip
 # ---------------------------------------------------------------- summary
 T=SUM
 echo "----"
-echo "SUMMARY  pass=$NP fail=$NF info=$NI   (kernel $(uname -r), lower fs $(stat -f -c %T "$LROOT"), upper fs $(stat -f -c %T "$UROOT"), opts '${OVL_OPTS}')"
+echo "SUMMARY  pass=$NP fail=$NF info=$NI   (kernel $(uname -r), lower fs $(stat -f -c %T "$LVROOT"), upper fs $(stat -f -c %T "$UROOT"), opts '${OVL_OPTS}')"
 [ $NF = 0 ]

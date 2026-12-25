@@ -1,0 +1,355 @@
+
+### kernel defaults of this VM
+$ uname -r; cd /sys/module/overlay/parameters && for p in redirect_dir redirect_always_follow redirect_max; do echo $p=$(cat $p); done
+  7.0.0-56-generic
+  redirect_dir=N
+  redirect_always_follow=Y
+  redirect_max=256
+  [rc=0]
+
+### 1 actions, local ext4 lower
+
+## rename
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-parent-then-nested
+ [redirect_dir=on]
+  steps: mv 2023 2023-new -> ok; mv 2023-new/05 2023-new/05-new -> ok
+  write layer: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023-new/05-new/a.jpg=A 2023-new/05-new/b.jpg=B 2023-new/05-new/c.jpg=C 2023-new/05-new/sub/e.jpg=E 2023-new/06/d.jpg=D] extra[2023-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023 2023-new -> EXDEV; mv 2023-new/05 2023-new/05-new -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-nested-then-parent
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023 2023-new -> ok
+  write layer: whiteout 2023; dir redirect=2023 2023-new; whiteout 2023-new/05; dir redirect=05 2023-new/05-new
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023-new/05-new/a.jpg=A 2023-new/05-new/b.jpg=B 2023-new/05-new/c.jpg=C 2023-new/05-new/sub/e.jpg=E 2023-new/06/d.jpg=D] extra[2023-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; mv 2023 2023-new -> EXDEV
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-twice
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05-c -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-c
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-c/a.jpg=A 2023/05-c/b.jpg=B 2023/05-c/c.jpg=C 2023/05-c/sub/e.jpg=E] extra[2023/05-c=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-b -> EXDEV; mv 2023/05-b 2023/05-c -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-back
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-b -> ok; mv 2023/05-b 2023/05 -> ok
+  write layer: dir redirect=05 2023/05
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05/a.jpg=A 2023/05/b.jpg=B 2023/05/c.jpg=C 2023/05/sub/e.jpg=E] extra[2023/05=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-b -> EXDEV; mv 2023/05-b 2023/05 -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-delete-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rm 2023/05-new/a.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; rm 2023/05-new/a.jpg -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-change-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/b.jpg B2 -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B2 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; write 2023/05-new/b.jpg B2 -> ok
+  write layer: file 2023/05-new/b.jpg
+  remounted nofollow: = plain
+
+## rename-add-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05-new/n.jpg N -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/n.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/n.jpg=N 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; write 2023/05-new/n.jpg N -> ok
+  write layer: file 2023/05-new/n.jpg
+  remounted nofollow: = plain
+
+## rename-deldir-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new/sub -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; rmtree 2023/05-new/sub -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## change-then-rename
+ [redirect_dir=on]
+  steps: write 2023/05/b.jpg B2 -> ok; mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; file 2023/05-new/b.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B2 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: write 2023/05/b.jpg B2 -> ok; mv 2023/05 2023/05-new -> EXDEV
+  write layer: file 2023/05/b.jpg
+  remounted nofollow: = plain
+
+## delete-then-rename
+ [redirect_dir=on]
+  steps: rm 2023/05/a.jpg -> ok; mv 2023/05 2023/05-new -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: rm 2023/05/a.jpg -> ok; mv 2023/05 2023/05-new -> EXDEV
+  write layer: whiteout 2023/05/a.jpg
+  remounted nofollow: = plain
+
+## rename-then-delete-dir
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; rmtree 2023/05-new -> ok
+  write layer: whiteout 2023/05
+  remounted on:       = plain
+  remounted nofollow: = plain
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; rmtree 2023/05-new -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-new-dir-at-old
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; write 2023/05/a.jpg A-other -> ok; write 2023/05/n.jpg N -> ok
+  write layer: dir OPAQUE 2023/05; dir redirect=05 2023/05-new; file 2023/05/a.jpg; file 2023/05/n.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; write 2023/05/a.jpg A-other -> ok; write 2023/05/n.jpg N -> ok
+  write layer: file 2023/05/a.jpg; file 2023/05/n.jpg
+  remounted nofollow: = plain
+
+## rename-across-parents
+ [redirect_dir=on]
+  steps: mv 2023/05 2024/05 -> ok
+  write layer: whiteout 2023/05; dir redirect=/2023/05 2024/05
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2024/05/a.jpg=A 2024/05/b.jpg=B 2024/05/c.jpg=C 2024/05/sub/e.jpg=E] extra[2024/05=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2024/05 -> EXDEV
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-into-new-dir
+ [redirect_dir=on]
+  steps: mkdir album -> ok; mv 2023/05 album/may -> ok
+  write layer: whiteout 2023/05; dir OPAQUE album; dir redirect=/2023/05 album/may
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[album/may/a.jpg=A album/may/b.jpg=B album/may/c.jpg=C album/may/sub/e.jpg=E] extra[album/may/=(empty dir)]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mkdir album -> ok; mv 2023/05 album/may -> EXDEV
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## swap-two-dirs
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/t -> ok; mv 2023/06 2023/05 -> ok; mv 2023/t 2023/06 -> ok
+  write layer: dir redirect=06 2023/05; dir redirect=05 2023/06
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05/d.jpg=D 2023/06/a.jpg=A 2023/06/b.jpg=B 2023/06/c.jpg=C 2023/06/sub/e.jpg=E] extra[2023/05=!Operation not permitted 2023/06=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/t -> EXDEV; mv 2023/06 2023/05 -> EXDEV; mv 2023/t 2023/06 -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-out-then-delete-parent
+ [redirect_dir=on]
+  steps: mv 2023/05 2024/05 -> ok; rmtree 2023 -> ok
+  write layer: whiteout 2023; dir redirect=/2023/05 2024/05
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2024/05/a.jpg=A 2024/05/b.jpg=B 2024/05/c.jpg=C 2024/05/sub/e.jpg=E] extra[2024/05=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2024/05 -> EXDEV; rmtree 2023 -> ok
+  write layer: whiteout 2023
+  remounted nofollow: = plain
+
+## rename-file-out
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2024/01/a-out.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg; file 2024/01/a-out.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; mv 2023/05-new/a.jpg 2024/01/a-out.jpg -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-file-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/a.jpg 2023/05-new/a2.jpg -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/a.jpg; file 2023/05-new/a2.jpg
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a2.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; mv 2023/05-new/a.jpg 2023/05-new/a2.jpg -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+## rename-subdir-inside
+ [redirect_dir=on]
+  steps: mv 2023/05 2023/05-new -> ok; mv 2023/05-new/sub 2023/05-new/sub2 -> ok
+  write layer: whiteout 2023/05; dir redirect=05 2023/05-new; whiteout 2023/05-new/sub; dir redirect=sub 2023/05-new/sub2
+  remounted on:       = plain
+  remounted nofollow: DIFFERS: missing[2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub2/e.jpg=E] extra[2023/05-new=!Operation not permitted]
+  remounted off:      = plain
+  remounted follow:   = plain
+ [redirect_dir=nofollow]
+  steps: mv 2023/05 2023/05-new -> EXDEV; mv 2023/05-new/sub 2023/05-new/sub2 -> No such file or directory
+  write layer: (nothing but parent dirs)
+  remounted nofollow: = plain
+
+### 2 the master changes between two mounts of the same write layer (redirect_dir=on), local ext4 lower
+
+## app renamed 2023/05 to 2023/05-new, then in the master: file-added-to-old-dir
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: write 2023/05/late.jpg LATE -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/late.jpg=LATE 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: none; newly shown: ['LATE']
+
+## app renamed 2023/05 to 2023/05-new, then in the master: file-deleted-from-old-dir
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: rm 2023/05/c.jpg -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: ['C']; newly shown: none
+
+## app renamed 2023/05 to 2023/05-new, then in the master: old-dir-renamed-likewise
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: mv 2023/05 2023/05-new -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/=(empty dir) 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: ['A', 'B', 'C', 'E']; newly shown: ['(empty dir)']
+
+## app renamed 2023/05 to 2023/05-new, then in the master: old-dir-renamed-otherwise
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: mv 2023/05 2023/05-other -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/=(empty dir) 2023/05-other/a.jpg=A 2023/05-other/b.jpg=B 2023/05-other/c.jpg=C 2023/05-other/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: none; newly shown: ['(empty dir)']
+
+## app renamed 2023/05 to 2023/05-new, then in the master: old-dir-removed
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: rmtree 2023/05 -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/=(empty dir) 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: ['A', 'B', 'C', 'E']; newly shown: ['(empty dir)']
+
+## app renamed 2023/05 to 2023/05-new, then in the master: parent-renamed
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: mv 2023 2023-other -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023-other/05/a.jpg=A 2023-other/05/b.jpg=B 2023-other/05/c.jpg=C 2023-other/05/sub/e.jpg=E 2023-other/06/d.jpg=D 2023/05-new/=(empty dir) 2024/01/x.jpg=X
+  content no longer shown: none; newly shown: ['(empty dir)']
+
+## app renamed 2023/05 to 2023/05-new, then in the master: dir-added-at-new-name
+  steps: mv 2023/05 2023/05-new -> ok
+  master steps: write 2023/05-new/z.jpg Z -> ok
+  view before: 2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  view after:  2023/05-new/a.jpg=A 2023/05-new/b.jpg=B 2023/05-new/c.jpg=C 2023/05-new/sub/e.jpg=E 2023/06/d.jpg=D 2024/01/x.jpg=X
+  content no longer shown: none; newly shown: none
+
+### 3 the same on NFS v4.2 and SMB lowers (written and mounted through the same client mount): differences from the local run
+$ rd.py cases on nfs4-ext4 | diff - <local run>
+  [rd.py rc=0, diff rc=0: 0 = identical]
+$ rd.py under on nfs4-ext4 | diff - <local run>
+  [rd.py rc=0, diff rc=0: 0 = identical]
+$ rd.py cases on smb-ext4 | diff - <local run>
+  [rd.py rc=0, diff rc=0: 0 = identical]
+$ rd.py under on smb-ext4 | diff - <local run>
+  [rd.py rc=0, diff rc=0: 0 = identical]
+
+### 4 what the kernel logs when a write layer with redirects is mounted with nofollow
+$ sudo dmesg --since '3 min ago' | grep -i overlayfs | grep -iE 'redirect|refus' | sed -E 's/^\[[^]]*\] //' | sort | uniq -c | sort -rn | head -5
+       37 overlayfs: refusing to follow redirect for (2023/05-new)
+       10 overlayfs: refusing to follow redirect for (/2023-new)
+        7 overlayfs: refusing to follow redirect for (2023/05)
+        5 overlayfs: refusing to follow redirect for (2024/05)
+        4 overlayfs: refusing to follow redirect for (2023/06)
+  [rc=0]
+
+### 5 redirect_dir=on together with userxattr, on the host as root
+$ sudo python3 rd.py cases /srv/pglab/nasdisk/ext4 /srv/pglab/local/ext4 --extra-opts userxattr --case rename
+  
+  ## rename
+   [redirect_dir=on]
+    mount redirect_dir=on: mount: <view>: wrong fs type, bad option, bad superblock on overlay, missing codepage or helper program, or other error.
+   [redirect_dir=nofollow]
+    steps: mv 2023/05 2023/05-new -> EXDEV
+    write layer: (nothing but parent dirs)
+    remounted nofollow: = plain
+  [rc=0]
+$ sudo dmesg --since '1 min ago' | grep -i 'overlayfs.*userxattr' | tail -2 | sed -E 's/^\[[^]]*\] //'
+  overlayfs: conflicting options: userxattr,redirect_dir=on
+  [rc=0]

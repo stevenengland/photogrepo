@@ -1,0 +1,4 @@
+start: 40 photos of its own next to 286 others, seen by both apps after 30.8 s
+lower rclone, 1002 s: seed 21: 131 rounds, 522 operations {'photoprism upload': 78, 'photoprism delete': 40, 'immich delete': 98, 'master add': 78, 'immich upload': 73, 'master rendir': 30, 'photoprism move': 69, 'master rename': 19, 'master replace': 21, 'master delete': 16}
+  everything right in master, Immich and PhotoPrism after: median 5.4 s, max 18.5 s (from the end of the last operation)
+  FAILURES: 0; PhotoPrism uid changed: 0; Immich id changed without a rename: 0; at the end 42 photos, 73 uploads from Immich

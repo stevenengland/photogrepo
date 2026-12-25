@@ -1,0 +1,272 @@
+
+### save: state of both apps, database dumps, then a copy of write layers and app state with both stacks stopped
+  mariadb-dump rc=0
+  pg_dump rc=0
+$ grep -c 'volumes/pg-.*_view/_data' /proc/mounts
+  0
+  [rc=1]
+$ sudo diff -r --no-dereference /srv/pglab/local/ext4/views /srv/pglab/scratch/rd-save/views 2>&1 | grep -v 'character special' | head -3; sudo du -sh /srv/pglab/scratch/rd-save | cut -f1; grep -c . /srv/pglab/scratch/rd-save/uids.start; cat /srv/pglab/scratch/rd-save/master.start /srv/pglab/scratch/rd-save/layers.start
+  701M
+  273
+  dfb2cfb3ac777dbc 9375b72f48c800f5 
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: file 2023/07/IMG_0140.jpg
+  [rc=0]
+  both apps answer again
+
+### PhotoPrism view with redirect_dir=on (same lower, same write layer)
+$ docker exec pg_photoprism sh -c 'grep " /photoprism/originals " /proc/mounts' | sed 's/.*workdir=[^,]*,//'
+  redirect_dir=on,xino=off,nouserxattr 0 0
+  [rc=0]
+
+### control: nothing changed by the remount
+  PhotoPrism state identical to the start
+
+### 1 WebDAV MOVE of three master directories (HTTP 403 with nofollow, block D)
+$ curl -u admin:*** -X MOVE -H Destination: /originals/2023/06-renamed /originals/2023/06
+  HTTP 201
+$ curl -u admin:*** -X MOVE -H Destination: /originals/2025/06-portraits /originals/2025/06
+  HTTP 201
+$ curl -u admin:*** -X MOVE -H Destination: /originals/2022-archive /originals/2022
+  HTTP 201
+$ docker exec pg_photoprism sh -c 'cd /photoprism/originals; ls; ls 2023; ls 2023/06-renamed | wc -l; ls 2022-archive | tr "\n" " "'
+  2022-archive
+  2023
+  2024
+  2025
+  2026
+  dav-in-renamed
+  eingang
+  01
+  02
+  03
+  04
+  05
+  06-renamed
+  07
+  08
+  09
+  10
+  11
+  IMG_0101_moved.jpg
+  8
+  01 02 03 04 05 06 07 08 09 10 11 12   [rc=0]
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: whiteout 2022; dir redirect=2022 2022-archive; whiteout 2023/06; dir redirect=06 2023/06-renamed; file 2023/07/IMG_0140.jpg; whiteout 2025/06; dir redirect=06 2025/06-portraits
+
+### 2 index, then the state against the start (< before, > after)
+$ docker exec pg_photoprism photoprism index --cleanup 2>&1 | grep -E 'level=(warn|error)|indexed|removed|moved|renamed' | sed 's/time="[^"]*" //' | cut -c1-200 | sort | uniq -c | sort -rn | head -12
+        1 level=info msg="purge: removed 1 file and 0 photos [83.392731ms]"
+        1 level=info msg="library: indexed 320 files in 21.611018952s"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0135.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0134.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0133.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0132.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0131.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0130.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0129.jpg"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/IMG_0128.jpg"
+        1 level=info msg="index: added folder /2023/06-renamed"
+        1 level=info msg="folder: added album 06-Renamed ('path:\"2023/06-renamed\" public:true')"
+  [rc=0]
+$ diff /srv/pglab/scratch/rd-save/pp.start /srv/pglab/scratch/rd-save/pp.renamed | cut -c1-230
+  5c5
+  < photo IMG_0020.jpg uid=ptqht8v9yoquygxh file=2022/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  ---
+  > photo IMG_0020.jpg uid=ptqht8v9yoquygxh file=2022-archive/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  7,9c7,9
+  < photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  < photo IMG_0131.jpg uid=ptqhtag2z9dnez7e file=2023/06/IMG_0131.jpg title='' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  < photo IMG_0132.jpg uid=ptqhtagqtzdym8fh file=2023/06/IMG_0132.jpg title='Haguenau / France / 2023' caption=None fav=False archived=False taken=2023-06-17 labels=[] files=1
+  ---
+  > photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06-renamed/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  > photo IMG_0131.jpg uid=ptqhtag2z9dnez7e file=2023/06-renamed/IMG_0131.jpg title='Renamed / 2023' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  > photo IMG_0132.jpg uid=ptqhtagqtzdym8fh file=2023/06-renamed/IMG_0132.jpg title='Haguenau / France / 2023' caption=None fav=False archived=False taken=2023-06-17 labels=[] files=1
+  11c11
+  < photo PORTRAIT_01_1.jpg uid=ptqhtbh66celvsml file=2025/06/PORTRAIT_01_1.jpg title='' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+  ---
+  > photo PORTRAIT_01_1.jpg uid=ptqhtbh66celvsml file=2025/06-portraits/PORTRAIT_01_1.jpg title='Portraits / 2025' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+  [rc=0]
+$ python3 - /srv/pglab/scratch/rd-save/uids.start /srv/pglab/scratch/rd-save/uids.renamed <<'PY'
+import sys
+r=lambda f: [l.rstrip('\n').split('\t') for l in open(f)]
+a,b=r(sys.argv[1]),r(sys.argv[2]); live=lambda x:[y for y in x if y[3]=='live']
+A={(h):(u,n) for u,h,n,_ in live(a)}; B={(h):(u,n) for u,h,n,_ in live(b)}
+moved=[h for h in A if h in B and A[h][1]!=B[h][1]]
+print('files before %d, after %d; files with a new path: %d, of these with the same photo uid: %d' % (len(live(a)),len(live(b)),len(moved),sum(A[h][0]==B[h][0] for h in moved)))
+print('files whose uid changed: %d; hashes missing after: %d' % (sum(A[h][0]!=B[h][0] for h in A if h in B), len(set(A)-set(B))))
+PY
+  files before 273, after 273; files with a new path: 127, of these with the same photo uid: 127
+  files whose uid changed: 0; hashes missing after: 0
+  [rc=0]
+
+### 3 delete and upload inside a renamed directory
+$ python3 ../block-d/pp.py call POST /api/v1/batch/photos/archive '{"photos":["ptqhtah5ujrcc697"]}'; python3 ../block-d/pp.py call POST /api/v1/batch/photos/delete '{"photos":["ptqhtah5ujrcc697"]}'
+  HTTP 200 {"code": 200, "message": "Selection archived", "messageId": "Selection archived"}
+  HTTP 200 {"code": 200, "message": "Permanently deleted", "messageId": "Permanently deleted"}
+  [rc=0]
+$ curl -u admin:*** -X DELETE /originals/2022-archive/03/IMG_0021.jpg
+  HTTP 204
+$ curl -u admin:*** -T /srv/pglab/scratch/rd-save/RD_NEW.jpg /originals/2023/06-renamed/RD_NEW.jpg
+  HTTP 201
+$ docker exec pg_photoprism photoprism index --cleanup 2>&1 | grep -E 'level=(warn|error)|indexed|removed|moved|renamed' | sed 's/time="[^"]*" //' | cut -c1-200 | sort | uniq -c | sort -rn | head -12
+        1 level=info msg="purge: removed 1 file and 1 photo [48.905993ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/RD_NEW.jpg [285.642458ms]"
+        1 level=info msg="library: indexed 319 files in 1.173928592s"
+        1 level=info msg="index: stacked main jpg file 2023/06-renamed/RD_NEW.jpg"
+        1 level=info msg="cleanup: removed 2022-archive/03/IMG_0021 from index"
+        1 level=info msg="cleanup: removed 1 index entry and deleted 2 sidecar files [15.503661ms]"
+  [rc=0]
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: whiteout 2022; dir redirect=2022 2022-archive; whiteout 2022-archive/03/IMG_0021.jpg; whiteout 2023/06; dir redirect=06 2023/06-renamed; whiteout 2023/06-renamed/IMG_0135.jpg; file 2023/06-renamed/RD_NEW.jpg; file 2023/07/IMG_0140.jpg; whiteout 2025/06; dir redirect=06 2025/06-portraits
+  counts photos=266 videos=1 archived=0 favorites=1 albums=1 people=1
+  album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=['IMG_0130.jpg', 'IMG_0131.jpg', 'IMG_0132.jpg']
+  person 'Lab Person One' uid=jtqhtef6syseo53v files=6
+  unnamed face clusters=3
+  photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06-renamed/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  photo IMG_0135.jpg: NOT FOUND
+  photo IMG_0021.jpg: NOT FOUND
+  photo RD_NEW.jpg: NOT FOUND
+
+### 4 restart the container, then down and up again (new mount)
+$ docker exec pg_photoprism photoprism index --cleanup 2>&1 | grep -E 'level=(warn|error)|indexed|removed|moved|renamed' | sed 's/time="[^"]*" //' | cut -c1-200 | sort | uniq -c | sort -rn | head -12
+        1 level=info msg="library: indexed 319 files in 561.589593ms"
+        1 level=info msg="cleanup: removed 0 index entries and deleted 0 sidecar files [539.533µs]"
+  [rc=0]
+  view listing (digest, files): before 4e928b9d69df70ea 272 | after restart 4e928b9d69df70ea 272 | after down/up 4e928b9d69df70ea 272 
+  PhotoPrism state identical before and after
+
+### 5 what the classifier says about this write layer (read-only)
+$ sudo python3 -B ../../reconciler/classify_upper.py --lower /srv/pglab/nas/nfs4ro-ext4/master/originals --upper /srv/pglab/local/ext4/views/photoprism/upper | python3 -c "
+import json,sys
+for c in json.load(sys.stdin)['changes']: print({k:c[k] for k in ('type','path','from','lower_path','source_exists_in_lower') if k in c})"
+  {'type': 'rename_dir', 'path': '2022-archive', 'from': '2022', 'source_exists_in_lower': True}
+  {'type': 'delete', 'path': '2022-archive/03/IMG_0021.jpg', 'lower_path': '2022/03/IMG_0021.jpg'}
+  {'type': 'rename_dir', 'path': '2023/06-renamed', 'from': '2023/06', 'source_exists_in_lower': True}
+  {'type': 'delete', 'path': '2023/06-renamed/IMG_0135.jpg', 'lower_path': '2023/06/IMG_0135.jpg'}
+  {'type': 'new_file', 'path': '2023/06-renamed/RD_NEW.jpg'}
+  {'type': 'modified', 'path': '2023/07/IMG_0140.jpg'}
+  {'type': 'rename_dir', 'path': '2025/06-portraits', 'from': '2025/06', 'source_exists_in_lower': True}
+  [rc=0]
+
+### 6 master on the NAS disk, and Immich's write layer and state
+$ cmp /srv/pglab/scratch/rd-save/master.start /srv/pglab/scratch/rd-save/master.actions && echo master identical to the start
+  master identical to the start
+  [rc=0]
+
+### 7 the write layer with redirects mounted with the normal compose file (nofollow)
+$ docker exec pg_photoprism sh -c 'grep " /photoprism/originals " /proc/mounts' | sed 's/.*workdir=[^,]*,//'
+  redirect_dir=nofollow,xino=off,nouserxattr 0 0
+  [rc=0]
+$ docker exec pg_photoprism sh -c 'cd /photoprism/originals; ls -d 2022-archive 2023/06-renamed; ls 2022-archive; ls 2023/06-renamed; find . -type f 2>/dev/null | wc -l'
+  ls: cannot access '2022-archive': Operation not permitted
+  ls: cannot access '2023/06-renamed': Operation not permitted
+  ls: cannot access '2022-archive': Operation not permitted
+  ls: cannot access '2023/06-renamed': Operation not permitted
+  146
+  [rc=0]
+$ docker ps --filter name=pg_photoprism$ --format '{{.Status}}'
+  Up 8 seconds
+  [rc=0]
+
+### 8 index in this state
+$ docker exec pg_photoprism photoprism index --cleanup 2>&1 | grep -E 'level=(warn|error)|indexed|removed|moved|renamed' | sed 's/time="[^"]*" //' | cut -c1-200 | sort | uniq -c | sort -rn | head -12
+        1 level=info msg="purge: removed 126 files and 124 photos [1.199080631s]"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0134 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0133 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0132 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0131 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0130 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0129 as deleted"
+        1 level=info msg="purge: flagged photo 2023/06-renamed/IMG_0128 as deleted"
+        1 level=info msg="purge: flagged file 2023/06-renamed/RD_NEW.jpg as missing"
+        1 level=info msg="purge: flagged file 2023/06-renamed/IMG_0134.jpg as missing"
+        1 level=info msg="purge: flagged file 2023/06-renamed/IMG_0133.jpg as missing"
+        1 level=info msg="purge: flagged file 2023/06-renamed/IMG_0132.jpg as missing"
+  [rc=0]
+  1,5c1,5
+  < counts photos=266 videos=1 archived=0 favorites=1 albums=1 people=1
+  < album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=['IMG_0130.jpg', 'IMG_0131.jpg', 'IMG_0132.jpg']
+  < person 'Lab Person One' uid=jtqhtef6syseo53v files=6
+  < unnamed face clusters=3
+  < photo IMG_0020.jpg uid=ptqht8v9yoquygxh file=2022-archive/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  ---
+  > counts photos=142 videos=1 archived=0 favorites=0 albums=1 people=1
+  > album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=[]
+  > person 'Lab Person One' uid=jtqhtef6syseo53v files=0
+  > unnamed face clusters=0
+  > photo IMG_0020.jpg: NOT FOUND
+  7,9c7,9
+  < photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06-renamed/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  < photo IMG_0131.jpg uid=ptqhtag2z9dnez7e file=2023/06-renamed/IMG_0131.jpg title='Renamed / 2023' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  < photo IMG_0132.jpg uid=ptqhtagqtzdym8fh file=2023/06-renamed/IMG_0132.jpg title='Haguenau / France / 2023' caption=None fav=False archived=False taken=2023-06-17 labels=[] files=1
+  ---
+  > photo IMG_0130.jpg: NOT FOUND
+  > photo IMG_0131.jpg: NOT FOUND
+  > photo IMG_0132.jpg: NOT FOUND
+  11c11
+  < photo PORTRAIT_01_1.jpg uid=ptqhtbh66celvsml file=2025/06-portraits/PORTRAIT_01_1.jpg title='Portraits / 2025' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+  ---
+  > photo PORTRAIT_01_1.jpg: NOT FOUND
+
+### 9 and with redirect_dir=on again, after another index
+$ docker exec pg_photoprism photoprism index --cleanup 2>&1 | grep -E 'level=(warn|error)|indexed|removed|moved|renamed' | sed 's/time="[^"]*" //' | cut -c1-200 | sort | uniq -c | sort -rn | head -12
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/RD_NEW.jpg [280.51343ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0134.jpg [320.813388ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0133.jpg [447.124303ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0132.jpg [320.285969ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0131.jpg [313.250219ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0130.jpg [342.056622ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0129.jpg [265.994692ms]"
+        1 level=info msg="media: generated 8 thumbnails for 2023/06-renamed/IMG_0128.jpg [275.922807ms]"
+        1 level=info msg="library: indexed 319 files in 35.750490893s"
+        1 level=info msg="index: updated main jpg file 2023/06-renamed/RD_NEW.jpg"
+        1 level=info msg="index: added main jpg file 2023/06-renamed/IMG_0134.jpg"
+        1 level=info msg="index: added main jpg file 2023/06-renamed/IMG_0133.jpg"
+  [rc=0]
+  1,2c1,2
+  < counts photos=266 videos=1 archived=0 favorites=1 albums=1 people=1
+  < album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=['IMG_0130.jpg', 'IMG_0131.jpg', 'IMG_0132.jpg']
+  ---
+  > counts photos=266 videos=1 archived=0 favorites=0 albums=1 people=1
+  > album 'Lab album PP' uid=atqhtebxwvhs5ssj photos=[]
+  4,5c4,5
+  < unnamed face clusters=3
+  < photo IMG_0020.jpg uid=ptqht8v9yoquygxh file=2022-archive/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  ---
+  > unnamed face clusters=6
+  > photo IMG_0020.jpg uid=ptqiaz3xz0c4or63 file=2022-archive/03/IMG_0020.jpg title='' caption=None fav=False archived=False taken=2022-03-26 labels=[] files=1
+  7,9c7,9
+  < photo IMG_0130.jpg uid=ptqhtagwmbuoi8gq file=2023/06-renamed/IMG_0130.jpg title='Edited in PhotoPrism' caption='lab caption' fav=True archived=False taken=2021-06-06 labels=['Lab-Label'] files=1
+  < photo IMG_0131.jpg uid=ptqhtag2z9dnez7e file=2023/06-renamed/IMG_0131.jpg title='Renamed / 2023' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  < photo IMG_0132.jpg uid=ptqhtagqtzdym8fh file=2023/06-renamed/IMG_0132.jpg title='Haguenau / France / 2023' caption=None fav=False archived=False taken=2023-06-17 labels=[] files=1
+  ---
+  > photo IMG_0130.jpg uid=ptqiaznqk6bw6hnj file=2023/06-renamed/IMG_0130.jpg title='Renamed / 2023' caption=None fav=False archived=False taken=2023-06-09 labels=[] files=1
+  > photo IMG_0131.jpg uid=ptqiazoubs1c6lmc file=2023/06-renamed/IMG_0131.jpg title='Renamed / 2023' caption=None fav=False archived=False taken=2023-06-13 labels=[] files=1
+  > photo IMG_0132.jpg uid=ptqiazoy4mceqdv9 file=2023/06-renamed/IMG_0132.jpg title='Haguenau / France / 2023' caption=None fav=False archived=False taken=2023-06-17 labels=[] files=1
+  11c11
+  < photo PORTRAIT_01_1.jpg uid=ptqhtbh66celvsml file=2025/06-portraits/PORTRAIT_01_1.jpg title='Portraits / 2025' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+  ---
+  > photo PORTRAIT_01_1.jpg uid=ptqiazpk8yj6f2to file=2025/06-portraits/PORTRAIT_01_1.jpg title='Portraits / 2025' caption=None fav=False archived=False taken=2025-06-01 labels=[] files=1
+  [log note: a line "state identical to step 4" stood here; it was wrong, the script tested the wrong exit code (fixed). The diff above is the result.]
+
+### restore: write layers and app state from the copy, compose files as committed (nofollow)
+$ docker exec pg_photoprism sh -c 'grep " /photoprism/originals " /proc/mounts' | sed 's/.*workdir=[^,]*,//'
+  redirect_dir=nofollow,xino=off,nouserxattr 0 0
+  [rc=0]
+  im: identical to the start
+  pp: identical to the start
+  uids: identical to the start
+  layers: identical to the start
+  master: identical to the start
+  dfb2cfb3ac777dbc 9375b72f48c800f5 
+  immich: file 2022/03/IMG_0020.jpg.xmp; file 2022/11/IMG_0080.jpg.xmp; whiteout 2023/07/IMG_0140.jpg
+  photoprism: file 2023/07/IMG_0140.jpg
+$ docker ps --format '{{.Names}} {{.Status}}' | grep '^pg_' | sed -E 's/Up [^(]*/Up /' | sort
+  pg_immich_machine_learning Up (health: starting)
+  pg_immich_postgres Up (healthy)
+  pg_immich_redis Up (health: starting)
+  pg_immich_server Up (health: starting)
+  pg_photoprism Up 
+  pg_photoprism_mariadb Up 
+  [rc=0]

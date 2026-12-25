@@ -1,0 +1,20 @@
+engine reconcile.py/manual, seed 301, lower nfs4: 50 rounds in 64 s, 293 operations, 228 contents created, 95 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 961 ms, max 2422 ms
+  app change 25, app copy 18, app delete 57, app rename 14, app reuse 19, app rmdir 1, app sidecar 18, app upload 39, changed version came back as a new file 4, conflict manual 12, conflict with an older change, manual 2, expected listing compared 100, full refresh 50, master add 36, master delete 17, master move 11, master rename 17, master rendir 2, master replace 19, not done: rmdir with an open conflict inside 1, older sidecar overwritten in meta/ 1, pass pending 0, reconciler skipped: conflict 900, view checks 100
+  [rc=0]
+engine reconcile.py/keep, seed 302, lower nfs3: 50 rounds in 48 s, 233 operations, 197 contents created, 79 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 758 ms, max 2300 ms
+  app change 13, app copy 17, app delete 31, app error copy Stale file handle 2, app error reuse Stale file handle 2, app error upload Stale file handle 1, app rename 17, app reuse 17, app rmdir 4, app sidecar 19, app upload 40, changed version came back as a new file 11, conflict keep 16, conflict with an older change, keep 3, expected listing compared 100, full refresh 50, master add 17, master delete 16, master move 9, master rename 12, master rendir 6, master replace 15, pass pending 0, reconciler skipped: name exists in master 1, view checks 100
+  [rc=0]
+engine reconcile.py/delete, seed 303, lower nfs4: 50 rounds in 57 s, 270 operations, 197 contents created, 58 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 890 ms, max 1893 ms
+  app change 18, app copy 19, app delete 55, app rename 29, app reuse 17, app rmdir 3, app sidecar 21, app upload 31, changed version came back as a new file 3, conflict delete 10, conflict with an older change, delete 4, expected listing compared 100, full refresh 50, master add 23, master delete 11, master move 14, master rename 10, master rendir 2, master replace 17, older sidecar overwritten in meta/ 1, pass pending 0, reconciler skipped: name exists in master 1, view checks 100
+  [rc=0]
+engine reconcile.py/manual, seed 304, lower smb: 40 rounds in 40 s, 205 operations, 180 contents created, 108 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 906 ms, max 1724 ms
+  app change 17, app copy 23, app delete 30, app rename 13, app reuse 8, app sidecar 19, app upload 37, changed version came back as a new file 2, conflict manual 12, conflict with an older change, manual 2, expected listing compared 80, full refresh 40, master add 19, master delete 13, master move 3, master rename 13, master rendir 2, master replace 8, pass pending 0, reconciler skipped: conflict 646, view checks 80
+  [rc=0]
+engine reconcile.py/manual, seed 305, lower local: 50 rounds in 26 s, 253 operations, 215 contents created, 107 files in the master at the end, FAILURES: 0
+  pass: median 0 ms, max 0 ms; cut + swap of both views: median 520 ms, max 754 ms
+  app change 21, app copy 17, app delete 41, app rename 19, app reuse 16, app sidecar 28, app upload 46, changed version came back as a new file 1, conflict manual 13, expected listing compared 100, full refresh 50, master add 19, master delete 11, master move 14, master rename 8, master rendir 1, master replace 12, not done: second file with the content of an open conflict (p4d_conflict_copy.sh) 1, pass pending 0, reconciler skipped: conflict 674, view checks 100
+  [rc=0]
